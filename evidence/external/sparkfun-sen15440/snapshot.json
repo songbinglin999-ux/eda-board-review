@@ -1,0 +1,45 @@
+{
+  "components": {
+    "J1": {
+      "pins": {
+        "1": "GND",
+        "2": "3.3V",
+        "3": "SDI/SDA",
+        "4": "SCK/SCL"
+      },
+      "side": "top",
+      "x_mm": 20.32,
+      "y_mm": 12.7
+    },
+    "J2": {
+      "pins": {
+        "1": "GND",
+        "2": "3.3V",
+        "3": "SDI/SDA",
+        "4": "SCK/SCL"
+      },
+      "side": "top",
+      "x_mm": 5.08,
+      "y_mm": 12.7
+    }
+  },
+  "drc": {
+    "pcb_count": null,
+    "sch_count": null
+  },
+  "schema": 1,
+  "schematic_pins": {
+    "J1": {
+      "1": "GND",
+      "2": "3.3V",
+      "3": "SDI/SDA",
+      "4": "SCK/SCL"
+    },
+    "J2": {
+      "1": "GND",
+      "2": "3.3V",
+      "3": "SDI/SDA",
+      "4": "SCK/SCL"
+    }
+  }
+}

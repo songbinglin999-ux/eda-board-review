@@ -28,6 +28,10 @@
 
 上图为嘉立创实际导出的故障板顶层装配图。两只连接器均保留位号，漏掉的是左侧 J1 的用途说明。
 
+## 第三方真实工程验证
+
+我们锁定 SparkFun 已公开销售的 SEN-15440 环境传感器板，原样检查，未植入故障。参赛工具按独立的 Qwiic 板端定义核对两个接口，8 个针脚全部吻合。另用 KiCad 从原始 PCB 沿铜线追到传感器，核实商品页所述 5 V 主机兼容性的接线条件。人工对照还确认上游 README 列出的生产拼板目录缺失。本次检查范围内未确认板级缺陷，原生原理图和 PCB DRC 两项仍为待核。[完整证据与复现命令](evidence/external/sparkfun-sen15440/README.md)
+
 ## 使用方式
 
 安装支持命令行的嘉立创 EDA 专业版和 Python 3.9 以上。示例以 macOS 的终端命令展示。已在 Apple Silicon 的嘉立创 EDA 专业版 4.1.126 上运行。可根据本机安装情况设置 `EDA_CLI`，指向桌面客户端的可执行文件。若 `lceda-pro` 或 `easyeda-pro` 已在 PATH 中，可跳过该设置。[官方 CLI 接入说明](https://github.com/easyeda/easyeda-cli-skill)

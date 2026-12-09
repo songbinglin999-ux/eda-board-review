@@ -1,0 +1,108 @@
+{
+  "assigned_pad_consistency": {
+    "differences": [],
+    "pcb_pads": 48,
+    "pcb_parts_with_assigned_pads": 17,
+    "schematic_pads": 48
+  },
+  "default_configuration": {
+    "jumpers": {
+      "JP2": {
+        "copper_links_between_pads": [
+          [
+            "1",
+            "2"
+          ]
+        ],
+        "nets_by_pad": {
+          "1": "N$6",
+          "2": "3.3V"
+        }
+      },
+      "JP3": {
+        "copper_links_between_pads": [
+          [
+            "2",
+            "3"
+          ]
+        ],
+        "nets_by_pad": {
+          "1": "GND",
+          "2": "SDO/ADR",
+          "3": "N$2"
+        }
+      },
+      "JP4": {
+        "copper_links_between_pads": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        "nets_by_pad": {
+          "1": "N$5",
+          "2": "3.3V",
+          "3": "N$4"
+        }
+      }
+    },
+    "resistors": {
+      "R1": {
+        "nets": [
+          "!CS",
+          "N$6"
+        ],
+        "value": "4.7k"
+      },
+      "R2": {
+        "nets": [
+          "N$2",
+          "3.3V"
+        ],
+        "value": "4.7k"
+      },
+      "R3": {
+        "nets": [
+          "SDI/SDA",
+          "N$4"
+        ],
+        "value": "4.7k"
+      },
+      "R4": {
+        "nets": [
+          "SCK/SCL",
+          "N$5"
+        ],
+        "value": "4.7k"
+      }
+    }
+  },
+  "routed_trace_and_via_geometry": {
+    "design_rule_name": "SparkFun-2-layer-TIGHT",
+    "different_net_same_layer_pairs": 2984,
+    "drill_rule_mm": 0.381,
+    "drills_below_rule": 0,
+    "drills_mm": {
+      "0.381": 24
+    },
+    "min_gap_eagle_layer": "1",
+    "min_gap_mm": 0.3142,
+    "min_gap_nets": [
+      "SCK/SCL",
+      "SDI/SDA"
+    ],
+    "pairs_below_rule": 0,
+    "track_count": 120,
+    "via_count": 24,
+    "width_below_rule": 0,
+    "width_rule_mm": 0.1778,
+    "widths_mm": {
+      "0.3048": 120
+    },
+    "wire_gap_rule_mm": 0.1778
+  }
+}
