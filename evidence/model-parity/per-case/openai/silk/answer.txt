@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "components": {
+    "J1": {
+      "silkscreen": [
+        {
+          "text": "SENSOR",
+          "side": "top",
+          "offset_mm": [0, 4],
+          "radius_mm": 1
+        }
+      ]
+    },
+    "J2": {
+      "silkscreen": [
+        {
+          "text": "SENSOR",
+          "side": "top",
+          "offset_mm": [0, 4],
+          "radius_mm": 1
+        }
+      ]
+    }
+  }
+}

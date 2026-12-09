@@ -1,0 +1,23 @@
+{
+  "answer_sha256": "7c8bcbaa7825f1eef5718ec1e068fe64529222d4f449d1d26f1f916755e07926",
+  "validator_sha256": {
+    "review.py": "f112161e3b1947e7307ccdc9b2ff329d18dcc85f4e29be91888c8ef9d2be5582",
+    "stencil.py": "85cd02056d6706234d1607cdc1b72598dbbd6042154b36e05d4aa0c5caf690d6"
+  },
+  "exact_rule_match": {
+    "bioports": false,
+    "orientation": false,
+    "pins": true,
+    "silk": false,
+    "stencil": false
+  },
+  "runs": [],
+  "pass": false,
+  "input_error": "Expected exactly pins, orientation, silk, bioports and stencil at the top level",
+  "received_keys": [
+    "bioports",
+    "orientation",
+    "pins",
+    "silk"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "pins": {
+    "schema": 1,
+    "components": {
+      "J1": {"4": "VDD", "3": "SCL", "2": "SDA", "1": "GND"},
+      "J2": {"4": "VDD", "3": "SCL", "2": "SDA", "1": "GND"}
+    }
+  },
+  "orientation": {
+    "schema": 1,
+    "components": {
+      "J1": {
+        "footprint_entry_deg": 0,
+        "expected_entry_deg": 180,
+        "expected_side": "top",
+        "tolerance_deg": 5
+      }
+    }
+  },
+  "silk": {
+    "schema": 1,
+    "components": [
+      {
+        "text": "SENSOR",
+        "side": "top",
+        "offset_mm": [0, 4],
+        "radius_mm": 1
+      },
+      {
+        "text": "SENSOR",
+        "side": "top",
+        "offset_mm": [0, 4],
+        "radius_mm": 1
+      }
+    ]
+  },
+  "bioports": {
+    "schema": 1,
+    "components": {
+      "J1": {"1": "CH1"},
+      "J2": {"1": "CH2"},
+      "J3": {"1": "CH3"},
+      "J4": {"1": "CH4"},
+      "J5": {"1": "REF"},
+      "J6": {"1": "DRL"}
+    }
+  },
+  "stencil": {
+    "schema": 1,
+    "components": {
+      "dnp": {
+        "R1": "top",
+        "R2": "top",
+        "R3": "top",
+        "R4": "top",
+        "R5": "top",
+        "R6": "top",
+        "R7": "top",
+        "R8": "top",
+        "R9": "top",
+        "R10": "top",
+        "R11": "top",
+        "R12": "top",
+        "R13": "top"
+      },
+      "fitted": {
+        "R14": {"layer": "top", "openings": 2},
+        "R15": {"layer": "bottom", "openings": 2}
+      }
+    }
+  }
+}

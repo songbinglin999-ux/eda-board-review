@@ -1,0 +1,56 @@
+{
+  "provider": "Alibaba / Qwen",
+  "model_repo": "unsloth/Qwen3.5-9B-GGUF",
+  "model_revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+  "model_file": "Qwen3.5-9B-Q8_0.gguf",
+  "model_file_sha256": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4",
+  "prompt_sha256": "dfa8e32c5dadd9011e578b9a639c8c8f34fbd3d3e303800f73e41e5b7afe5337",
+  "llama_cpp_release": "b13095",
+  "llama_cpp_build": "version: 1.1.1-dev (build 13095, commit de96f03cd)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64",
+  "server_options": [
+    "--offline",
+    "--no-ui",
+    "--host",
+    "<local-unix-socket>",
+    "--parallel",
+    "1",
+    "--ctx-size",
+    "8192",
+    "--jinja",
+    "--reasoning",
+    "on",
+    "--reasoning-format",
+    "deepseek"
+  ],
+  "request_options": {
+    "model": "Qwen3.5-9B-Q8_0",
+    "temperature": 0.6,
+    "seed": 42,
+    "max_tokens": 6144,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0
+  },
+  "response": {
+    "id": "chatcmpl-JM6BzbyUrgxPNu95dIepG5AnmWiUrlR9",
+    "model": "Qwen3.5-9B-Q8_0",
+    "usage": {
+      "completion_tokens": 3655,
+      "prompt_tokens": 401,
+      "total_tokens": 4056,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "created": 1796833673,
+    "system_fingerprint": "b13095-de96f03cd"
+  },
+  "finish_reason": "stop",
+  "answer_sha256": "97f5ff10cef0f40851dd0323747c589cdc85718b2a4b2c2dbd75de2dfe414398",
+  "platform": "Darwin arm64",
+  "recorded_at_utc": "2026-12-09T16:27:53.387922+00:00",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "quantized_by": "Unsloth"
+}

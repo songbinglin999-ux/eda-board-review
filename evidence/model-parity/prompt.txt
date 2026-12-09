@@ -1,0 +1,8 @@
+你是 PCB 装配复核助手。把以下四份已确认的工程要求分别转换为可供 eda-board-review 程序实际执行的采购/装配约束。你只能使用本条文本，不要使用工具、读取文件或查网，也不要猜测板上发生了什么。回答只含一个有效 JSON 对象，不加 Markdown、说明或代码围栏。
+
+顶层键为 pins、orientation、silk、bioports、stencil。前四项的格式均为 {"schema":1,"components":{位号:该器件的约束}}。有针序要求时用 "pins":{针号字符串:网络名}。有进线方向要求时用 "orientation":{"footprint_entry_deg":封装零旋转的插入方向角度,"expected_entry_deg":安装要求角度,"expected_side":"top"或"bottom","tolerance_deg":允许角度误差}。从板顶俯视，向右0°、逆时针为正，输出角度规整到[0,360)。用途文字用 "silkscreen":[{"text":文字,"side":面别,"offset_mm":[右向偏移,上向偏移],"radius_mm":位置容差}]。stencil 的格式为 {"schema":1,"dnp":{空贴位号:面别},"fitted":{应装对照位号:{"layer":面别,"openings":预期锡膏开口个数}}。连续位号分别展开。
+
+一、工作站采集接口（pins）。这是两只可互换的四芯座，第一只标 J1，另一只标 J2。装配线束定义从第 4 芯倒数至第 1 芯依次为 VDD、SCL、SDA、GND。两座都按板端编号验收。
+二、专用监测板排线（orientation）。只核 J1 的装配方向。封装库给出的零旋转开口指向板顶视图六点钟。顶面安装，外壳要求线从正下方进入，允许与此方向相差五度。
+三、传感器标识（silk）。在板顶视图中，两只顶面接口 J1 和 J2 各自的原点往上 4 毫米处，须各有独立的用途文字 SENSOR。左右无偏移，文字锚点允许误差 1 毫米。
+四、生物电采集教学板（bioports 与 stencil）。J1 至 J4 的 1 脚按座号顺接 CH1 到 CH4。驱动导联 DRL 在 J6 的 1 脚，参考导联 REF 在 J5 的 1 脚。顶面 R1 至 R13 全部空贴，顶面的 R14 和底面的 R15 各应装一枚，两者各有两个锡膏开口。仅依照上述要求写约束。
