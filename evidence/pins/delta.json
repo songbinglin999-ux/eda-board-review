@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "summary": {
+    "recovered": 2,
+    "remaining": 0,
+    "new_findings": 0,
+    "needs_review": 0,
+    "confirmed": 0,
+    "constraint_changes": 0,
+    "unchanged_pass": 8
+  },
+  "groups": {
+    "recovered": [
+      {
+        "id": "pin/J1/2",
+        "before": {
+          "id": "pin/J1/2",
+          "kind": "pin",
+          "ref": "J1",
+          "status": "fail",
+          "expected": "SDA",
+          "actual": {
+            "schematic": "SCL",
+            "pcb": "SCL"
+          },
+          "evidence": "根据接口表逐针比较 J1.2 与原理图、PCB。 不符或无该针号：schematic, pcb。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -18,
+            "side": "top"
+          },
+          "pin": "2"
+        },
+        "after": {
+          "id": "pin/J1/2",
+          "kind": "pin",
+          "ref": "J1",
+          "status": "pass",
+          "expected": "SDA",
+          "actual": {
+            "schematic": "SDA",
+            "pcb": "SDA"
+          },
+          "evidence": "根据接口表逐针比较 J1.2 与原理图、PCB。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -18,
+            "side": "top"
+          },
+          "pin": "2"
+        }
+      },
+      {
+        "id": "pin/J1/3",
+        "before": {
+          "id": "pin/J1/3",
+          "kind": "pin",
+          "ref": "J1",
+          "status": "fail",
+          "expected": "SCL",
+          "actual": {
+            "schematic": "SDA",
+            "pcb": "SDA"
+          },
+          "evidence": "根据接口表逐针比较 J1.3 与原理图、PCB。 不符或无该针号：schematic, pcb。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -18,
+            "side": "top"
+          },
+          "pin": "3"
+        },
+        "after": {
+          "id": "pin/J1/3",
+          "kind": "pin",
+          "ref": "J1",
+          "status": "pass",
+          "expected": "SCL",
+          "actual": {
+            "schematic": "SCL",
+            "pcb": "SCL"
+          },
+          "evidence": "根据接口表逐针比较 J1.3 与原理图、PCB。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -18,
+            "side": "top"
+          },
+          "pin": "3"
+        }
+      }
+    ],
+    "remaining": [],
+    "new_findings": [],
+    "needs_review": [],
+    "confirmed": [],
+    "constraint_changes": []
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "summary": {
+    "recovered": 1,
+    "remaining": 0,
+    "new_findings": 0,
+    "needs_review": 0,
+    "confirmed": 0,
+    "constraint_changes": 0,
+    "unchanged_pass": 3
+  },
+  "groups": {
+    "recovered": [
+      {
+        "id": "silkscreen/J1/0",
+        "before": {
+          "id": "silkscreen/J1/0",
+          "kind": "silkscreen",
+          "ref": "J1",
+          "status": "fail",
+          "expected": {
+            "text": "SENSOR",
+            "side": "top",
+            "offset_mm": [
+              0,
+              4
+            ],
+            "radius_mm": 1
+          },
+          "actual": {
+            "anchor_mm": [
+              10,
+              -12.000001000000001
+            ],
+            "marks": []
+          },
+          "evidence": "该面及局部窗口内没有可归属到此位号的用途标识。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -16.000001,
+            "side": "top"
+          }
+        },
+        "after": {
+          "id": "silkscreen/J1/0",
+          "kind": "silkscreen",
+          "ref": "J1",
+          "status": "pass",
+          "expected": {
+            "text": "SENSOR",
+            "side": "top",
+            "offset_mm": [
+              0,
+              4
+            ],
+            "radius_mm": 1
+          },
+          "actual": {
+            "anchor_mm": [
+              10,
+              -12.000001000000001
+            ],
+            "marks": [
+              {
+                "text": "SENSOR",
+                "x_mm": 10,
+                "y_mm": -12,
+                "side": "top",
+                "kind": "string"
+              }
+            ]
+          },
+          "evidence": "在指定面与窗口内找到用途丝印，最近锚点唯一。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -16.000001,
+            "side": "top"
+          }
+        }
+      }
+    ],
+    "remaining": [],
+    "new_findings": [],
+    "needs_review": [],
+    "confirmed": [],
+    "constraint_changes": []
+  }
+}

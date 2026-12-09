@@ -45,6 +45,13 @@ python3 skills/eda-board-review/scripts/inventory.py results/snapshot.json --out
 
 报告每条检查都有稳定的 id、位号、期望值、实际值和依据，适合按 id 比较修改前后结果。`review.py` 的退出码为 0（通过）、1（有确定不符）、3（需人工确认）或 2（输入输出错误）。
 
+用随附的实测报告复现修改前后对照。下列命令会找出已恢复的 J1.2 和 J1.3，其余八项持续通过。换掉或删除约束将单列为约束变化。
+
+```sh
+mkdir -p results
+python3 skills/eda-board-review/scripts/compare.py evidence/pins/faulty/report.json evidence/pins/fixed/report.json --output results/delta.json
+```
+
 ## 与现有工具的分工
 
 | 工程师的问题 | 使用的依据与判断 |

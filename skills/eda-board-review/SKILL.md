@@ -52,4 +52,6 @@ python3 "$SKILL_DIR/scripts/review.py" results/snapshot.json constraints.json --
 
 用户提供修正版时重新提取，按报告中的 id 对齐两个版本，指出已消失、残留和新增的问题。布局距离、走线绕行和碎段、差分耦合、铜岛、手焊测试空间等，需要相应的几何、工艺或机械尺寸。只列可观察对象与待确认的依据，避免把计数解释为合格。
 
+运行 `python3 "$SKILL_DIR/scripts/compare.py" before-report.json after-report.json --output results/delta.json`。约束不变且同一项从 fail 变为 pass 才算修复；删除约束、改动目标值或新增检查会记录为约束变化。
+
 需要覆盖六类改板问题时，执行 `python3 "$SKILL_DIR/scripts/inventory.py" results/snapshot.json --output results/inventory.json`。每项列出工程对象、要检查的具体问题、尚需的设计或工艺依据。它们作为人工复核清单单独展示，避免把六项提示加入已确认的故障计数。

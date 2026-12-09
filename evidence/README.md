@@ -23,3 +23,13 @@
 在 Codex（OpenAI）中另开独立任务，先只提供自然语言装配要求和本 Skill，要求自行整理约束。生成约束后才提供待审工程，工程路径没有标注故障位置。该任务重新启动官方 CLI，读出原生工程并运行核查。J1 的用途文字缺失，J2 通过，原理图和 PCB 各 0 条 DRC。独立生成的约束与用例约束的 JSON 值一致，实际报告逐项一致。Anthropic 宿主仍待实测。
 
 [自然语言输入](codex/装配依据.txt) · [模型生成的约束](codex/constraints.json) · [独立快照](codex/snapshot.json) · [独立报告](codex/report.json)
+
+实测宿主为 Codex，配置的 OpenAI 模型标识为 `gpt-6.2-astra`，测试日期为 2026-12-09。复现时，在新的 Codex 聊天中加载本项目的 `eda-board-review` 技能，提供上述自然语言输入，请模型生成 `constraints.json`。再将 `examples/silk/faulty` 整个文件夹复制到不带结果提示的路径交给它。底层调用可按下列命令复核。
+
+```sh
+mkdir -p results
+python3 skills/eda-board-review/scripts/extract.py examples/silk/faulty/Silk.eprj3 --output results/host-snapshot.json
+python3 skills/eda-board-review/scripts/review.py results/host-snapshot.json evidence/codex/constraints.json --output results/host-report.json
+```
+
+预期第二条 Python 命令返回 1，报告共 3 项通过、1 项确定不符。用 `compare.py` 对比三个案例的故障与修正版，可分别复核 [两个针脚恢复](pins/delta.json)、[排线入口恢复](orientation/delta.json) 和 [丝印恢复](silk/delta.json)。
