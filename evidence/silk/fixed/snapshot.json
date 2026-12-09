@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "components": {
+    "J1": {
+      "x_mm": 10,
+      "y_mm": -16.000001,
+      "side": "top",
+      "rotation_deg": 0,
+      "pins": {
+        "1": "VDD",
+        "2": "DATA",
+        "3": "GND"
+      }
+    },
+    "J2": {
+      "x_mm": 28,
+      "y_mm": -16.000001,
+      "side": "top",
+      "rotation_deg": 0,
+      "pins": {
+        "1": "VDD",
+        "2": "DATA",
+        "3": "GND"
+      }
+    }
+  },
+  "schematic_pins": {
+    "J1": {
+      "1": "VDD",
+      "2": "DATA",
+      "3": "GND"
+    },
+    "J2": {
+      "1": "VDD",
+      "2": "DATA",
+      "3": "GND"
+    }
+  },
+  "silkscreen": [
+    {
+      "text": "SENSOR",
+      "x_mm": 10,
+      "y_mm": -12,
+      "side": "top",
+      "kind": "string"
+    },
+    {
+      "text": "SENSOR",
+      "x_mm": 28,
+      "y_mm": -12,
+      "side": "top",
+      "kind": "string"
+    },
+    {
+      "text": "J1",
+      "x_mm": 6.899999,
+      "y_mm": -15.799999,
+      "side": "top",
+      "kind": "attribute"
+    },
+    {
+      "text": "J2",
+      "x_mm": 24.900001,
+      "y_mm": -15.799999,
+      "side": "top",
+      "kind": "attribute"
+    }
+  ],
+  "drc": {
+    "pcb_count": 0,
+    "sch_count": 0
+  },
+  "geometry": {
+    "line_primitive_count": 3,
+    "net_lines": [
+      {
+        "id": "2c1ad0e7949a27ba",
+        "net": "DATA",
+        "layer_id": 1,
+        "start_mm": [
+          10,
+          -18.54
+        ],
+        "end_mm": [
+          28,
+          -18.54
+        ],
+        "width_mm": 0.3
+      },
+      {
+        "id": "613d1f4627f27786",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          10,
+          -21.08
+        ],
+        "end_mm": [
+          28,
+          -21.08
+        ],
+        "width_mm": 0.3
+      },
+      {
+        "id": "731864e386ad46a2",
+        "net": "VDD",
+        "layer_id": 1,
+        "start_mm": [
+          10,
+          -16
+        ],
+        "end_mm": [
+          28,
+          -16
+        ],
+        "width_mm": 0.3
+      }
+    ],
+    "vias": 0,
+    "filled_copper_primitive_count": 0,
+    "pours": [],
+    "ratlines": 0,
+    "pcb_violations": [],
+    "schematic_violations": []
+  },
+  "coordinate_system": "PCB native origin, top view, +X right, +Y up; mm; native CCW rotation about placement origin. Silk coordinates are text anchors.",
+  "silk_scope": "Top/bottom board text strings and visible board text attributes. Excludes artwork outlines, raster images and footprint-internal graphics."
+}

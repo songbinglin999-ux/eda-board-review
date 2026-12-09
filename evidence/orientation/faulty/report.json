@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "fail",
+  "summary": {
+    "pass": 2,
+    "fail": 1,
+    "needs_review": 0
+  },
+  "checks": [
+    {
+      "id": "drc/pcb_count",
+      "kind": "drc",
+      "ref": null,
+      "status": "pass",
+      "expected": 0,
+      "actual": 0,
+      "evidence": "快照原生 DRC 字段 pcb_count；数值为报告的违规条数。"
+    },
+    {
+      "id": "drc/sch_count",
+      "kind": "drc",
+      "ref": null,
+      "status": "pass",
+      "expected": 0,
+      "actual": 0,
+      "evidence": "快照原生 DRC 字段 sch_count；数值为报告的违规条数。"
+    },
+    {
+      "id": "orientation/J1",
+      "kind": "orientation",
+      "ref": "J1",
+      "status": "fail",
+      "expected": {
+        "footprint_entry_deg": 270,
+        "expected_entry_deg": 270,
+        "expected_side": "top",
+        "tolerance_deg": 5
+      },
+      "actual": {
+        "side": "top",
+        "rotation_deg": 90,
+        "entry_deg": 0,
+        "error_deg": 90
+      },
+      "evidence": "板顶视逆时针；底面先沿局部 X 轴镜像，再旋转。方向从器件中心指向插入口。",
+      "position": {
+        "x_mm": 20.000001,
+        "y_mm": -20.000001,
+        "side": "top"
+      }
+    }
+  ]
+}

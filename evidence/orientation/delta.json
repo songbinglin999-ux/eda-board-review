@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "summary": {
+    "recovered": 1,
+    "remaining": 0,
+    "new_findings": 0,
+    "needs_review": 0,
+    "confirmed": 0,
+    "constraint_changes": 0,
+    "unchanged_pass": 2
+  },
+  "groups": {
+    "recovered": [
+      {
+        "id": "orientation/J1",
+        "before": {
+          "id": "orientation/J1",
+          "kind": "orientation",
+          "ref": "J1",
+          "status": "fail",
+          "expected": {
+            "footprint_entry_deg": 270,
+            "expected_entry_deg": 270,
+            "expected_side": "top",
+            "tolerance_deg": 5
+          },
+          "actual": {
+            "side": "top",
+            "rotation_deg": 90,
+            "entry_deg": 0,
+            "error_deg": 90
+          },
+          "evidence": "板顶视逆时针；底面先沿局部 X 轴镜像，再旋转。方向从器件中心指向插入口。",
+          "position": {
+            "x_mm": 20.000001,
+            "y_mm": -20.000001,
+            "side": "top"
+          }
+        },
+        "after": {
+          "id": "orientation/J1",
+          "kind": "orientation",
+          "ref": "J1",
+          "status": "pass",
+          "expected": {
+            "footprint_entry_deg": 270,
+            "expected_entry_deg": 270,
+            "expected_side": "top",
+            "tolerance_deg": 5
+          },
+          "actual": {
+            "side": "top",
+            "rotation_deg": 0,
+            "entry_deg": 270,
+            "error_deg": 0
+          },
+          "evidence": "板顶视逆时针；底面先沿局部 X 轴镜像，再旋转。方向从器件中心指向插入口。",
+          "position": {
+            "x_mm": 20.000001,
+            "y_mm": -20.000001,
+            "side": "top"
+          }
+        }
+      }
+    ],
+    "remaining": [],
+    "new_findings": [],
+    "needs_review": [],
+    "confirmed": [],
+    "constraint_changes": []
+  }
+}

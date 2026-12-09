@@ -1,0 +1,53 @@
+[
+  {
+    "case": "pins",
+    "version": "correct",
+    "status": "pass",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 10,
+      "fail": 0,
+      "needs_review": 0
+    },
+    "alerts": []
+  },
+  {
+    "case": "pins",
+    "version": "faulty",
+    "status": "fail",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 8,
+      "fail": 2,
+      "needs_review": 0
+    },
+    "alerts": [
+      "pin/J1/2",
+      "pin/J1/3"
+    ]
+  },
+  {
+    "case": "pins",
+    "version": "fixed",
+    "status": "pass",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 10,
+      "fail": 0,
+      "needs_review": 0
+    },
+    "alerts": []
+  }
+]

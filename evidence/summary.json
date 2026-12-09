@@ -1,0 +1,10 @@
+{
+  "native_projects": 9,
+  "known_faults": 4,
+  "true_positives": 4,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "after_fix_alerts": 0,
+  "native_drc_total": 0,
+  "native_ratlines_total": 0
+}

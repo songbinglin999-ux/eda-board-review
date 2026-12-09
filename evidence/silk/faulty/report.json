@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "fail",
+  "summary": {
+    "pass": 3,
+    "fail": 1,
+    "needs_review": 0
+  },
+  "checks": [
+    {
+      "id": "drc/pcb_count",
+      "kind": "drc",
+      "ref": null,
+      "status": "pass",
+      "expected": 0,
+      "actual": 0,
+      "evidence": "快照原生 DRC 字段 pcb_count；数值为报告的违规条数。"
+    },
+    {
+      "id": "drc/sch_count",
+      "kind": "drc",
+      "ref": null,
+      "status": "pass",
+      "expected": 0,
+      "actual": 0,
+      "evidence": "快照原生 DRC 字段 sch_count；数值为报告的违规条数。"
+    },
+    {
+      "id": "silkscreen/J1/0",
+      "kind": "silkscreen",
+      "ref": "J1",
+      "status": "fail",
+      "expected": {
+        "text": "SENSOR",
+        "side": "top",
+        "offset_mm": [
+          0,
+          4
+        ],
+        "radius_mm": 1
+      },
+      "actual": {
+        "anchor_mm": [
+          10,
+          -12.000001000000001
+        ],
+        "marks": []
+      },
+      "evidence": "该面及局部窗口内没有可归属到此位号的用途标识。",
+      "position": {
+        "x_mm": 10,
+        "y_mm": -16.000001,
+        "side": "top"
+      }
+    },
+    {
+      "id": "silkscreen/J2/0",
+      "kind": "silkscreen",
+      "ref": "J2",
+      "status": "pass",
+      "expected": {
+        "text": "SENSOR",
+        "side": "top",
+        "offset_mm": [
+          0,
+          4
+        ],
+        "radius_mm": 1
+      },
+      "actual": {
+        "anchor_mm": [
+          28,
+          -12.000001000000001
+        ],
+        "marks": [
+          {
+            "text": "SENSOR",
+            "x_mm": 28,
+            "y_mm": -12,
+            "side": "top",
+            "kind": "string"
+          }
+        ]
+      },
+      "evidence": "在指定面与窗口内找到用途丝印，最近锚点唯一。",
+      "position": {
+        "x_mm": 28,
+        "y_mm": -16.000001,
+        "side": "top"
+      }
+    }
+  ]
+}
