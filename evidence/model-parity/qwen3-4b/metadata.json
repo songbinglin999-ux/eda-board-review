@@ -1,0 +1,49 @@
+{
+  "provider": "Alibaba / Qwen",
+  "model_repo": "Qwen/Qwen3-4B-GGUF",
+  "model_revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+  "model_file": "Qwen3-4B-Q4_K_M.gguf",
+  "model_file_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "prompt_sha256": "cedf0b91ea09d3839e8bef692f39c53989e14d013edf2fbd0ab098f7222c585f",
+  "llama_cpp_release": "b13095",
+  "llama_cpp_build": "version: 1.1.1-dev (build 13095, commit de96f03cd)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64",
+  "server_options": [
+    "--offline",
+    "--no-ui",
+    "--host",
+    "<local-unix-socket>",
+    "--parallel",
+    "1",
+    "--ctx-size",
+    "8192",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--reasoning-format",
+    "deepseek"
+  ],
+  "request_options": {
+    "model": "Qwen3-4B-Q4_K_M",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 3072
+  },
+  "response": {
+    "id": "chatcmpl-A8xZSX4bQ5fIEntQ2D50fHbD1Z8usYAo",
+    "model": "Qwen3-4B-Q4_K_M",
+    "usage": {
+      "completion_tokens": 469,
+      "prompt_tokens": 628,
+      "total_tokens": 1097,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "created": 1796831575,
+    "system_fingerprint": "b13095-de96f03cd"
+  },
+  "finish_reason": "stop",
+  "answer_sha256": "7c8bcbaa7825f1eef5718ec1e068fe64529222d4f449d1d26f1f916755e07926",
+  "platform": "Darwin arm64",
+  "recorded_at_utc": "2026-12-09T15:52:55.235811+00:00"
+}

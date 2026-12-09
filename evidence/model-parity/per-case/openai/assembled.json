@@ -1,0 +1,130 @@
+{
+  "bioports": {
+    "components": {
+      "J1": {
+        "pins": {
+          "1": "CH1"
+        }
+      },
+      "J2": {
+        "pins": {
+          "1": "CH2"
+        }
+      },
+      "J3": {
+        "pins": {
+          "1": "CH3"
+        }
+      },
+      "J4": {
+        "pins": {
+          "1": "CH4"
+        }
+      },
+      "J5": {
+        "pins": {
+          "1": "REF"
+        }
+      },
+      "J6": {
+        "pins": {
+          "1": "DRL"
+        }
+      }
+    },
+    "schema": 1
+  },
+  "orientation": {
+    "components": {
+      "J1": {
+        "orientation": {
+          "expected_entry_deg": 270,
+          "expected_side": "top",
+          "footprint_entry_deg": 270,
+          "tolerance_deg": 5
+        }
+      }
+    },
+    "schema": 1
+  },
+  "pins": {
+    "components": {
+      "J1": {
+        "pins": {
+          "1": "GND",
+          "2": "SDA",
+          "3": "SCL",
+          "4": "VDD"
+        }
+      },
+      "J2": {
+        "pins": {
+          "1": "GND",
+          "2": "SDA",
+          "3": "SCL",
+          "4": "VDD"
+        }
+      }
+    },
+    "schema": 1
+  },
+  "silk": {
+    "components": {
+      "J1": {
+        "silkscreen": [
+          {
+            "offset_mm": [
+              0,
+              4
+            ],
+            "radius_mm": 1,
+            "side": "top",
+            "text": "SENSOR"
+          }
+        ]
+      },
+      "J2": {
+        "silkscreen": [
+          {
+            "offset_mm": [
+              0,
+              4
+            ],
+            "radius_mm": 1,
+            "side": "top",
+            "text": "SENSOR"
+          }
+        ]
+      }
+    },
+    "schema": 1
+  },
+  "stencil": {
+    "dnp": {
+      "R1": "top",
+      "R10": "top",
+      "R11": "top",
+      "R12": "top",
+      "R13": "top",
+      "R2": "top",
+      "R3": "top",
+      "R4": "top",
+      "R5": "top",
+      "R6": "top",
+      "R7": "top",
+      "R8": "top",
+      "R9": "top"
+    },
+    "fitted": {
+      "R14": {
+        "layer": "top",
+        "openings": 2
+      },
+      "R15": {
+        "layer": "bottom",
+        "openings": 2
+      }
+    },
+    "schema": 1
+  }
+}

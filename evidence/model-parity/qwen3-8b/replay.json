@@ -1,0 +1,137 @@
+{
+  "answer_sha256": "fa14d1527f524f5504d93cc42d9ddd841c818af48049f3af7e857179098e87a0",
+  "validator_sha256": {
+    "review.py": "f112161e3b1947e7307ccdc9b2ff329d18dcc85f4e29be91888c8ef9d2be5582",
+    "stencil.py": "85cd02056d6706234d1607cdc1b72598dbbd6042154b36e05d4aa0c5caf690d6"
+  },
+  "exact_rule_match": {
+    "bioports": false,
+    "orientation": false,
+    "pins": false,
+    "silk": false,
+    "stencil": false
+  },
+  "runs": [
+    {
+      "case": "pins",
+      "version": "correct",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "pins",
+      "version": "faulty",
+      "exit_code": 2,
+      "expected_exit_code": 1,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "pins",
+      "version": "fixed",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "orientation",
+      "version": "correct",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "orientation",
+      "version": "faulty",
+      "exit_code": 2,
+      "expected_exit_code": 1,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "orientation",
+      "version": "fixed",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "silk",
+      "version": "correct",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "silk",
+      "version": "faulty",
+      "exit_code": 2,
+      "expected_exit_code": 1,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "silk",
+      "version": "fixed",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "bioports",
+      "version": "correct",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "bioports",
+      "version": "faulty",
+      "exit_code": 2,
+      "expected_exit_code": 1,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "bioports",
+      "version": "fixed",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "stencil",
+      "version": "correct",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "stencil",
+      "version": "faulty",
+      "exit_code": 2,
+      "expected_exit_code": 1,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    },
+    {
+      "case": "stencil",
+      "version": "fixed",
+      "exit_code": 2,
+      "expected_exit_code": 0,
+      "input_error": "Validator rejected this input",
+      "identical_to_published": false
+    }
+  ],
+  "pass": false
+}

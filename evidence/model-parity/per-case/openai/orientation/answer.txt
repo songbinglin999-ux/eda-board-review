@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "components": {
+    "J1": {
+      "orientation": {
+        "footprint_entry_deg": 270,
+        "expected_entry_deg": 270,
+        "expected_side": "top",
+        "tolerance_deg": 5
+      }
+    }
+  }
+}

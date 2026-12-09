@@ -1,0 +1,248 @@
+{
+  "answer_sha256": "868825ca7a13c494906d87c716b323e93cb70c921541946c43e640bb3f75bb81",
+  "validator_sha256": {
+    "review.py": "f112161e3b1947e7307ccdc9b2ff329d18dcc85f4e29be91888c8ef9d2be5582",
+    "stencil.py": "85cd02056d6706234d1607cdc1b72598dbbd6042154b36e05d4aa0c5caf690d6"
+  },
+  "exact_rule_match": {
+    "bioports": true,
+    "orientation": true,
+    "pins": true,
+    "silk": true,
+    "stencil": true
+  },
+  "runs": [
+    {
+      "case": "pins",
+      "version": "correct",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 10,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true,
+      "snapshot_sha256": "4ecbf596a83ec9ec7311b47ed0e7243ae0e3457b8cb52c286f7cb57ba9311aad"
+    },
+    {
+      "case": "pins",
+      "version": "faulty",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "summary": {
+        "pass": 8,
+        "fail": 2,
+        "needs_review": 0
+      },
+      "alerts": [
+        "pin/J1/2",
+        "pin/J1/3"
+      ],
+      "identical_to_published": true,
+      "snapshot_sha256": "145a373a3510bb264751f3ce48591974542683f7973bdafcd34718298088cd8f"
+    },
+    {
+      "case": "pins",
+      "version": "fixed",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 10,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true,
+      "snapshot_sha256": "2d8d6ccd2e519bec20869b9f0bd3251affd8ae6473b07a86d5b1f6a7db535797"
+    },
+    {
+      "case": "orientation",
+      "version": "correct",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 3,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true,
+      "snapshot_sha256": "f01c04949a8813329e86a2b113af8be1fe36b1cbdcd2cd49a1df3d2668b23559"
+    },
+    {
+      "case": "orientation",
+      "version": "faulty",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "summary": {
+        "pass": 2,
+        "fail": 1,
+        "needs_review": 0
+      },
+      "alerts": [
+        "orientation/J1"
+      ],
+      "identical_to_published": true,
+      "snapshot_sha256": "a14cf8b4adaa265301a8ba48650479721cf1bed3630aaa560fb44add9a47789f"
+    },
+    {
+      "case": "orientation",
+      "version": "fixed",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 3,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true,
+      "snapshot_sha256": "3316b972258ef784c4b5056a8ef47c8386d00e24db75c4bbffe401d4c3a6751f"
+    },
+    {
+      "case": "silk",
+      "version": "correct",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 4,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true,
+      "snapshot_sha256": "1b41df559d0a0d442edc9ed94f2ed0c0e3aaa923d3961d34591cea0f66693b65"
+    },
+    {
+      "case": "silk",
+      "version": "faulty",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "summary": {
+        "pass": 3,
+        "fail": 1,
+        "needs_review": 0
+      },
+      "alerts": [
+        "silkscreen/J1/0"
+      ],
+      "identical_to_published": true,
+      "snapshot_sha256": "8736067fbd91a5f036d8bc3379f3ac8bd2c762a061abcdf91f47906bb3ccc1e9"
+    },
+    {
+      "case": "silk",
+      "version": "fixed",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 4,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true,
+      "snapshot_sha256": "1b41df559d0a0d442edc9ed94f2ed0c0e3aaa923d3961d34591cea0f66693b65"
+    },
+    {
+      "case": "bioports",
+      "version": "correct",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 8,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true,
+      "snapshot_sha256": "2f8862e2724d0282fa142f116c5b4c60f4a337353d7dfed87b93df0be35f7717"
+    },
+    {
+      "case": "bioports",
+      "version": "faulty",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "summary": {
+        "pass": 6,
+        "fail": 2,
+        "needs_review": 0
+      },
+      "alerts": [
+        "pin/J3/1",
+        "pin/J4/1"
+      ],
+      "identical_to_published": true,
+      "snapshot_sha256": "a032d931f922f84570ae6303ef1ae829b9d81a3eb92e0386fbc263b36f42a832"
+    },
+    {
+      "case": "bioports",
+      "version": "fixed",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 8,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true,
+      "snapshot_sha256": "4acffe8008a5cdd6d7e08595cb45b48c491d689bc68812a61befa5077f45e11a"
+    },
+    {
+      "case": "stencil",
+      "version": "correct",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 15,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true
+    },
+    {
+      "case": "stencil",
+      "version": "faulty",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "summary": {
+        "pass": 2,
+        "fail": 13,
+        "needs_review": 0
+      },
+      "alerts": [
+        "stencil/R1",
+        "stencil/R10",
+        "stencil/R11",
+        "stencil/R12",
+        "stencil/R13",
+        "stencil/R2",
+        "stencil/R3",
+        "stencil/R4",
+        "stencil/R5",
+        "stencil/R6",
+        "stencil/R7",
+        "stencil/R8",
+        "stencil/R9"
+      ],
+      "identical_to_published": true
+    },
+    {
+      "case": "stencil",
+      "version": "fixed",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "summary": {
+        "pass": 15,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "identical_to_published": true
+    }
+  ],
+  "pass": true
+}

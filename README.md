@@ -32,6 +32,10 @@
 
 我们锁定 SparkFun 已公开销售的 SEN-15440 环境传感器板，原样检查，未植入故障。参赛工具按独立的 Qwiic 板端定义核对两个接口，8 个针脚全部吻合。另用 KiCad 从原始 PCB 沿铜线追到传感器，核实商品页所述 5 V 主机兼容性的接线条件。人工对照还确认上游 README 列出的生产拼板目录缺失。本次检查范围内未确认板级缺陷，原生原理图和 PCB DRC 两项仍为待核。[完整证据与复现命令](evidence/external/sparkfun-sen15440/README.md)
 
+## 同一版本的多模型验证
+
+将四个案例的工程师装配要求分别交给 OpenAI Codex 和本地运行的阿里千问，保留原始答复，再在同一批 12 份嘉立创原生快照和制造文件上验收。固定模型逐案测试中，OpenAI 的 `gpt-6.1-sol` 通过 4/4 个案例，15/15 份报告和退出码符合基线。阿里 Qwen3.5-9B 通过 3/4 个案例，12/15 份报告和退出码符合基线。它正确处理了倒序针表、排线方向、导联和 13 个空贴位号，但漏写了丝印的 1 mm 容差，丝印三版均为待核。[双厂商逐例实测](evidence/model-parity/README.md)
+
 ## 使用方式
 
 安装支持命令行的嘉立创 EDA 专业版和 Python 3.9 以上。示例以 macOS 的终端命令展示。已在 Apple Silicon 的嘉立创 EDA 专业版 4.1.126 上运行。可根据本机安装情况设置 `EDA_CLI`，指向桌面客户端的可执行文件。若 `lceda-pro` 或 `easyeda-pro` 已在 PATH 中，可跳过该设置。[官方 CLI 接入说明](https://github.com/easyeda/easyeda-cli-skill)
