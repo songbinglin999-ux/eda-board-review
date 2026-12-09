@@ -51,3 +51,5 @@ python3 "$SKILL_DIR/scripts/review.py" results/snapshot.json constraints.json --
 先给工程师会影响接线或装配的问题。每条列出位号、针号或坐标、约束来源、期望、实测和证据。把原理图和 PCB 的 DRC 条数各自列出。不要用 DRC 通过推断线束装配方向正确。
 
 用户提供修正版时重新提取，按报告中的 id 对齐两个版本，指出已消失、残留和新增的问题。布局距离、走线绕行和碎段、差分耦合、铜岛、手焊测试空间等，需要相应的几何、工艺或机械尺寸。只列可观察对象与待确认的依据，避免把计数解释为合格。
+
+需要覆盖六类改板问题时，执行 `python3 "$SKILL_DIR/scripts/inventory.py" results/snapshot.json --output results/inventory.json`。每项列出工程对象、要检查的具体问题、尚需的设计或工艺依据。它们作为人工复核清单单独展示，避免把六项提示加入已确认的故障计数。
