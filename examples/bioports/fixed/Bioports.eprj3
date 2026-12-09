@@ -1,0 +1,72 @@
+{
+  "name": "Bioports",
+  "owner_uuid": "59cead6808cdbce7c6edbf59fbf00f7c",
+  "creator_uuid": "59cead6808cdbce7c6edbf59fbf00f7c",
+  "created_at": "2026-12-09 19:20:10",
+  "updated_at": "2026-12-09 19:20:10",
+  "modifier_uuid": "59cead6808cdbce7c6edbf59fbf00f7c",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "392a68e1be4f2f8a": {
+        "uuid": "392a68e1be4f2f8a",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "f0f446d5ef462723": {
+        "uuid": "f0f446d5ef462723",
+        "name": "Bioports",
+        "board": "392a68e1be4f2f8a",
+        "source": "",
+        "version": "1796811610351",
+        "updateTime": 1796811610351
+      }
+    },
+    "sheets": {
+      "b0097c3ee5c5f8a9": {
+        "uuid": "b0097c3ee5c5f8a9",
+        "title": "Bioports",
+        "schematic_uuid": "f0f446d5ef462723",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796811610351",
+        "updateTime": 1796811610351
+      }
+    },
+    "pcbs": {
+      "4b25412cedc9a220": {
+        "uuid": "4b25412cedc9a220",
+        "title": "PCB1",
+        "board": "392a68e1be4f2f8a",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796811702951",
+        "updateTime": 1796811702951
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "59cead6808cdbce7c6edbf59fbf00f7c"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

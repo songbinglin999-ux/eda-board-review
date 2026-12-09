@@ -1,0 +1,40 @@
+{
+  "units": "micrometers",
+  "method": "Multiset comparison of center X/Y and rectangular aperture width/height. Rectangles must match including multiplicity. Coordinates are top view, Gerber absolute origin.",
+  "exporters": [
+    "JLCEDA Pro 4.1.126 native Gerber",
+    "KiCad 10.0.7 X2"
+  ],
+  "versions": {
+    "correct": {
+      "top": {
+        "matching_rectangular_apertures": 2,
+        "canonical_center_size_list_sha256": "7466e4c7162fbe0f0754fd0e259c105b8e5672f0a090f20f563180828b1841af"
+      },
+      "bottom": {
+        "matching_rectangular_apertures": 2,
+        "canonical_center_size_list_sha256": "014131c284466c6bbb5d914d2165109334d6f9d8b0341f32680a8621706d3a67"
+      }
+    },
+    "faulty": {
+      "top": {
+        "matching_rectangular_apertures": 28,
+        "canonical_center_size_list_sha256": "d983f70aa84f53eb22a2f46cb5edd9f60785471eb448e664aa6da048d2dd0cb4"
+      },
+      "bottom": {
+        "matching_rectangular_apertures": 2,
+        "canonical_center_size_list_sha256": "014131c284466c6bbb5d914d2165109334d6f9d8b0341f32680a8621706d3a67"
+      }
+    },
+    "fixed": {
+      "top": {
+        "matching_rectangular_apertures": 2,
+        "canonical_center_size_list_sha256": "7466e4c7162fbe0f0754fd0e259c105b8e5672f0a090f20f563180828b1841af"
+      },
+      "bottom": {
+        "matching_rectangular_apertures": 2,
+        "canonical_center_size_list_sha256": "014131c284466c6bbb5d914d2165109334d6f9d8b0341f32680a8621706d3a67"
+      }
+    }
+  }
+}

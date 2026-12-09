@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "summary": {
+    "recovered": 2,
+    "remaining": 0,
+    "new_findings": 0,
+    "needs_review": 0,
+    "confirmed": 0,
+    "constraint_changes": 0,
+    "unchanged_pass": 6
+  },
+  "groups": {
+    "recovered": [
+      {
+        "id": "pin/J3/1",
+        "before": {
+          "id": "pin/J3/1",
+          "kind": "pin",
+          "ref": "J3",
+          "status": "fail",
+          "expected": "CH3",
+          "actual": {
+            "schematic": "CH4",
+            "pcb": "CH4"
+          },
+          "evidence": "根据接口表逐针比较 J3.1 与原理图、PCB。 不符或无该针号：schematic, pcb。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -26.999999,
+            "side": "top"
+          },
+          "pin": "1"
+        },
+        "after": {
+          "id": "pin/J3/1",
+          "kind": "pin",
+          "ref": "J3",
+          "status": "pass",
+          "expected": "CH3",
+          "actual": {
+            "schematic": "CH3",
+            "pcb": "CH3"
+          },
+          "evidence": "根据接口表逐针比较 J3.1 与原理图、PCB。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -26.999999,
+            "side": "top"
+          },
+          "pin": "1"
+        }
+      },
+      {
+        "id": "pin/J4/1",
+        "before": {
+          "id": "pin/J4/1",
+          "kind": "pin",
+          "ref": "J4",
+          "status": "fail",
+          "expected": "CH4",
+          "actual": {
+            "schematic": "CH3",
+            "pcb": "CH3"
+          },
+          "evidence": "根据接口表逐针比较 J4.1 与原理图、PCB。 不符或无该针号：schematic, pcb。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -35.999999,
+            "side": "top"
+          },
+          "pin": "1"
+        },
+        "after": {
+          "id": "pin/J4/1",
+          "kind": "pin",
+          "ref": "J4",
+          "status": "pass",
+          "expected": "CH4",
+          "actual": {
+            "schematic": "CH4",
+            "pcb": "CH4"
+          },
+          "evidence": "根据接口表逐针比较 J4.1 与原理图、PCB。",
+          "position": {
+            "x_mm": 10,
+            "y_mm": -35.999999,
+            "side": "top"
+          },
+          "pin": "1"
+        }
+      }
+    ],
+    "remaining": [],
+    "new_findings": [],
+    "needs_review": [],
+    "confirmed": [],
+    "constraint_changes": []
+  }
+}

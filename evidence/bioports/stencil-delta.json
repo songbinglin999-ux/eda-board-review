@@ -1,0 +1,528 @@
+{
+  "schema": 1,
+  "summary": {
+    "recovered": 13,
+    "remaining": 0,
+    "new_findings": 0,
+    "needs_review": 0,
+    "confirmed": 0,
+    "constraint_changes": 0,
+    "unchanged_pass": 2
+  },
+  "groups": {
+    "recovered": [
+      {
+        "id": "stencil/R1",
+        "before": {
+          "id": "stencil/R1",
+          "kind": "stencil",
+          "ref": "R1",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R1",
+          "kind": "stencil",
+          "ref": "R1",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R10",
+        "before": {
+          "id": "stencil/R10",
+          "kind": "stencil",
+          "ref": "R10",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R10",
+          "kind": "stencil",
+          "ref": "R10",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R11",
+        "before": {
+          "id": "stencil/R11",
+          "kind": "stencil",
+          "ref": "R11",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R11",
+          "kind": "stencil",
+          "ref": "R11",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R12",
+        "before": {
+          "id": "stencil/R12",
+          "kind": "stencil",
+          "ref": "R12",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R12",
+          "kind": "stencil",
+          "ref": "R12",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R13",
+        "before": {
+          "id": "stencil/R13",
+          "kind": "stencil",
+          "ref": "R13",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R13",
+          "kind": "stencil",
+          "ref": "R13",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R2",
+        "before": {
+          "id": "stencil/R2",
+          "kind": "stencil",
+          "ref": "R2",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R2",
+          "kind": "stencil",
+          "ref": "R2",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R3",
+        "before": {
+          "id": "stencil/R3",
+          "kind": "stencil",
+          "ref": "R3",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R3",
+          "kind": "stencil",
+          "ref": "R3",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R4",
+        "before": {
+          "id": "stencil/R4",
+          "kind": "stencil",
+          "ref": "R4",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R4",
+          "kind": "stencil",
+          "ref": "R4",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R5",
+        "before": {
+          "id": "stencil/R5",
+          "kind": "stencil",
+          "ref": "R5",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R5",
+          "kind": "stencil",
+          "ref": "R5",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R6",
+        "before": {
+          "id": "stencil/R6",
+          "kind": "stencil",
+          "ref": "R6",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R6",
+          "kind": "stencil",
+          "ref": "R6",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R7",
+        "before": {
+          "id": "stencil/R7",
+          "kind": "stencil",
+          "ref": "R7",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R7",
+          "kind": "stencil",
+          "ref": "R7",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R8",
+        "before": {
+          "id": "stencil/R8",
+          "kind": "stencil",
+          "ref": "R8",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R8",
+          "kind": "stencil",
+          "ref": "R8",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      },
+      {
+        "id": "stencil/R9",
+        "before": {
+          "id": "stencil/R9",
+          "kind": "stencil",
+          "ref": "R9",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 2,
+            "bottom": 0
+          },
+          "status": "fail"
+        },
+        "after": {
+          "id": "stencil/R9",
+          "kind": "stencil",
+          "ref": "R9",
+          "expected": {
+            "role": "dnp",
+            "layer": "top",
+            "top": 0,
+            "bottom": 0
+          },
+          "actual": {
+            "bom_layer": null,
+            "cpl_layer": null,
+            "top": 0,
+            "bottom": 0
+          },
+          "status": "pass"
+        }
+      }
+    ],
+    "remaining": [],
+    "new_findings": [],
+    "needs_review": [],
+    "confirmed": [],
+    "constraint_changes": []
+  }
+}

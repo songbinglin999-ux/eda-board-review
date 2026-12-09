@@ -1,0 +1,9 @@
+Designator,Layer,Value,Footprint
+J1,top,PORT1,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+J2,top,PORT2,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+J3,top,PORT3,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+J4,top,PORT4,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+J5,top,PORT5,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+J6,top,PORT6,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+R14,top,10k,Teaching:R_0603_Fitted
+R15,bottom,10k,Teaching:R_0603_Fitted
