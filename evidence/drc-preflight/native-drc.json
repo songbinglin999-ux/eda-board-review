@@ -1,0 +1,79 @@
+{
+  "correct": {
+    "template": "JLCPCB Capability(Two Layers Board)",
+    "net": "SDA",
+    "layer_id": 1,
+    "net_rule": "default",
+    "rule_name": "copperThickness1oz",
+    "min_width_mm": 0.127,
+    "default_width_mm": 0.254,
+    "max_width_mm": 2.54,
+    "width_mil": 11.81102361,
+    "width_mm": 0.3,
+    "primitive_id": "09c12fded0a82417",
+    "drc": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": []
+    }
+  },
+  "faulty": {
+    "template": "JLCPCB Capability(Two Layers Board)",
+    "net": "SDA",
+    "layer_id": 1,
+    "net_rule": "default",
+    "rule_name": "copperThickness1oz",
+    "min_width_mm": 0.127,
+    "default_width_mm": 0.254,
+    "max_width_mm": 2.54,
+    "width_mil": 3,
+    "width_mm": 0.0762,
+    "primitive_id": "09c12fded0a82417",
+    "drc": {
+      "state": "failed",
+      "totalCount": 1,
+      "failedItems": 0,
+      "violations": [
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Track Error",
+          "layerIds": [
+            1
+          ],
+          "position": {
+            "x": 787.4016,
+            "y": -808.6614
+          },
+          "obj1": "09c12fded0a82417",
+          "obj1Type": "",
+          "explanation": "copperThickness1oz",
+          "globalIndex": "err0"
+        }
+      ]
+    },
+    "violation_position_mm": {
+      "x": 20.0,
+      "y": -20.54
+    }
+  },
+  "fixed": {
+    "template": "JLCPCB Capability(Two Layers Board)",
+    "net": "SDA",
+    "layer_id": 1,
+    "net_rule": "default",
+    "rule_name": "copperThickness1oz",
+    "min_width_mm": 0.127,
+    "default_width_mm": 0.254,
+    "max_width_mm": 2.54,
+    "width_mil": 11.811,
+    "width_mm": 0.2999994,
+    "primitive_id": "09c12fded0a82417",
+    "drc": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": []
+    }
+  }
+}

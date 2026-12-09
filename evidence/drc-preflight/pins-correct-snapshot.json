@@ -1,0 +1,813 @@
+{
+  "schema": 1,
+  "components": {
+    "J1": {
+      "x_mm": 10,
+      "y_mm": -18,
+      "side": "top",
+      "rotation_deg": 0,
+      "pins": {
+        "1": "GND",
+        "2": "SDA",
+        "3": "SCL",
+        "4": "VDD"
+      }
+    },
+    "J2": {
+      "x_mm": 30.000001,
+      "y_mm": -18,
+      "side": "top",
+      "rotation_deg": 0,
+      "pins": {
+        "1": "GND",
+        "2": "SDA",
+        "3": "SCL",
+        "4": "VDD"
+      }
+    }
+  },
+  "schematic_pins": {
+    "J1": {
+      "1": "GND",
+      "2": "SDA",
+      "3": "SCL",
+      "4": "VDD"
+    },
+    "J2": {
+      "1": "GND",
+      "2": "SDA",
+      "3": "SCL",
+      "4": "VDD"
+    }
+  },
+  "silkscreen": [
+    {
+      "text": "J1",
+      "x_mm": 6.899999,
+      "y_mm": -17.8,
+      "side": "top",
+      "kind": "attribute"
+    },
+    {
+      "text": "J2",
+      "x_mm": 26.9,
+      "y_mm": -17.8,
+      "side": "top",
+      "kind": "attribute"
+    }
+  ],
+  "native_rules": {
+    "pcb_id": "3e97c163a16b1f3a",
+    "name": "JLCPCB Capability(Two Layers Board)",
+    "config": {
+      "Spacing": {
+        "Safe Spacing": {
+          "copperThickness1oz": {
+            "editName": "copperThickness1oz",
+            "unit": "mm",
+            "isSetDefault": true,
+            "column": [
+              "Track",
+              "SMD Pad",
+              "TH Pad",
+              "SMD Test Point",
+              "TH Test Point",
+              "Via",
+              "Fill Region/Teardrop",
+              "Copper/Plane Zone",
+              "Slot Region",
+              "Line",
+              "Text/Image",
+              "Board Outline"
+            ],
+            "row": [
+              "Track",
+              "SMD Pad",
+              "TH Pad",
+              "SMD Test Point",
+              "TH Test Point",
+              "Via",
+              "Fill Region/Teardrop",
+              "Copper/Plane Zone",
+              "Slot Region",
+              "Line",
+              "Text/Image",
+              "Board Outline",
+              "Hole"
+            ],
+            "status": 0,
+            "tables": {
+              "1": {
+                "status": 1,
+                "content": [
+                  [
+                    0.10199878
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254
+                  ],
+                  [
+                    0.29999939999999997,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.254,
+                    0.15239999999999998
+                  ],
+                  [
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.254,
+                    0.29999939999999997,
+                    0.15239999999999998
+                  ],
+                  [
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.254,
+                    0.15239999999999998,
+                    0.15239999999999998,
+                    0.15239999999999998
+                  ],
+                  [
+                    0.29972,
+                    0.29972,
+                    0.29972,
+                    0.29972,
+                    0.29972,
+                    0.29972,
+                    0.29972,
+                    0.254,
+                    0.29972,
+                    0.29972,
+                    0.29972
+                  ],
+                  [
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.254,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966
+                  ]
+                ]
+              }
+            }
+          },
+          "copperThickness2oz": {
+            "editName": "copperThickness2oz",
+            "unit": "mm",
+            "isSetDefault": false,
+            "column": [
+              "Track",
+              "SMD Pad",
+              "TH Pad",
+              "SMD Test Point",
+              "TH Test Point",
+              "Via",
+              "Fill Region/Teardrop",
+              "Copper/Plane Zone",
+              "Slot Region",
+              "Line",
+              "Text/Image",
+              "Board Outline"
+            ],
+            "row": [
+              "Track",
+              "SMD Pad",
+              "TH Pad",
+              "SMD Test Point",
+              "TH Test Point",
+              "Via",
+              "Fill Region/Teardrop",
+              "Copper/Plane Zone",
+              "Slot Region",
+              "Line",
+              "Text/Image",
+              "Board Outline",
+              "Hole"
+            ],
+            "status": 0,
+            "tables": {
+              "1": {
+                "status": 1,
+                "content": [
+                  [
+                    0.20299933999999997
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254
+                  ],
+                  [
+                    0.29999939999999997,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.254,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.254,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122,
+                    0.254,
+                    0.15200122,
+                    0.15200122,
+                    0.15200122
+                  ],
+                  [
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.254,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997
+                  ],
+                  [
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.254,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966,
+                    0.1759966
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "Other Spacing": {
+          "otherClearance": {
+            "editName": "otherClearance",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "device2device": 0,
+              "thru2Smd": 0,
+              "hole2Hole": 0.29999939999999997
+            }
+          }
+        },
+        "Creepage Distance": {
+          "creepage": {
+            "editName": "creepage",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "creepageDistance": 0,
+              "ignoreLayer": true
+            }
+          }
+        }
+      },
+      "Physics": {
+        "Track": {
+          "copperThickness1oz": {
+            "editName": "copperThickness1oz",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "status": 1,
+              "data": {
+                "1": {
+                  "minValue": 0.127,
+                  "defaultValue": 0.254,
+                  "maxValue": 2.54
+                }
+              }
+            }
+          },
+          "copperThickness2oz": {
+            "editName": "copperThickness2oz",
+            "unit": "mm",
+            "isSetDefault": false,
+            "form": {
+              "status": 1,
+              "data": {
+                "1": {
+                  "minValue": 0.20299933999999997,
+                  "defaultValue": 0.254,
+                  "maxValue": 2.54
+                }
+              }
+            }
+          }
+        },
+        "Net Length Range": {
+          "netLength": {
+            "editName": "netLength",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "netLengthMin": 0,
+              "netLengthMax": 0
+            }
+          }
+        },
+        "Net Length Tolerance": {
+          "netLengthTolerance": {
+            "editName": "netLengthTolerance",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "netLengthTolerance": 25.4
+            }
+          }
+        },
+        "Differential Pair": {
+          "differentialPair": {
+            "editName": "differentialPair",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "strokeWidthTables": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.127,
+                    "defaultValue": 0.254,
+                    "maxValue": 2.54
+                  }
+                }
+              },
+              "diffPairSpacingTables": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.15239999999999998,
+                    "defaultValue": 0.15239999999999998,
+                    "maxValue": null
+                  }
+                }
+              },
+              "toleranceUnit": "mm",
+              "differentailPairLenTolerMax": 0.254
+            }
+          }
+        },
+        "Blind/Buried Via": {
+          "blindVia": {
+            "editName": "blindVia",
+            "isSetDefault": true,
+            "table": []
+          }
+        },
+        "Via Size": {
+          "viaSize": {
+            "editName": "viaSize",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "viaOuterdiameterMin": 0.49999899999999997,
+              "viaOuterdiameterMax": 10.00000032,
+              "viaOuterdiameterDefault": 0.61000132,
+              "viaInnerdiameterMin": 0.29999939999999997,
+              "viaInnerdiameterMax": 6.2999975599999996,
+              "viaInnerdiameterDefault": 0.30499812
+            }
+          }
+        },
+        "Height": {
+          "height": {
+            "editName": "height",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "maxHeight": 0
+            }
+          }
+        }
+      },
+      "Plane": {
+        "Plane Zone": {
+          "innerPlane": {
+            "editName": "innerPlane",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "status": 1,
+              "data": {
+                "1": {
+                  "connectMode": 0,
+                  "lineClearance": 0.254,
+                  "lineWidth": 0.254,
+                  "lineAngle": 90
+                }
+              }
+            }
+          }
+        },
+        "Copper Zone": {
+          "copperRegion": {
+            "editName": "copperRegion",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "singleLayerPadModel": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "connectMode": 0,
+                    "lineClearance": 0.254,
+                    "lineWidth": 0.254,
+                    "lineAngle": 90
+                  }
+                }
+              },
+              "multiLayerPadModel": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "connectMode": 0,
+                    "lineClearance": 0.254,
+                    "lineWidth": 0.254,
+                    "lineAngle": 90
+                  }
+                }
+              },
+              "trackConnectModel": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "trackConnectMode": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Expansion": {
+        "Solder Mask Expansion": {
+          "solderMaskExpansion": {
+            "editName": "solderMaskExpansion",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "padToplayerExpansion": 0.0508,
+              "padBottomlayerExpansion": 0.0508,
+              "viaToplayerExpansion": -25.4,
+              "viaBottomlayerExpansion": -25.4,
+              "testPointToplayerExpansion": 0.0508,
+              "testPointBottomlayerExpansion": 0.0508
+            }
+          }
+        },
+        "Paste Mask Expansion": {
+          "pasteMaskExpansion": {
+            "editName": "pasteMaskExpansion",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "padToplayerExpansion": 0,
+              "padBottomlayerExpansion": 0,
+              "testPointToplayerExpansion": -25.4,
+              "testPointBottomlayerExpansion": -25.4
+            }
+          }
+        }
+      },
+      "Copper Analysis": {
+        "Acute Angle": [],
+        "Hole Falls on Pad": [],
+        "Bare Track Ends": [],
+        "Pad Hole Ring": [],
+        "Track Neckdown": [],
+        "Short Circuit Prompt": [],
+        "Minimum Copper Width": []
+      },
+      "Drill Hole Analysis": {
+        "No Connected Vias": [],
+        "Hole Size": [],
+        "NPTH to Copper": []
+      },
+      "Silkscreen Analysis": {
+        "Silkscreen to Pad": [],
+        "Silkscreen to Hole": [],
+        "Silkscreen Line Width": []
+      },
+      "Solder Mask Analysis": {
+        "Solder Mask Bridge": [],
+        "SMask Opening Copper": [],
+        "Pad Negative Opening": []
+      }
+    },
+    "copper_layer_ids": [
+      1,
+      2
+    ],
+    "stackup_materials": [
+      "FR4"
+    ],
+    "stackup_copper": {
+      "unit": "mil",
+      "layers": [
+        {
+          "id": 1,
+          "thickness": 1.379
+        },
+        {
+          "id": 2,
+          "thickness": 1.3779999999999997
+        }
+      ]
+    },
+    "real_time_drc": false,
+    "net_rules": [
+      {
+        "type": "net",
+        "name": "GND",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": null,
+        "Plane Safe Spacing": null,
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      },
+      {
+        "type": "net",
+        "name": "SCL",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": null,
+        "Plane Safe Spacing": null,
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      },
+      {
+        "type": "net",
+        "name": "SDA",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": null,
+        "Plane Safe Spacing": null,
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      },
+      {
+        "type": "net",
+        "name": "VDD",
+        "Safe Spacing": "default",
+        "Copper Safe Spacing": null,
+        "Plane Safe Spacing": null,
+        "Track": "default",
+        "Net Length Range": "default",
+        "Net Length Tolerance": null,
+        "Blind/Buried Via": "default",
+        "Via Size": "default",
+        "Plane Zone": "default",
+        "Copper Zone": "default",
+        "Solder Mask Expansion": "default",
+        "Paste Mask Expansion": "default",
+        "Creepage Distance": null,
+        "targetNet": null
+      }
+    ],
+    "net_pair_rules": {
+      "Safe Spacing": [],
+      "Creepage Distance": []
+    },
+    "region_rules": [],
+    "net_classes": [],
+    "differential_pairs": []
+  },
+  "drc": {
+    "pcb_count": 0,
+    "sch_count": 0
+  },
+  "geometry": {
+    "line_primitive_count": 4,
+    "net_lines": [
+      {
+        "id": "fd3d238e71c7b91e",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          10,
+          -18
+        ],
+        "end_mm": [
+          30,
+          -18
+        ],
+        "width_mm": 0.3
+      },
+      {
+        "id": "dfb7587900543630",
+        "net": "SCL",
+        "layer_id": 1,
+        "start_mm": [
+          10,
+          -23.08
+        ],
+        "end_mm": [
+          30,
+          -23.08
+        ],
+        "width_mm": 0.3
+      },
+      {
+        "id": "09c12fded0a82417",
+        "net": "SDA",
+        "layer_id": 1,
+        "start_mm": [
+          10,
+          -20.54
+        ],
+        "end_mm": [
+          30,
+          -20.54
+        ],
+        "width_mm": 0.3
+      },
+      {
+        "id": "278cab0a0152e562",
+        "net": "VDD",
+        "layer_id": 1,
+        "start_mm": [
+          10,
+          -25.62
+        ],
+        "end_mm": [
+          30,
+          -25.62
+        ],
+        "width_mm": 0.3
+      }
+    ],
+    "vias": 0,
+    "via_sizes": [],
+    "filled_copper_primitive_count": 0,
+    "pours": [],
+    "ratlines": 0,
+    "pcb_violations": [],
+    "schematic_violations": []
+  },
+  "coordinate_system": "PCB native origin, top view, +X right, +Y up; mm; native CCW rotation about placement origin. Silk coordinates are text anchors.",
+  "silk_scope": "Top/bottom board text strings and visible board text attributes. Excludes artwork outlines, raster images and footprint-internal graphics."
+}

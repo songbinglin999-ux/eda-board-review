@@ -1,11 +1,36 @@
 ---
 name: eda-board-review
-description: 用于 PCB 改板与投板复核。通过嘉立创 EDA 专业版 CLI 核对导联针序、排线方向、接口丝印，用装配清单与 Gerber X2 核对空贴钢网，并定位需要工程师复查的布局、布线、铺铜和装配空间。
+description: 用于 PCB 布局前工艺检查、改板与投板复核。从嘉立创 EDA 专业版读取设计规则，对照订单工艺核对线宽、间距、过孔和板边。用原生工程、装配清单与 Gerber X2 核对导联针序、排线方向、丝印与空贴钢网。
 ---
 
 # 测控板接口复核
 
 向用户索取工程目录，以及能确定设计意图的输入，例如接口表、装配图或用户确认的文字要求。支持单板、单原理图页、单 PCB 的文件夹式工程。用户给出多个版本时，对每个版本独立提取，并使用同一份已确认约束。
+
+## 摆件前准备嘉立创 DRC
+
+确认层数、各层成品铜厚、通孔类型及分板方式。预检支持普通刚性 FR-4、机械通孔、双面或四层、所核铜层均为 1 oz 或均为 2 oz。铣边选 `routed`，V 割选 `vcut`，混合边选 `mixed`。用混合铜厚、特殊工艺或缺少订单参数时，保留待确认项。布局前核对板边和连接器禁布区，布线前核对普通网络和已有专用网络。[工艺值与编辑器设置](references/jlc-process.md)
+
+先用 `preflight.py` 生成工艺目标。已有工程再提取快照，比对当前默认规则与网络分配。下例假定订单选择双面 2 oz 和铣边，`PROJECT` 为工程索引或目录，`SKILL_DIR` 为本 Skill 所在目录，`EDA_CLI` 为本机桌面 CLI 的可执行文件。
+
+```sh
+mkdir -p results
+python3 "$SKILL_DIR/scripts/preflight.py" --process fr4-2l-2oz --edge routed --output results/plan.json
+python3 "$SKILL_DIR/scripts/extract.py" "$PROJECT" --cli "$EDA_CLI" --output results/before.json
+python3 "$SKILL_DIR/scripts/preflight.py" --process fr4-2l-2oz --edge routed --snapshot results/before.json --output results/before-process.json
+```
+
+只有目标时，报告状态为 `plan`。带快照时，`fail` 会列出偏低的工程规则或现有 PCB 错误，`needs_review` 会指出需要确认的范围，例如网络、区域的专用规则和板内 V 割线。线距或线宽阈值偏低表示该设置允许以后画出过密或过细的线，是否已有违规几何要用对应规则再做原生 DRC。
+
+在原工程之外指定尚不存在的 `NEW_DIR`。工具在副本里提高偏低的两项共享默认设置，即最小线宽、线到线最小间距，用 CLI 重开并核对规则和分配。实测专业版 4.1.126 在保存新设置时还会把新名称登记到当前用户共享的规则预设列表。只读预检可单独运行。保留原工程快照供 `--baseline` 验证配置来源。订单的实际叠层、各层成品铜厚要另行确认。带网络类、差分对、区域或分层专用配置的工程转编辑器复核。过孔、板边、丝印和电气约束根据实际设计单独设置。
+
+```sh
+python3 "$SKILL_DIR/scripts/prepare_drc.py" "$PROJECT" --process fr4-2l-2oz --output-project "$NEW_DIR" --cli "$EDA_CLI"
+python3 "$SKILL_DIR/scripts/extract.py" "$NEW_DIR" --cli "$EDA_CLI" --output results/after.json
+python3 "$SKILL_DIR/scripts/preflight.py" --process fr4-2l-2oz --edge routed --baseline results/before.json --snapshot results/after.json --output results/after-process.json
+```
+
+打开副本，在 **设计 → 设计规则** 核对生效的默认值、网络类和区域覆盖。打开 **设计 → 实时 DRC**，布线时选择阻挡或环绕模式。实时标记的覆盖范围有限，重铺铜后执行 **设计 → 检查 DRC**。发布前还要检查最终板框、丝印和钢网输出。[专业版设计规则](https://prodocs.lceda.cn/cn/pcb/design-design-rule/) · [原生 DRC 说明](https://prodocs.lceda.cn/cn/pcb/design-check-drc/)
 
 ## 把装配要求转为约束
 
