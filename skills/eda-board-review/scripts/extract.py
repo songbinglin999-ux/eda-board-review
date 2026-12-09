@@ -40,7 +40,7 @@ def run_cli(binary, *args):
     return reply.get("value")
 
 
-def extract(binary, index):
+def validate_project(index):
     profile = json.loads(index.read_text(encoding="utf-8")).get("profile", {})
     if any(len(profile.get(key, {})) != 1 for key in ("boards", "schematics", "sheets", "pcbs")):
         raise ValueError("Only one board with one schematic sheet and one PCB is supported")
@@ -53,31 +53,48 @@ def extract(binary, index):
         raise ValueError("The schematic page and PCB must belong to the same board")
     if any(item.is_symlink() for item in index.parent.rglob("*")):
         raise ValueError("Copy the project without symbolic links before extraction")
+
+
+def invoke_project_copy(binary, index, script):
+    """Run a native script on a caller-owned working copy, in a fresh session."""
+    session = run_cli(binary, "open", "--headless", "--path", str(index))["sessionId"]
+    try:
+        # Opening a window and loading its project tree are separate operations.
+        deadline = time.monotonic() + 50
+        query = ("return {pages: await eda.dmt_Schematic.getAllSchematicPagesInfo(), "
+                 "pcbs: await eda.dmt_Pcb.getAllPcbsInfo(), "
+                 "boards: await eda.dmt_Board.getAllBoardsInfo()};")
+        while True:
+            tree = run_cli(binary, "invoke", "--session", session, "--code", query)
+            if tree and all(tree.get(key) for key in ("pages", "pcbs", "boards")):
+                break
+            if time.monotonic() >= deadline:
+                raise RuntimeError("The editor did not load the project tree")
+            time.sleep(0.5)
+        if any(len(tree[key]) != 1 for key in ("pages", "pcbs", "boards")):
+            raise ValueError("The live editor reports more than one board, page or PCB")
+        return run_cli(binary, "invoke", "--session", session, "--code-file",
+                       str(script), "--timeout", "100000")
+    finally:
+        run_cli(binary, "session", "close", "--session", session, "--destroy")
+
+
+def extract(binary, index):
+    validate_project(index)
     with tempfile.TemporaryDirectory(prefix="eda-board-review-") as temp:
         copy = Path(temp) / "project"
         if copy.resolve().is_relative_to(index.parent):
             raise ValueError("Use a dedicated input project directory outside the temporary directory root")
         shutil.copytree(index.parent, copy)
-        session = run_cli(binary, "open", "--headless", "--path", str(copy / index.name))["sessionId"]
-        try:
-            # Opening a window and loading its project tree are separate operations.
-            deadline = time.monotonic() + 50
-            query = ("return {pages: await eda.dmt_Schematic.getAllSchematicPagesInfo(), "
-                     "pcbs: await eda.dmt_Pcb.getAllPcbsInfo(), "
-                     "boards: await eda.dmt_Board.getAllBoardsInfo()};")
-            while True:
-                tree = run_cli(binary, "invoke", "--session", session, "--code", query)
-                if tree and all(tree.get(key) for key in ("pages", "pcbs", "boards")):
-                    break
-                if time.monotonic() >= deadline:
-                    raise RuntimeError("The editor did not load the project tree")
-                time.sleep(0.5)
-            if any(len(tree[key]) != 1 for key in ("pages", "pcbs", "boards")):
-                raise ValueError("The live editor reports more than one board, page or PCB")
-            return run_cli(binary, "invoke", "--session", session, "--code-file",
-                           str(SCRIPT_DIR / "read_board.js"), "--timeout", "100000")
-        finally:
-            run_cli(binary, "session", "close", "--session", session, "--destroy")
+        return invoke_project_copy(binary, copy / index.name, SCRIPT_DIR / "read_board.js")
+
+
+def cli_binary(choice):
+    choice = choice or os.environ.get("EDA_CLI")
+    binary = shutil.which(choice) if choice else shutil.which("lceda-pro") or shutil.which("easyeda-pro")
+    if not binary:
+        raise ValueError("Set --cli or EDA_CLI to the EasyEDA Pro desktop CLI executable")
+    return binary
 
 
 def main():
@@ -90,10 +107,7 @@ def main():
     output = args.output.resolve()
     if output.is_relative_to(index.parent):
         raise ValueError("Write the snapshot outside the input project directory")
-    choice = args.cli or os.environ.get("EDA_CLI")
-    binary = shutil.which(choice) if choice else shutil.which("lceda-pro") or shutil.which("easyeda-pro")
-    if not binary:
-        raise ValueError("Set --cli or EDA_CLI to the EasyEDA Pro desktop CLI executable")
+    binary = cli_binary(args.cli)
     snapshot = extract(binary, index)
     if not isinstance(snapshot, dict) or snapshot.get("schema") != 1:
         raise RuntimeError("The editor returned an incomplete snapshot")

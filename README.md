@@ -1,6 +1,13 @@
 # 模块化测控板 AI 设计与接口校核助手
 
-本项目面向改板后的验收。工程师提供接口定义、线束来向和必需的板面标识，Codex 将其整理为待确认的约束。检查程序从嘉立创 EDA 专业版读取实际工程，逐项报告预期值、实际值、器件和位置。参赛题目来自日化小试工作站与专用环境监测设备。
+本工具把两次容易返工的检查接入嘉立创 EDA 专业版。布局前，读取工程的默认设计规则和网络分配，对照下单工艺找出偏低的设置。改板后，把原理图、PCB 和制造文件逐项对照工程师确认的针序、进线方向、用途丝印和空贴清单。参赛题目来自日化小试工作站与专用环境监测设备。
+
+同一块日化工作站公开样板 `examples/pins/correct` 可以复现两项检查。
+
+- **故意画细一段线。** 把 SDA 线宽从 0.30 mm 收窄到 0.0762 mm，再恢复。官方 CLI 每次重开工程，原生 PCB DRC 依次报 **0 → 1 → 0**，唯一错误定位到被改的线段。[原生 DRC 记录](evidence/drc-preflight/native-drc.json)
+- **换用双面 2 oz 工艺。** 原板 PCB DRC 为 0，工程允许的最小线宽为 0.127 mm、线距约为 0.102 mm，两项都低于新工艺的 0.16 mm。用工具收紧这两项默认设置，重开副本后均读回 **0.16000222 mm**。[调整前报告](evidence/drc-preflight/order-2oz.json) · [副本复检报告](evidence/drc-preflight/prepared-2oz.json) · [嘉立创工艺能力表](https://www.jlc.com/portal/vtechnology.html)
+
+![同一公开样板的原生 DRC 错误数和切换 2 oz 目标前后的设计规则](evidence/drc-preflight/trace-and-rules.png)
 
 ## 案例与验收目标
 
@@ -33,6 +40,29 @@ python3 verify_examples.py
 ```
 
 最后一个命令依次重开十二份 .eprj3 工程，对一个实测方向快照额外移除进线要求。第四例还会读取装配清单和该版本实际导出的双面锡膏 Gerber。程序检查原生 DRC、飞线、命中对象以及对应的预期值和实际值。每个版本的原始快照和完整报告保存在 `results/<案例>/<版本>/`。故障版应产生预定告警，整个验收命令在所有对照满足预期时返回 0。
+
+**复现布局前的工艺检查。** 在仓库根目录运行以下命令。工艺示例假定双面 FR-4、两面成品铜厚均为 2 oz、普通机械通孔及铣边。将 `EDA_CLI` 设为本机嘉立创专业版 CLI 路径。最后一条命令预期返回 1，报告里能看到需要收紧的线宽、线距两项。
+
+```sh
+mkdir -p results
+SCRIPTS=skills/eda-board-review/scripts
+python3 verify_native_drc.py --cli "$EDA_CLI" --output results/native-drc.json
+python3 "$SCRIPTS/preflight.py" --process fr4-2l-2oz --edge routed --output results/plan.json
+PROJECT=examples/pins/correct/Pins.eprj3
+python3 "$SCRIPTS/extract.py" "$PROJECT" --cli "$EDA_CLI" --output results/before.json
+python3 "$SCRIPTS/preflight.py" --process fr4-2l-2oz --edge routed --snapshot results/before.json --output results/before-process.json
+```
+
+在同一终端复检修改结果。`NEW_DIR` 须为尚不存在的目录。工具在副本中提高共享默认的最小线宽及线到线间距。专业版 4.1.126 保存新设置时，还会在当前用户的预设列表登记一个自定义名称。保留原工程快照作基线，验证重开后配置的来源、规则数值及网络分配。
+
+```sh
+NEW_DIR=results/Pins-2oz
+python3 "$SCRIPTS/prepare_drc.py" "$PROJECT" --process fr4-2l-2oz --output-project "$NEW_DIR" --cli "$EDA_CLI"
+python3 "$SCRIPTS/extract.py" "$NEW_DIR" --cli "$EDA_CLI" --output results/after.json
+python3 "$SCRIPTS/preflight.py" --process fr4-2l-2oz --edge routed --baseline results/before.json --snapshot results/after.json --output results/after-process.json
+```
+
+预检支持双面、四层普通 FR-4 与 1 oz、2 oz 对应组合。订单的实际叠层和各层成品铜厚要单独确认，专用网络、混合铜厚及板内 V 割线另行复核。[布局与布线时如何使用这些规则](skills/eda-board-review/SKILL.md) · [工艺范围与官方出处](skills/eda-board-review/references/jlc-process.md)
 
 **通过 Codex 审自己的板。** 将 `skills/eda-board-review` 整个目录放入工程的 `.agents/skills/`，在该工程开启新的 Codex 聊天，提供 .eprj3 原生工程和工程师确认的接口或装配记录。例如可以说“用 eda-board-review 核对这块板。J1、J2 顶面各需一处 SENSOR，位置为各器件原点向上 4 mm，允许误差 1 mm。列出位号、预期、实测和位置。”宿主模型提取要求，工具从只读副本取证，报告保留足够信息供人工复核。
 

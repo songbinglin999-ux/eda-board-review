@@ -44,9 +44,51 @@ if (!Array.isArray(schDrc)) throw new Error('Native schematic DRC returned no de
 
 await activate(pcbs[0].uuid);
 const pcbDrc = await eda.pcb_Drc.checkDetailed();
-if (!['failed', 'passed'].includes(pcbDrc?.state) || !Number.isInteger(pcbDrc.totalCount)) {
+if (!['failed', 'passed'].includes(pcbDrc?.state)
+    || !Number.isInteger(pcbDrc.totalCount) || pcbDrc.totalCount < 0
+    || pcbDrc.failedItems !== 0
+    || !Array.isArray(pcbDrc.violations)
+    || (pcbDrc.totalCount === 0 && (pcbDrc.state !== 'passed' || pcbDrc.violations.length))
+    || (pcbDrc.state === 'passed' && pcbDrc.totalCount > 0)) {
   throw new Error('Native PCB DRC did not complete');
 }
+// Rule APIs vary by desktop release. Preserve unreadable evidence as null,
+// distinct from a successfully read empty set of per-net or region overrides.
+async function readOptional(read) {
+  try { return (await read()) ?? null; } catch { return null; }
+}
+const activeRules = await readOptional(() => eda.pcb_Drc.getCurrentRuleConfiguration());
+const layers = await readOptional(() => eda.pcb_Layer.getAllLayers());
+let copperLayerIds = null;
+if (Array.isArray(layers)) {
+  const copper = layers.filter(layer => ['SIGNAL', 'PLANE'].includes(layer.type));
+  if (copper.length && copper.every(layer => Number.isInteger(layer.id) && [0, 1, 2].includes(layer.layerStatus))) {
+    const ids = copper.filter(layer => layer.layerStatus !== 0).map(layer => layer.id);
+    // Native IDs 1 and 2 are the outer layers; internal copper IDs start at 15.
+    copperLayerIds = ids.sort((a, b) => (a === 2 ? Infinity : a) - (b === 2 ? Infinity : b));
+  }
+}
+const stack = await readOptional(() => eda.pcb_Layer.getStackup());
+const physical = Array.isArray(stack?.layers) ? stack.layers : [];
+const dielectric = physical.filter(layer => layer?.kind === 'dielectric');
+const foil = physical.filter(layer => layer?.kind === 'copper');
+const nativeRules = {
+  pcb_id: pcbs[0].uuid,
+  name: activeRules?.name ?? null,
+  config: activeRules?.config ?? null,
+  copper_layer_ids: copperLayerIds,
+  stackup_materials: dielectric.length && dielectric.every(layer => typeof layer.material === 'string' && layer.material.trim())
+    ? dielectric.map(layer => layer.material) : null,
+  stackup_copper: foil.length && typeof stack?.unit === 'string' && stack.unit
+    && foil.every(layer => Number.isInteger(layer.layerId) && Number.isFinite(layer.thickness) && layer.thickness > 0)
+    ? {unit: stack.unit, layers: foil.map(layer => ({id: layer.layerId, thickness: layer.thickness}))} : null,
+  real_time_drc: await readOptional(() => eda.pcb_Drc.getRealTimeDrcStatus()),
+  net_rules: await readOptional(() => eda.pcb_Drc.getNetRules()),
+  net_pair_rules: await readOptional(() => eda.pcb_Drc.getNetByNetRules()),
+  region_rules: await readOptional(() => eda.pcb_Drc.getRegionRules()),
+  net_classes: await readOptional(() => eda.pcb_Drc.getAllNetClasses()),
+  differential_pairs: await readOptional(() => eda.pcb_Drc.getAllDifferentialPairs())
+};
 const components = Object.create(null);
 for (const part of await eda.pcb_PrimitiveComponent.getAll()) {
   const ref = part.getState_Designator();
@@ -111,12 +153,18 @@ const netLines = traces.filter(p => p.getState_Net()).map(p => ({
 }));
 const ratlines = await eda.pcb_Document.getRatlines({limit: 1});
 const status = await eda.pcb_Document.getCalculatingRatlineStatus();
+const vias = await eda.pcb_PrimitiveVia.getAll();
+const viaSizes = vias.map(via => ({
+  id: via.getState_PrimitiveId(), net: via.getState_Net(), type: via.getState_ViaType(),
+  x_mm: mm(via.getState_X()), y_mm: mm(via.getState_Y()),
+  drill_mm: mm(via.getState_HoleDiameter()), diameter_mm: mm(via.getState_Diameter())
+}));
 return {
-  schema: 1, components, schematic_pins: schematic, silkscreen,
+  schema: 1, components, schematic_pins: schematic, silkscreen, native_rules: nativeRules,
   drc: {pcb_count: pcbDrc.totalCount, sch_count: schDrc.length},
   geometry: {
     line_primitive_count: traces.length, net_lines: netLines,
-    vias: (await eda.pcb_PrimitiveVia.getAll()).length,
+    vias: vias.length, via_sizes: viaSizes,
     filled_copper_primitive_count: fill.length, pours,
     ratlines: status === 'active' && Number.isInteger(ratlines.total) ? ratlines.total : null,
     pcb_violations: pcbDrc.violations, schematic_violations: schDrc

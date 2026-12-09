@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "process": "fr4-2l-2oz",
+  "outline": "routed",
+  "units": "mm",
+  "sources": [
+    "https://www.jlc.com/portal/vtechnology.html",
+    "https://www.jlc.com/portal/q7i35541.html",
+    "https://www.jlc.com/portal/t6i10417.html"
+  ],
+  "sources_checked": "2026-12-09",
+  "checks": [
+    {
+      "id": "copper_layer_count",
+      "target": 2,
+      "actual": [
+        1,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "dielectric_material",
+      "target": "FR-4",
+      "actual": [
+        "FR4"
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "board_rule_template",
+      "target": "对应层数的原生预设，或可追溯到同一板预设且仅收紧两项的配置",
+      "actual": "JLCPCB Capability(Two Layers Board)",
+      "status": "pass"
+    },
+    {
+      "id": "default_scope",
+      "target": "全板共享；存在网络、网络对或区域专用规则时另核",
+      "actual": {
+        "missing_net_rules": [],
+        "custom_nets": [],
+        "net_pair_entries": 0,
+        "regions": 0,
+        "net_classes": 0,
+        "differential_pairs": 0
+      },
+      "status": "pass"
+    },
+    {
+      "id": "track_width_min",
+      "target": 0.16,
+      "actual": 0.127,
+      "status": "fail"
+    },
+    {
+      "id": "starting_track_width",
+      "target": 0.16,
+      "actual": 0.254,
+      "status": "pass"
+    },
+    {
+      "id": "track_to_track_min",
+      "target": 0.16,
+      "actual": 0.10199878,
+      "status": "fail"
+    },
+    {
+      "id": "outline_to_Track",
+      "target": 0.2,
+      "actual": 0.29972,
+      "status": "pass"
+    },
+    {
+      "id": "outline_to_SMD Pad",
+      "target": 0.2,
+      "actual": 0.29972,
+      "status": "pass"
+    },
+    {
+      "id": "outline_to_TH Pad",
+      "target": 0.2,
+      "actual": 0.29972,
+      "status": "pass"
+    },
+    {
+      "id": "outline_to_SMD Test Point",
+      "target": 0.2,
+      "actual": 0.29972,
+      "status": "pass"
+    },
+    {
+      "id": "outline_to_TH Test Point",
+      "target": 0.2,
+      "actual": 0.29972,
+      "status": "pass"
+    },
+    {
+      "id": "outline_to_Via",
+      "target": 0.2,
+      "actual": 0.29972,
+      "status": "pass"
+    },
+    {
+      "id": "outline_to_Fill Region/Teardrop",
+      "target": 0.2,
+      "actual": 0.29972,
+      "status": "pass"
+    },
+    {
+      "id": "outline_to_Copper/Plane Zone",
+      "target": 0.2,
+      "actual": 0.254,
+      "status": "pass"
+    },
+    {
+      "id": "through_via_min_drill",
+      "target": 0.3,
+      "actual": 0.29999939999999997,
+      "status": "pass"
+    },
+    {
+      "id": "through_via_min_diameter",
+      "target": 0.5,
+      "actual": 0.49999899999999997,
+      "status": "pass"
+    },
+    {
+      "id": "starting_via_drill",
+      "target": 0.3,
+      "actual": 0.30499812,
+      "status": "pass"
+    },
+    {
+      "id": "starting_via_diameter",
+      "target": 0.5,
+      "actual": 0.61000132,
+      "status": "pass"
+    },
+    {
+      "id": "starting_via_diameter_minus_drill",
+      "target": 0.1,
+      "actual": 0.3050032,
+      "status": "pass"
+    },
+    {
+      "id": "named_straight_copper_track_width",
+      "target": 0.16,
+      "actual": [],
+      "status": "pass"
+    },
+    {
+      "id": "via_inventory",
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    {
+      "id": "current_project_pcb_drc",
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    }
+  ],
+  "status": "fail",
+  "layout_targets_mm": {
+    "track_width_min": 0.16,
+    "track_to_track_min": 0.16,
+    "copper_edge_target": 0.2,
+    "through_via_starting_min_drill": 0.3,
+    "through_via_starting_min_diameter": 0.5,
+    "through_via_min_diameter_minus_drill": 0.1
+  },
+  "scope": "按申报的订单条件核布局几何规则。实际下单叠层与各层成品铜厚另行确认，特殊网络、电流或绝缘要求需单独设置。",
+  "manual_layout_targets_mm": {
+    "standard_silk_height": 1.0,
+    "standard_silk_stroke": 0.15,
+    "silk_to_exposed_pad": 0.15
+  },
+  "editor_steps": [
+    "摆件前确认订单层叠和成品铜厚，在设计规则中核对线宽、安全间距、过孔和板边，保留更严的电气与装配要求。",
+    "交互布局布线时在编辑器开启实时 DRC，选择阻挡布线或推挤模式。保存、重开、重铺铜后运行完整 DRC。",
+    "在最终输出核对字符笔画、露铜、钢网与实际分板线。报告只判定 checks 中的项目。",
+    "2 oz 焊盘到铜的专项间距按订单复核；本表自动核线到线。"
+  ],
+  "native_template": "JLCPCB Capability(Two Layers Board)",
+  "real_time_drc_in_extraction_session": false,
+  "editor_copper_stackup_observed": {
+    "unit": "mil",
+    "layers": [
+      {
+        "id": 1,
+        "thickness": 1.379
+      },
+      {
+        "id": 2,
+        "thickness": 1.3779999999999997
+      }
+    ]
+  }
+}
