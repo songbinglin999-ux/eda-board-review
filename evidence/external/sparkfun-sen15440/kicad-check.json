@@ -1,0 +1,100 @@
+{
+  "brd_sha256": "4b34fb80307cfd8d4008901a69409346b4d8c301a6afd522ce289ca682187e7c",
+  "kicad": "10.0.7",
+  "pad_nets": {
+    "J1": {
+      "1": "GND",
+      "2": "3.3V",
+      "3": "SDI/SDA",
+      "4": "SCK/SCL",
+      "NC1": "",
+      "NC2": ""
+    },
+    "J2": {
+      "1": "GND",
+      "2": "3.3V",
+      "3": "SDI/SDA",
+      "4": "SCK/SCL",
+      "NC1": "",
+      "NC2": ""
+    },
+    "J3": {
+      "1": "GND",
+      "2": "3.3V",
+      "3": "SDI/SDA",
+      "4": "SCK/SCL"
+    },
+    "J4": {
+      "1": "~{CS}",
+      "2": "SDO/ADR"
+    },
+    "U1": {
+      "1": "GND",
+      "2": "~{CS}",
+      "3": "SDI/SDA",
+      "4": "SCK/SCL",
+      "5": "SDO/ADR",
+      "6": "3.3V",
+      "7": "GND",
+      "8": "3.3V"
+    }
+  },
+  "pads_reachable_from_J1": {
+    "3.3V": [
+      "C1.1",
+      "C2.1",
+      "J1.2",
+      "J2.2",
+      "J3.2",
+      "JP1.2",
+      "JP2.2",
+      "JP4.2",
+      "R2.2",
+      "U1.6",
+      "U1.8"
+    ],
+    "SCK/SCL": [
+      "J1.4",
+      "J2.4",
+      "J3.4",
+      "R4.1",
+      "U1.4"
+    ],
+    "SDI/SDA": [
+      "J1.3",
+      "J2.3",
+      "J3.3",
+      "R3.1",
+      "U1.3"
+    ]
+  },
+  "straight_trace_gap": {
+    "below_rule_pairs": 0,
+    "closest": {
+      "layer": "F.Cu",
+      "nearest_centerline_points_eagle_mm": [
+        [
+          6.8834,
+          11.581
+        ],
+        [
+          6.8834,
+          12.2
+        ]
+      ],
+      "nets": [
+        "SCK/SCL",
+        "SDI/SDA"
+      ],
+      "widths_mm": [
+        0.3048,
+        0.3048
+      ]
+    },
+    "minimum_mm": 0.3142,
+    "rule_mm": 0.1778,
+    "same_layer_different_net_pairs": 2984,
+    "straight_traces": 120
+  },
+  "u1_pin6_vddio_net": "3.3V"
+}

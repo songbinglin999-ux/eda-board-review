@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "components": {
+    "J1": { "pins": { "1": "GND", "2": "3.3V", "3": "SDI/SDA", "4": "SCK/SCL" } },
+    "J2": { "pins": { "1": "GND", "2": "3.3V", "3": "SDI/SDA", "4": "SCK/SCL" } }
+  }
+}
