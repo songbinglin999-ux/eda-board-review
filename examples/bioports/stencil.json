@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "dnp": {
+    "R1": "top",
+    "R2": "top",
+    "R3": "top",
+    "R4": "top",
+    "R5": "top",
+    "R6": "top",
+    "R7": "top",
+    "R8": "top",
+    "R9": "top",
+    "R10": "top",
+    "R11": "top",
+    "R12": "top",
+    "R13": "top"
+  },
+  "fitted": {
+    "R14": {
+      "layer": "top",
+      "openings": 2
+    },
+    "R15": {
+      "layer": "bottom",
+      "openings": 2
+    }
+  }
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "case": "bioports",
+    "version": "correct",
+    "status": "pass",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 8,
+      "fail": 0,
+      "needs_review": 0
+    },
+    "alerts": [],
+    "stencil": {
+      "checks": {
+        "pass": 15,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "dnp_top_openings": 0
+    }
+  },
+  {
+    "case": "bioports",
+    "version": "faulty",
+    "status": "fail",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 6,
+      "fail": 2,
+      "needs_review": 0
+    },
+    "alerts": [
+      "pin/J3/1",
+      "pin/J4/1"
+    ],
+    "stencil": {
+      "checks": {
+        "pass": 2,
+        "fail": 13,
+        "needs_review": 0
+      },
+      "alerts": [
+        "stencil/R1",
+        "stencil/R2",
+        "stencil/R3",
+        "stencil/R4",
+        "stencil/R5",
+        "stencil/R6",
+        "stencil/R7",
+        "stencil/R8",
+        "stencil/R9",
+        "stencil/R10",
+        "stencil/R11",
+        "stencil/R12",
+        "stencil/R13"
+      ],
+      "dnp_top_openings": 26
+    }
+  },
+  {
+    "case": "bioports",
+    "version": "fixed",
+    "status": "pass",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 8,
+      "fail": 0,
+      "needs_review": 0
+    },
+    "alerts": [],
+    "stencil": {
+      "checks": {
+        "pass": 15,
+        "fail": 0,
+        "needs_review": 0
+      },
+      "alerts": [],
+      "dnp_top_openings": 0
+    }
+  }
+]

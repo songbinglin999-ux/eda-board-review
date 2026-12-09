@@ -1,7 +1,7 @@
 {
-  "native_projects": 9,
-  "known_faults": 4,
-  "true_positives": 4,
+  "native_projects": 12,
+  "known_faults": 19,
+  "true_positives": 19,
   "false_positives": 0,
   "false_negatives": 0,
   "after_fix_alerts": 0,

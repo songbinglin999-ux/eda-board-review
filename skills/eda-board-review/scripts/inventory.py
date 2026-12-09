@@ -1,9 +1,84 @@
 """Prepare six evidence-backed engineering review prompts from extract.py output."""
 import argparse
+from collections import defaultdict
 import json
 import math
 from pathlib import Path
 import sys
+
+
+def segment_length(segment):
+    return math.dist(segment["start_mm"], segment["end_mm"])
+
+
+def shortest_segment(segments):
+    shortest = min(segments, key=segment_length)
+    return dict(shortest, length_mm=round(segment_length(shortest), 6))
+
+
+def width_changes(segments):
+    endpoints = defaultdict(list)
+    for s in segments:
+        start, end = tuple(s["start_mm"]), tuple(s["end_mm"])
+        endpoints[start].append((s, end))
+        endpoints[end].append((s, start))
+    checked = changed = 0
+    example = None
+    for point, touching in sorted(endpoints.items()):
+        if len(touching) != 2:
+            continue
+        (left, end_a), (right, end_b) = touching
+        if left["layer_id"] != right["layer_id"] or end_a == end_b:
+            continue
+        widths = [left.get("width_mm"), right.get("width_mm")]
+        if any(w is None or w <= 0 for w in widths):
+            continue
+        checked += 1
+        if widths[0] != widths[1]:
+            changed += 1
+            if example is None:
+                example = {"position_mm": list(point), "layer_id": left["layer_id"],
+                           "widths_mm": sorted(widths)}
+    return {"checked_junctions": checked, "changed_junctions": changed, "example": example}
+
+
+def routing_by_net(lines):
+    grouped = defaultdict(list)
+    for line in lines:
+        grouped[line["net"]].append(line)
+    return {net: {
+        "straight_segment_count": len(segments),
+        "straight_length_sum_mm": round(sum(map(segment_length, segments)), 6),
+        "layer_ids": sorted({s["layer_id"] for s in segments}),
+        "shortest_segment": shortest_segment(segments),
+        "width_changes": width_changes(segments),
+    } for net, segments in sorted(grouped.items())}
+
+
+def nearest_silk_anchors(silk):
+    by_side = defaultdict(list)
+    for mark in silk:
+        by_side[mark["side"]].append(mark)
+    pairs = {}
+    for side, marks in by_side.items():
+        if len({m["text"] for m in marks}) < 2:
+            continue
+        ordered = sorted(marks, key=lambda m: (m["x_mm"], m["y_mm"], m["text"]))
+        best = math.inf
+        for i, left in enumerate(ordered):
+            for j in range(i + 1, len(ordered)):
+                right = ordered[j]
+                dx = right["x_mm"] - left["x_mm"]
+                if dx >= best:
+                    break
+                if left["text"] == right["text"]:
+                    continue
+                distance = math.hypot(dx, right["y_mm"] - left["y_mm"])
+                if distance < best:
+                    best = distance
+                    pairs[side] = {"anchor_distance_mm": round(distance, 6),
+                                   "anchors": [left, right]}
+    return pairs
 
 
 def checklist(snapshot):
@@ -21,29 +96,27 @@ def checklist(snapshot):
     for axis in ("x_mm", "y_mm"):
         if anchors:
             bounds[axis] = [min(anchors, key=lambda a: a[axis]), max(anchors, key=lambda a: a[axis])]
-    shortest = None
-    if lines:
-        segment = min(lines, key=lambda p: math.dist(p["start_mm"], p["end_mm"]))
-        shortest = dict(segment, length_mm=round(math.dist(segment["start_mm"], segment["end_mm"]), 6))
-
     def row(category, evidence, question, supporting_input):
         return {"category": category, "status": "needs_review", "evidence": evidence,
                 "question": question, "supporting_input": supporting_input}
 
     return [
         row("布局", {"component_count": len(anchors), "extreme_component_origins": bounds},
-            "哪些器件须靠近同一电源、采样或保护节点？按指定焊盘测量关键距离。",
-            "功能分区、关键器件对及各自距离要求"),
-        row("布线", {"named_straight_segments": len(lines), "shortest_segment": shortest,
+            "按指定焊盘测量关键器件距离，再对照壳体孔位与连接器的插拔方向检查摆放。",
+            "功能分区、关键器件对及距离要求、板壳装配基准与孔位图"),
+        row("布线", {"named_straight_segments": len(lines),
+                  "shortest_segment": shortest_segment(lines) if lines else None,
+                  "by_net": routing_by_net(lines),
                   "via_count": geo["vias"]},
-            "核查最短直线段所在位置是否需要转折，并沿指定差分对复核成对走线与参考层。",
-            "关键网络、差分对和叠层，沿完整路径检查圆弧、过孔和分支"),
+            "从各网络最短段和线宽变化接点定位，沿支路复核连续小折线、变宽与转角，并检查差分对的参考层。直线段总长包含分支，线宽计数仅覆盖两段同层直线独占且宽度已知的端点。",
+            "指定的起止焊盘、分支、圆弧、换层过孔、差分对与板层定义"),
         row("铺铜", {"pours": geo["pours"], "filled_primitives": geo["filled_copper_primitive_count"],
                   "native_ratlines": geo["ratlines"]},
-            "逐层核对铜区实际填充、孤铜及指定端点的连接；逐条确认保留孤岛的理由。",
+            "移动器件或改线后重新铺铜，逐层核对铜区填充、孤铜及指定端点的连接。",
             "重铺铜后的边界与孔、焊盘和过孔的几何，以及允许保留孤铜的设计说明"),
-        row("丝印", {"label_count": len(silk), "anchors_sample": silk[:8]},
-            "在装配面检查指定标识是否可读、是否被器件或焊盘遮挡。",
+        row("丝印", {"label_count": len(silk), "anchors_sample": silk[:8],
+                   "nearest_different_text_by_side": nearest_silk_anchors(silk)},
+            "用同面不同文字的最近锚点找到复核位置，再看实际字框有无重叠、压焊盘或被器件遮挡。",
             "必需标识、封装本体外形、文字字框及板厂丝印裁切结果"),
         row("极性与接口方向", {"connector_candidates": connectors,
                          "pins_by_ref": {a["ref"]: parts[a["ref"]]["pins"] for a in connectors}},
@@ -52,8 +125,8 @@ def checklist(snapshot):
         row("装配空间", {"connector_candidates": connectors,
                       "top_parts": sum(a["side"] == "top" for a in anchors),
                       "bottom_parts": sum(a["side"] == "bottom" for a in anchors)},
-            "围绕拟插拔、手焊或检修的位置检查工具和线束所需的空间。",
-            "器件与外壳三维包络、插拔行程、烙铁头和测试探针尺寸"),
+            "按装配顺序检查连接器插拔行程、线束弯折空间、螺钉孔和工具进入路径。",
+            "板壳装配图、器件与线束包络、紧固工具、烙铁头和测试探针尺寸"),
     ]
 
 
