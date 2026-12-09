@@ -2,6 +2,8 @@
 
 本工具把两次容易返工的检查接入嘉立创 EDA 专业版。布局前，读取工程的默认设计规则和网络分配，对照下单工艺找出偏低的设置。改板后，把原理图、PCB 和制造文件逐项对照工程师确认的针序、进线方向、用途丝印和空贴清单。参赛题目来自日化小试工作站与专用环境监测设备。
 
+[观看新版参赛演示（中文旁白与字幕）](https://github.com/songbinglin999-ux/eda-board-review/releases/tag/v0.2.0) · [直接下载 MP4](https://github.com/songbinglin999-ux/eda-board-review/releases/download/v0.2.0/eda-board-review-demo.mp4)
+
 同一块日化工作站公开样板 `examples/pins/correct` 可以复现两项检查。
 
 - **故意画细一段线。** 把 SDA 线宽从 0.30 mm 收窄到 0.0762 mm，再恢复。官方 CLI 每次重开工程，原生 PCB DRC 依次报 **0 → 1 → 0**，唯一错误定位到被改的线段。[原生 DRC 记录](evidence/drc-preflight/native-drc.json)
@@ -20,7 +22,7 @@
 
 前三例为立项目标，第四例为追加的真实场景脱敏验证。四例均对照嘉立创原生 DRC，并记录正确对象误报和修正后残留告警。
 
-**实测。** 十二份公开工程的原理图 DRC、PCB DRC 和飞线均为 0。四个案例共检出 19/19 项预设问题，误报、漏报及修正后残留均为 0。计数按检查项：两针互换计两个针脚，空贴钢网按位号计数，每个电阻的两个开口合计一项。另验证了缺少进线要求时提示确认，以及 Codex 从自然语言定位漏印的接口。[实测记录](evidence/README.md) · [前三例的视频](https://github.com/songbinglin999-ux/eda-board-review/releases/tag/v0.1.0)
+**实测。** 十二份公开工程的原理图 DRC、PCB DRC 和飞线均为 0。四个案例共检出 19/19 项预设问题，误报、漏报及修正后残留均为 0。计数按检查项：两针互换计两个针脚，空贴钢网按位号计数，每个电阻的两个开口合计一项。另验证了缺少进线要求时提示确认，以及 Codex 从自然语言定位漏印的接口。[实测记录](evidence/README.md)
 
 <img src="evidence/silk-faulty-top.png" alt="嘉立创原生顶层装配图，J1 上方缺少 SENSOR，右侧 J2 上方仍保留 SENSOR" width="440">
 
