@@ -12,6 +12,12 @@
 
 三个案例均对照嘉立创原生 DRC，记录已知问题命中、正确对象误报和修正后残留告警。
 
+**首轮实测。** 九份公开工程的原理图 DRC、PCB DRC 和飞线均为 0；助手命中 4/4 项已知故障，误报、漏报及修正后残留均为 0。另将预期进线方向移除，助手准确标记为需确认。Codex 独立从自然语言生成约束，也定位了 J1 漏标并确认了相邻 J2。[可逐项复核的实测记录](evidence/README.md)
+
+<img src="evidence/silk-faulty-top.png" alt="嘉立创原生顶层装配图，J1 上方缺少 SENSOR，右侧 J2 上方仍保留 SENSOR" width="440">
+
+上图为嘉立创实际导出的故障板顶层装配图。两只连接器均保留位号，漏掉的是左侧 J1 的用途说明。
+
 ## 使用方式
 
 安装支持命令行的嘉立创 EDA 专业版和 Python 3.9 以上。示例以 macOS 的终端命令展示。已在 Apple Silicon 的嘉立创 EDA 专业版 4.1.126 上运行。可根据本机安装情况设置 `EDA_CLI`，指向桌面客户端的可执行文件。若 `lceda-pro` 或 `easyeda-pro` 已在 PATH 中，可跳过该设置。[官方 CLI 接入说明](https://github.com/easyeda/easyeda-cli-skill)

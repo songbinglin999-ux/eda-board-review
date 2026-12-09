@@ -1,0 +1,65 @@
+[
+  {
+    "case": "orientation",
+    "version": "correct",
+    "status": "pass",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 3,
+      "fail": 0,
+      "needs_review": 0
+    },
+    "alerts": []
+  },
+  {
+    "case": "orientation",
+    "version": "faulty",
+    "status": "fail",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 2,
+      "fail": 1,
+      "needs_review": 0
+    },
+    "alerts": [
+      "orientation/J1"
+    ]
+  },
+  {
+    "case": "orientation",
+    "version": "fixed",
+    "status": "pass",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 3,
+      "fail": 0,
+      "needs_review": 0
+    },
+    "alerts": []
+  },
+  {
+    "case": "orientation",
+    "version": "missing-direction",
+    "status": "needs_review",
+    "checks": {
+      "pass": 2,
+      "fail": 0,
+      "needs_review": 1
+    },
+    "alerts": [
+      "orientation/J1"
+    ]
+  }
+]

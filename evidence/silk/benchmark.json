@@ -1,0 +1,52 @@
+[
+  {
+    "case": "silk",
+    "version": "correct",
+    "status": "pass",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 4,
+      "fail": 0,
+      "needs_review": 0
+    },
+    "alerts": []
+  },
+  {
+    "case": "silk",
+    "version": "faulty",
+    "status": "fail",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 3,
+      "fail": 1,
+      "needs_review": 0
+    },
+    "alerts": [
+      "silkscreen/J1/0"
+    ]
+  },
+  {
+    "case": "silk",
+    "version": "fixed",
+    "status": "pass",
+    "drc": {
+      "pcb_count": 0,
+      "sch_count": 0
+    },
+    "ratlines": 0,
+    "checks": {
+      "pass": 4,
+      "fail": 0,
+      "needs_review": 0
+    },
+    "alerts": []
+  }
+]

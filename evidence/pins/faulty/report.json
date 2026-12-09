@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "status": "fail",
+  "summary": {
+    "pass": 8,
+    "fail": 2,
+    "needs_review": 0
+  },
+  "checks": [
+    {
+      "id": "drc/pcb_count",
+      "kind": "drc",
+      "ref": null,
+      "status": "pass",
+      "expected": 0,
+      "actual": 0,
+      "evidence": "快照原生 DRC 字段 pcb_count；数值为报告的违规条数。"
+    },
+    {
+      "id": "drc/sch_count",
+      "kind": "drc",
+      "ref": null,
+      "status": "pass",
+      "expected": 0,
+      "actual": 0,
+      "evidence": "快照原生 DRC 字段 sch_count；数值为报告的违规条数。"
+    },
+    {
+      "id": "pin/J1/1",
+      "kind": "pin",
+      "ref": "J1",
+      "status": "pass",
+      "expected": "GND",
+      "actual": {
+        "schematic": "GND",
+        "pcb": "GND"
+      },
+      "evidence": "根据接口表逐针比较 J1.1 与原理图、PCB。",
+      "position": {
+        "x_mm": 10,
+        "y_mm": -18,
+        "side": "top"
+      },
+      "pin": "1"
+    },
+    {
+      "id": "pin/J1/2",
+      "kind": "pin",
+      "ref": "J1",
+      "status": "fail",
+      "expected": "SDA",
+      "actual": {
+        "schematic": "SCL",
+        "pcb": "SCL"
+      },
+      "evidence": "根据接口表逐针比较 J1.2 与原理图、PCB。 不符或无该针号：schematic, pcb。",
+      "position": {
+        "x_mm": 10,
+        "y_mm": -18,
+        "side": "top"
+      },
+      "pin": "2"
+    },
+    {
+      "id": "pin/J1/3",
+      "kind": "pin",
+      "ref": "J1",
+      "status": "fail",
+      "expected": "SCL",
+      "actual": {
+        "schematic": "SDA",
+        "pcb": "SDA"
+      },
+      "evidence": "根据接口表逐针比较 J1.3 与原理图、PCB。 不符或无该针号：schematic, pcb。",
+      "position": {
+        "x_mm": 10,
+        "y_mm": -18,
+        "side": "top"
+      },
+      "pin": "3"
+    },
+    {
+      "id": "pin/J1/4",
+      "kind": "pin",
+      "ref": "J1",
+      "status": "pass",
+      "expected": "VDD",
+      "actual": {
+        "schematic": "VDD",
+        "pcb": "VDD"
+      },
+      "evidence": "根据接口表逐针比较 J1.4 与原理图、PCB。",
+      "position": {
+        "x_mm": 10,
+        "y_mm": -18,
+        "side": "top"
+      },
+      "pin": "4"
+    },
+    {
+      "id": "pin/J2/1",
+      "kind": "pin",
+      "ref": "J2",
+      "status": "pass",
+      "expected": "GND",
+      "actual": {
+        "schematic": "GND",
+        "pcb": "GND"
+      },
+      "evidence": "根据接口表逐针比较 J2.1 与原理图、PCB。",
+      "position": {
+        "x_mm": 30.000001,
+        "y_mm": -18,
+        "side": "top"
+      },
+      "pin": "1"
+    },
+    {
+      "id": "pin/J2/2",
+      "kind": "pin",
+      "ref": "J2",
+      "status": "pass",
+      "expected": "SDA",
+      "actual": {
+        "schematic": "SDA",
+        "pcb": "SDA"
+      },
+      "evidence": "根据接口表逐针比较 J2.2 与原理图、PCB。",
+      "position": {
+        "x_mm": 30.000001,
+        "y_mm": -18,
+        "side": "top"
+      },
+      "pin": "2"
+    },
+    {
+      "id": "pin/J2/3",
+      "kind": "pin",
+      "ref": "J2",
+      "status": "pass",
+      "expected": "SCL",
+      "actual": {
+        "schematic": "SCL",
+        "pcb": "SCL"
+      },
+      "evidence": "根据接口表逐针比较 J2.3 与原理图、PCB。",
+      "position": {
+        "x_mm": 30.000001,
+        "y_mm": -18,
+        "side": "top"
+      },
+      "pin": "3"
+    },
+    {
+      "id": "pin/J2/4",
+      "kind": "pin",
+      "ref": "J2",
+      "status": "pass",
+      "expected": "VDD",
+      "actual": {
+        "schematic": "VDD",
+        "pcb": "VDD"
+      },
+      "evidence": "根据接口表逐针比较 J2.4 与原理图、PCB。",
+      "position": {
+        "x_mm": 30.000001,
+        "y_mm": -18,
+        "side": "top"
+      },
+      "pin": "4"
+    }
+  ]
+}

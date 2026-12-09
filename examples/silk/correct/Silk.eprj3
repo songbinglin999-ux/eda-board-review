@@ -1,0 +1,72 @@
+{
+  "name": "Silk",
+  "owner_uuid": "131dabe0d009fe9c6b3ddea27577ef12",
+  "creator_uuid": "131dabe0d009fe9c6b3ddea27577ef12",
+  "created_at": "2026-12-09 18:52:56",
+  "updated_at": "2026-12-09 18:52:56",
+  "modifier_uuid": "131dabe0d009fe9c6b3ddea27577ef12",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "4ba2a072d2a2a123": {
+        "uuid": "4ba2a072d2a2a123",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "1f17c35959bc6c2d": {
+        "uuid": "1f17c35959bc6c2d",
+        "name": "Silk",
+        "board": "4ba2a072d2a2a123",
+        "source": "",
+        "version": "1796809976332",
+        "updateTime": 1796809976332
+      }
+    },
+    "sheets": {
+      "3cca37b9149f2f5d": {
+        "uuid": "3cca37b9149f2f5d",
+        "title": "Silk",
+        "schematic_uuid": "1f17c35959bc6c2d",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796809976332",
+        "updateTime": 1796809976332
+      }
+    },
+    "pcbs": {
+      "c1ad80515e7d5192": {
+        "uuid": "c1ad80515e7d5192",
+        "title": "PCB1",
+        "board": "4ba2a072d2a2a123",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796810152319",
+        "updateTime": 1796810152319
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "131dabe0d009fe9c6b3ddea27577ef12"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

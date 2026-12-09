@@ -1,0 +1,674 @@
+{
+  "schema": 1,
+  "components": {
+    "J1": {
+      "x_mm": 20.000001,
+      "y_mm": -20.000001,
+      "side": "top",
+      "rotation_deg": 90,
+      "pins": {
+        "1": "GND",
+        "2": "VDD",
+        "3": "CLK",
+        "4": "DATA",
+        "5": "ALERT",
+        "6": "SENSE",
+        "MP": "GND"
+      }
+    },
+    "J2": {
+      "x_mm": 12.999999,
+      "y_mm": -7.000001,
+      "side": "top",
+      "rotation_deg": 90,
+      "pins": {
+        "1": "GND",
+        "2": "VDD",
+        "3": "CLK",
+        "4": "DATA",
+        "5": "ALERT",
+        "6": "SENSE"
+      }
+    }
+  },
+  "schematic_pins": {
+    "J1": {
+      "1": "GND",
+      "2": "VDD",
+      "3": "CLK",
+      "4": "DATA",
+      "5": "ALERT",
+      "6": "SENSE",
+      "MP": "GND"
+    },
+    "J2": {
+      "1": "GND",
+      "2": "VDD",
+      "3": "CLK",
+      "4": "DATA",
+      "5": "ALERT",
+      "6": "SENSE"
+    }
+  },
+  "silkscreen": [
+    {
+      "text": "J1",
+      "x_mm": 12.999999,
+      "y_mm": -20.000001,
+      "side": "top",
+      "kind": "attribute"
+    },
+    {
+      "text": "J2",
+      "x_mm": 11.000001,
+      "y_mm": -4,
+      "side": "top",
+      "kind": "attribute"
+    }
+  ],
+  "drc": {
+    "pcb_count": 0,
+    "sch_count": 0
+  },
+  "geometry": {
+    "line_primitive_count": 42,
+    "net_lines": [
+      {
+        "id": "5434743189c3589d",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          21.4,
+          -23.15
+        ],
+        "end_mm": [
+          21.4,
+          -21.8983
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "85dd6e8af2d75233",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          20.7535,
+          -19.0072
+        ],
+        "end_mm": [
+          20.7535,
+          -18.7482
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "6a37c3b315e65fff",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          20.7519,
+          -21.2502
+        ],
+        "end_mm": [
+          21.4,
+          -21.8983
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "708fb2ccc8f056c9",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          19.1502,
+          -21.2502
+        ],
+        "end_mm": [
+          20.7519,
+          -21.2502
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "7e23470f59665147",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          19.1156,
+          -21.2502
+        ],
+        "end_mm": [
+          19.1502,
+          -21.2502
+        ],
+        "width_mm": 0.2174
+      },
+      {
+        "id": "3f16463888de5205",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          18.15,
+          -21.25
+        ],
+        "end_mm": [
+          19.1154,
+          -21.25
+        ],
+        "width_mm": 0.2174
+      },
+      {
+        "id": "a0d24baecbe75a4e",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          20.7535,
+          -18.7482
+        ],
+        "end_mm": [
+          21.4,
+          -18.1017
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "e8d57b693e895a6b",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          21.4,
+          -16.85
+        ],
+        "end_mm": [
+          21.4,
+          -18.1017
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "18861fd3fc515386",
+        "net": "GND",
+        "layer_id": 1,
+        "start_mm": [
+          20.7519,
+          -21.2502
+        ],
+        "end_mm": [
+          20.7519,
+          -19.0088
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "52b6ac15248a504e",
+        "net": "GND",
+        "layer_id": 2,
+        "start_mm": [
+          13,
+          -8.2017
+        ],
+        "end_mm": [
+          20.7535,
+          -15.9552
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "9b277f53a6f15092",
+        "net": "GND",
+        "layer_id": 2,
+        "start_mm": [
+          13,
+          -7
+        ],
+        "end_mm": [
+          13,
+          -8.2017
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "9edb40cbf8c853bf",
+        "net": "GND",
+        "layer_id": 2,
+        "start_mm": [
+          20.7535,
+          -15.9552
+        ],
+        "end_mm": [
+          20.7535,
+          -19.0072
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "1825f39b4ebb5a7b",
+        "net": "VDD",
+        "layer_id": 1,
+        "start_mm": [
+          15.75,
+          -20.75
+        ],
+        "end_mm": [
+          14.625,
+          -21.875
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "c7db7981db335c6a",
+        "net": "VDD",
+        "layer_id": 1,
+        "start_mm": [
+          18.15,
+          -20.75
+        ],
+        "end_mm": [
+          15.75,
+          -20.75
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "6d26e884c1815114",
+        "net": "VDD",
+        "layer_id": 2,
+        "start_mm": [
+          11.9938,
+          -5.7983
+        ],
+        "end_mm": [
+          11.7921,
+          -6
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "804b8202b2855f01",
+        "net": "VDD",
+        "layer_id": 2,
+        "start_mm": [
+          11.7921,
+          -19.0421
+        ],
+        "end_mm": [
+          14.625,
+          -21.875
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "3f97dc378cb35632",
+        "net": "VDD",
+        "layer_id": 2,
+        "start_mm": [
+          11.7921,
+          -6
+        ],
+        "end_mm": [
+          11.7921,
+          -19.0421
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "7d28eedfc34b51a9",
+        "net": "VDD",
+        "layer_id": 2,
+        "start_mm": [
+          14.3383,
+          -5.7983
+        ],
+        "end_mm": [
+          11.9938,
+          -5.7983
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "64ec65177d8c52d1",
+        "net": "VDD",
+        "layer_id": 2,
+        "start_mm": [
+          15.54,
+          -7
+        ],
+        "end_mm": [
+          14.3383,
+          -5.7983
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "481c328ed07f5211",
+        "net": "CLK",
+        "layer_id": 1,
+        "start_mm": [
+          14.6,
+          -20.25
+        ],
+        "end_mm": [
+          14.225,
+          -20.625
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "a28000bc059957c4",
+        "net": "CLK",
+        "layer_id": 1,
+        "start_mm": [
+          11.6639,
+          -13.4161
+        ],
+        "end_mm": [
+          18.08,
+          -7
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "9f9dd5bad7ec5d81",
+        "net": "CLK",
+        "layer_id": 1,
+        "start_mm": [
+          12.7,
+          -20.625
+        ],
+        "end_mm": [
+          11.6639,
+          -19.5889
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "49c73cf43fa6543e",
+        "net": "CLK",
+        "layer_id": 1,
+        "start_mm": [
+          11.6639,
+          -19.5889
+        ],
+        "end_mm": [
+          11.6639,
+          -13.4161
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "d9e7f3180d6951d2",
+        "net": "CLK",
+        "layer_id": 1,
+        "start_mm": [
+          14.225,
+          -20.625
+        ],
+        "end_mm": [
+          12.7,
+          -20.625
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "06ece56d576f5237",
+        "net": "CLK",
+        "layer_id": 1,
+        "start_mm": [
+          18.15,
+          -20.25
+        ],
+        "end_mm": [
+          14.6,
+          -20.25
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "73919c5a91ea5f15",
+        "net": "DATA",
+        "layer_id": 1,
+        "start_mm": [
+          18.15,
+          -19.75
+        ],
+        "end_mm": [
+          14.6,
+          -19.75
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "3f74b8ea10e0541f",
+        "net": "DATA",
+        "layer_id": 1,
+        "start_mm": [
+          12.1827,
+          -15.4373
+        ],
+        "end_mm": [
+          20.62,
+          -7
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "9154bbad8a4c57e5",
+        "net": "DATA",
+        "layer_id": 1,
+        "start_mm": [
+          12.1827,
+          -18.306
+        ],
+        "end_mm": [
+          12.1827,
+          -15.4373
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "5c5ee795373a567e",
+        "net": "DATA",
+        "layer_id": 1,
+        "start_mm": [
+          14.6,
+          -19.75
+        ],
+        "end_mm": [
+          14.225,
+          -19.375
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "f763f31724715fed",
+        "net": "DATA",
+        "layer_id": 1,
+        "start_mm": [
+          14.225,
+          -19.375
+        ],
+        "end_mm": [
+          13.2517,
+          -19.375
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "275e8d8c35325184",
+        "net": "DATA",
+        "layer_id": 1,
+        "start_mm": [
+          14.225,
+          -19.375
+        ],
+        "end_mm": [
+          13.2517,
+          -19.375
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "402cc32b23d05dc6",
+        "net": "DATA",
+        "layer_id": 1,
+        "start_mm": [
+          13.2517,
+          -19.375
+        ],
+        "end_mm": [
+          12.1827,
+          -18.306
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "daf6a358dcbe5be4",
+        "net": "ALERT",
+        "layer_id": 1,
+        "start_mm": [
+          18.15,
+          -19.25
+        ],
+        "end_mm": [
+          15.75,
+          -19.25
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "2daadd5db3f153d1",
+        "net": "ALERT",
+        "layer_id": 1,
+        "start_mm": [
+          15.75,
+          -19.25
+        ],
+        "end_mm": [
+          14.625,
+          -18.125
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "391820ba85af552b",
+        "net": "ALERT",
+        "layer_id": 2,
+        "start_mm": [
+          16.7106,
+          -20.2106
+        ],
+        "end_mm": [
+          21.2249,
+          -20.2106
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "5b31b7b01a055a98",
+        "net": "ALERT",
+        "layer_id": 2,
+        "start_mm": [
+          23.16,
+          -18.2755
+        ],
+        "end_mm": [
+          23.16,
+          -7
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "76fe9dd10d2953da",
+        "net": "ALERT",
+        "layer_id": 2,
+        "start_mm": [
+          21.2249,
+          -20.2106
+        ],
+        "end_mm": [
+          23.16,
+          -18.2755
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "9c8e597c1fc25cb8",
+        "net": "ALERT",
+        "layer_id": 2,
+        "start_mm": [
+          14.625,
+          -18.125
+        ],
+        "end_mm": [
+          16.7106,
+          -20.2106
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "ced0365ba4125688",
+        "net": "SENSE",
+        "layer_id": 1,
+        "start_mm": [
+          16.9,
+          -18.75
+        ],
+        "end_mm": [
+          15.025,
+          -16.875
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "a487526edb7b53b6",
+        "net": "SENSE",
+        "layer_id": 1,
+        "start_mm": [
+          18.15,
+          -18.75
+        ],
+        "end_mm": [
+          16.9,
+          -18.75
+        ],
+        "width_mm": 0.22
+      },
+      {
+        "id": "c9ebd76409af5fb4",
+        "net": "SENSE",
+        "layer_id": 1,
+        "start_mm": [
+          15.825,
+          -16.875
+        ],
+        "end_mm": [
+          25.7,
+          -7
+        ],
+        "width_mm": 0.29
+      },
+      {
+        "id": "72e01c33361d5eab",
+        "net": "SENSE",
+        "layer_id": 1,
+        "start_mm": [
+          15.025,
+          -16.875
+        ],
+        "end_mm": [
+          15.825,
+          -16.875
+        ],
+        "width_mm": 0.29
+      }
+    ],
+    "vias": 3,
+    "filled_copper_primitive_count": 0,
+    "pours": [],
+    "ratlines": 0,
+    "pcb_violations": [],
+    "schematic_violations": []
+  },
+  "coordinate_system": "PCB native origin, top view, +X right, +Y up; mm; native CCW rotation about placement origin. Silk coordinates are text anchors.",
+  "silk_scope": "Top/bottom board text strings and visible board text attributes. Excludes artwork outlines, raster images and footprint-internal graphics."
+}
