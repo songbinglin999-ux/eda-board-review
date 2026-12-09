@@ -28,7 +28,7 @@ def check_id(row):
         if not (index.isascii() and index.isdecimal()) or (len(index) > 1 and index.startswith('0')):
             raise InputError(f'无效丝印序号: {identifier}')
         parts.append(index)
-    elif kind not in ('orientation', 'component'):
+    elif kind not in ('orientation', 'component', 'stencil'):
         raise InputError(f'未知检查类型: {kind}')
     if identifier != '/'.join(quote(part, safe='') for part in parts):
         raise InputError(f'检查 id 与检查字段不符: {identifier}')
