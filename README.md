@@ -133,11 +133,21 @@ mkdir -p results
 python3 skills/eda-board-review/scripts/compare.py evidence/pins/faulty/report.json evidence/pins/fixed/report.json --output results/delta.json
 ```
 
+**复现 45° 走线检查。** 下面的命令复制公开板，移动 CLK 底层的一个拐点。在 `routing_angles` 中可看到横线和竖线的方向各自合规，而两段相接时转了 90°。把 `right-angle` 换成 `nominal` 或 `oblique`，在新的输出目录运行，可对照原始 45° 转角和非标准斜线。`inventory.py` 成功生成报告时退出码为 0，判定以报告中的状态为准。[三版 CLK 对照记录](evidence/routing-angle/clk.json)
+
+```sh
+mkdir -p results
+python3 examples/routing-angle/make_case.py right-angle results/angle-board
+python3 skills/eda-board-review/scripts/extract.py results/angle-board --output results/angle-snapshot.json
+python3 skills/eda-board-review/scripts/inventory.py results/angle-snapshot.json --angle-net CLK --output results/angle-report.json
+```
+
 ## 与现有工具的分工
 
 | 工程师的问题 | 使用的依据与判断 |
 |---|---|
 | 线宽、间距或原生网表检查是否报错？ | 实际运行原理图和 PCB DRC，分别记录违规条数和详情。 |
+| 指定信号是否按 45° 布线？ | 检查直线方向及同层接点的转向角，分别定位非 45° 倍数的斜线、直角或急折。在 `inventory.py` 上加 `--angle-net CLK` 选择 CLK 网，查看报告的 `routing_angles`。[走线规则与命令](skills/eda-board-review/SKILL.md) |
 | 图和板的针序一致，线束是否仍然会接错？ | 将外部接口表与原理图网络、PCB 焊盘逐针比对。报告展示三者的值。 |
 | 焊盘针序正常，排线还能从外壳开口插入吗？ | 用工程师确认的封装插口方向、实际装配面及旋转角计算入口，再和线束来向对照。缺少方向要求时给出待确认项。 |
 | 两个接口旁应印同样的用途文字，是否各有一处？ | 读取指定面的实际丝印文字并比较局部锚点。一个文字只归给一个最近接口，等距时要求复核。 |

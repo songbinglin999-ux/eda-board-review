@@ -90,6 +90,7 @@ const nativeRules = {
   differential_pairs: await readOptional(() => eda.pcb_Drc.getAllDifferentialPairs())
 };
 const components = Object.create(null);
+const componentPads = [];
 for (const part of await eda.pcb_PrimitiveComponent.getAll()) {
   const ref = part.getState_Designator();
   const layer = part.getState_Layer();
@@ -98,6 +99,7 @@ for (const part of await eda.pcb_PrimitiveComponent.getAll()) {
   }
   const pins = Object.create(null);
   for (const pad of await part.getAllPins()) {
+    componentPads.push(pad);
     const number = pad.getState_PadNumber();
     if (number == null || number === '') continue; // An unnumbered mechanical pad is not an electrical pin.
     const net = pad.getState_Net() ?? '';
@@ -159,12 +161,39 @@ const viaSizes = vias.map(via => ({
   x_mm: mm(via.getState_X()), y_mm: mm(via.getState_Y()),
   drill_mm: mm(via.getState_HoleDiameter()), diameter_mm: mm(via.getState_Diameter())
 }));
+// Exclude exact centers and arc endpoints from ordinary straight-to-straight turns.
+// Through pads and vias are excluded on every layer (the snapshot has no via span).
+const routeJunctionExclusions = await readOptional(async () => {
+  const points = new Map();
+  function add(kind, net, layer, x, y) {
+    if (!net) return;
+    if (typeof net !== 'string' || (layer !== null && !Number.isInteger(layer))) {
+      throw new Error('Invalid junction primitive');
+    }
+    const point = {kind, net, layer_id: layer === 12 ? null : layer, position_mm: [mm(x), mm(y)]};
+    // Some desktop builds include component pads in the document-level pad list as well.
+    points.set(JSON.stringify(point), point);
+  }
+  const standalonePads = await eda.pcb_PrimitivePad.getAll();
+  for (const pad of [...componentPads, ...standalonePads]) {
+    add('pad', pad.getState_Net(), pad.getState_Layer(), pad.getState_X(), pad.getState_Y());
+  }
+  for (const via of vias) {
+    add('via', via.getState_Net(), null, via.getState_X(), via.getState_Y());
+  }
+  for (const arc of await eda.pcb_PrimitiveArc.getAll()) {
+    const net = arc.getState_Net(), layer = arc.getState_Layer();
+    add('arc', net, layer, arc.getState_StartX(), arc.getState_StartY());
+    add('arc', net, layer, arc.getState_EndX(), arc.getState_EndY());
+  }
+  return Array.from(points.values());
+});
 return {
   schema: 1, components, schematic_pins: schematic, silkscreen, native_rules: nativeRules,
   drc: {pcb_count: pcbDrc.totalCount, sch_count: schDrc.length},
   geometry: {
     line_primitive_count: traces.length, net_lines: netLines,
-    vias: vias.length, via_sizes: viaSizes,
+    vias: vias.length, via_sizes: viaSizes, route_junction_exclusions: routeJunctionExclusions,
     filled_copper_primitive_count: fill.length, pours,
     ratlines: status === 'active' && Number.isInteger(ratlines.total) ? ratlines.total : null,
     pcb_violations: pcbDrc.violations, schematic_violations: schDrc
