@@ -36,6 +36,24 @@
 
 将四个案例的工程师装配要求分别交给 OpenAI Codex 和本地运行的阿里千问，保留原始答复，再在同一批 12 份嘉立创原生快照和制造文件上验收。固定模型逐案测试中，OpenAI 的 `gpt-6.1-sol` 通过 4/4 个案例，15/15 份报告和退出码符合基线。阿里 Qwen3.5-9B 通过 3/4 个案例，12/15 份报告和退出码符合基线。它正确处理了倒序针表、排线方向、导联和 13 个空贴位号，但漏写了丝印的 1 mm 容差，丝印三版均为待核。[双厂商逐例实测](evidence/model-parity/README.md)
 
+## 模拟量程与数字电平
+
+换传感器或改供电时，针脚仍可能接在正确的网络上。工具沿原理图和 PCB 核对两端针脚，再用独立提供的器件规格计算裕量。下面使用同一块公开直通板，分别改变 **板外** ADC 和数字接收器的供电条件。板上没有安装这两颗芯片，数值来自器件手册和教学接口要求。
+
+| 接口 | 原工况 | 改供电后 |
+|---|---|---|
+| SENSE，J1.6 → J2.6 | 传感器最高输出 3.25 V，ADS1115 供电 3.3 V，单端输入上侧余 0.05 V | ADC 供电降至 3.0 V，输入超出推荐工作上限 0.25 V |
+| DATA，J1.4 → J2.4 | 推挽接收端供电 3.3 V，高、低电平均余 0.40 V | 接收端改用 5 V，高电平要求 3.5 V，发送端仅保证 2.4 V，高电平裕量为 −1.10 V，低电平仍余 1.10 V |
+
+在仓库根目录使用原生 CLI 快照复现。将 `nominal.json` 换成 `out-of-spec.json` 或 `missing.json`，可分别观察越限和资料不足。原生快照也可通过 `extract.py` 从 `examples/orientation/correct/Orientation.eprj3` 重新提取。
+
+```sh
+mkdir -p results
+python3 skills/eda-board-review/scripts/electrical.py evidence/orientation/correct/snapshot.json examples/electrical/nominal.json --output results/electrical.json
+```
+
+三组输入各含一条模拟和一条数字检查。[正常报告](evidence/electrical/nominal.json) · [越限报告](evidence/electrical/out-of-spec.json) · [资料不足报告](evidence/electrical/missing.json) · [判断依据与复核范围](skills/eda-board-review/references/electrical-interfaces.md)
+
 ## 使用方式
 
 安装支持命令行的嘉立创 EDA 专业版和 Python 3.9 以上。示例以 macOS 的终端命令展示。已在 Apple Silicon 的嘉立创 EDA 专业版 4.1.126 上运行。可根据本机安装情况设置 `EDA_CLI`，指向桌面客户端的可执行文件。若 `lceda-pro` 或 `easyeda-pro` 已在 PATH 中，可跳过该设置。[官方 CLI 接入说明](https://github.com/easyeda/easyeda-cli-skill)
