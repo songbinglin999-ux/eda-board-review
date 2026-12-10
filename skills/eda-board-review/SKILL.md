@@ -1,6 +1,6 @@
 ---
 name: eda-board-review
-description: 用于 PCB 布局前工艺检查、改板与投板复核。从嘉立创 EDA 专业版读取设计规则，对照订单工艺核对线宽、间距、过孔和板边。用原生工程、装配清单与 Gerber X2 核对导联针序、排线方向、丝印与空贴钢网。结合器件手册和接口规格核对单端 ADC 量程、推挽逻辑电平裕量。
+description: 用于 PCB 布局前工艺检查、改板与投板复核。从嘉立创 EDA 专业版读取设计规则，对照订单工艺核对线宽、间距、过孔和板边。用原生工程、装配清单与 Gerber X2 核对导联针序、排线方向、丝印与空贴钢网。结合器件规格审查 ADC 量程、推挽电平和模拟前端的削顶、漂移、换道误差及噪声。
 ---
 
 # 测控板接口复核
@@ -93,7 +93,9 @@ python3 "$SKILL_DIR/scripts/review.py" results/snapshot.json constraints.json --
 python3 "$SKILL_DIR/scripts/electrical.py" results/snapshot.json electrical-rules.json --output results/electrical.json
 ```
 
-报告给出两端在图和板上的实际网络及上下两侧的裕量，单位为 V。缺参数时指出需要补什么。遇到未能定位的引脚、仅有典型值或未确认的工况时，保留待核。运放共模与摆幅、采样建立、I²C 上拉和启动脚状态按对应资料或波形复核。[规则格式、裕量算法及人工复核方法](references/electrical-interfaces.md)
+量程和电平报告给出两端实际网络及上下两侧的裕量，单位为 V。缺参数时指出需要补什么。遇到未能定位的引脚、仅有典型值或未确认的工况时，保留待核。[接口规则、裕量算法和数字接口复核](references/electrical-interfaces.md)
+
+当读数提前封顶、零点慢漂、温升后偏移，按通道核对运放工作范围、输入偏置回路和漏电误差。换通道首笔偏差、低频假信号、长线振铃或负载开关时多通道一起跳时，记录采集配置、测点与触发条件。[模拟前端的七类症状、规则输入和验收方法](references/analog-front-end.md)
 
 ## 核对空贴钢网
 

@@ -54,6 +54,27 @@ python3 skills/eda-board-review/scripts/electrical.py evidence/orientation/corre
 
 三组输入各含一条模拟和一条数字检查。[正常报告](evidence/electrical/nominal.json) · [越限报告](evidence/electrical/out-of-spec.json) · [资料不足报告](evidence/electrical/missing.json) · [判断依据与复核范围](skills/eda-board-review/references/electrical-interfaces.md)
 
+### 模拟前端的七类常见问题
+
+以同一块公开 Bioports 教学板作为板外工装测试点，检查运放共模与带载输出摆幅、高阻输入漏电误差，以及指定偏置支路的直流连通。工装给出的运放和漏电参数均为教学设计边界。原生快照用于核对引脚与网络，同一装配变体的 BOM、CPL 和钢网报告用于核对元件是否应装。
+
+| 公开案例 | 可复现的结果 |
+|---|---|
+| 运放增益为 2，负载从 10 kΩ 改为 1 kΩ | 所需输出上限 3.00 V，带载输出上侧裕量从 +0.15 V 变为 −0.20 V。报告同时给出其余三侧裕量。[数值报告](evidence/analog/out-of-spec.json) |
+| 1 MΩ 输入节点，25 °C 与 85 °C 两组漏电上界 | 同一 5 mV 预算下，输入误差上界从 3 mV 增至 10 mV。热端只给典型值时，结果为待核。[正常报告](evidence/analog/nominal.json) · [资料不足](evidence/analog/missing.json) |
+| 工装指定连接器 1 脚为输入、2 脚为偏置参考 | J6 的 R14、R15 两枚应装，同版资料支持这条串联支路。J5 的 R12、R13 按该装配变体空贴，指定支路在这两处断开。缺装配证据时为待核。[J6 支路](evidence/analog/bias-fitted.json) · [J5 支路](evidence/analog/bias-open.json) · [缺装配证据](evidence/analog/bias-missing.json) |
+
+在仓库根目录可用以下命令复现。换道首笔偏差、滤波与混叠、长线振铃、泵阀切换导致多通道跳变四项，在 Skill 中按症状列出测点、复测条件和验收依据。[七类问题的审查方法](skills/eda-board-review/references/analog-front-end.md)
+
+```sh
+mkdir -p results
+CHECK=skills/eda-board-review/scripts/electrical.py
+SNAPSHOT=evidence/bioports/correct/snapshot.json
+python3 "$CHECK" "$SNAPSHOT" examples/analog/nominal.json --output results/analog.json
+python3 "$CHECK" "$SNAPSHOT" examples/analog/bias-fitted.json \
+  --assembly-report evidence/bioports/correct/stencil-report.json --output results/bias.json
+```
+
 ## 使用方式
 
 安装支持命令行的嘉立创 EDA 专业版和 Python 3.9 以上。示例以 macOS 的终端命令展示。已在 Apple Silicon 的嘉立创 EDA 专业版 4.1.126 上运行。可根据本机安装情况设置 `EDA_CLI`，指向桌面客户端的可执行文件。若 `lceda-pro` 或 `easyeda-pro` 已在 PATH 中，可跳过该设置。[官方 CLI 接入说明](https://github.com/easyeda/easyeda-cli-skill)

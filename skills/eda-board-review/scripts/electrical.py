@@ -1,4 +1,4 @@
-"""Check a declared single-ended ADC range or push-pull DC logic levels against a pin-matched snapshot."""
+"""Check declared analog and digital operating limits against a pin-matched snapshot."""
 import argparse
 from collections import Counter
 from decimal import Decimal
@@ -9,6 +9,8 @@ import sys
 import tempfile
 from urllib.parse import quote
 
+import analog
+import bias_return
 from review import InputError, load, mapping, name, number, pin_map
 
 
@@ -57,12 +59,17 @@ def voltage_difference(left, right):
     return number(float(Decimal(str(left)) - Decimal(str(right))), '计算裕量')
 
 
-def check(rule, nets):
-    mapping(rule, 'check', ('id', 'kind', 'net', 'conditions', 'driver', 'receiver'))
+def check(rule, nets, assembly=None):
+    mapping(rule, 'check')
     ident = name(rule.get('id'), 'check.id')
     kind = name(rule.get('kind'), ident + '.kind')
+    if kind in analog.TOPOLOGIES:
+        return analog.check(rule, nets)
+    if kind == 'bias_return':
+        return bias_return.check(rule, nets, assembly)
     if kind not in LIMITS:
         raise InputError(f'{ident}: 未知电气检查类型 {kind}')
+    mapping(rule, 'check', ('id', 'kind', 'net', 'conditions', 'driver', 'receiver'))
     net = name(rule.get('net'), ident + '.net')
     blockers, missing_numbers, observed = [], [], {}
     conditions = rule.get('conditions')
@@ -123,13 +130,13 @@ def check(rule, nets):
             'scope': SCOPE[kind], 'unverified': blockers, 'missing_values': missing_numbers}
 
 
-def review(snapshot, rules):
+def review(snapshot, rules, assembly=None):
     nets = snapshot_nets(snapshot)
     schema(rules, 'rules')
     mapping(rules, 'rules', ('schema', 'checks'))
     if not isinstance(rules.get('checks'), list) or not rules['checks']:
         raise InputError('rules.checks 需要至少一条电气检查')
-    rows = [check(rule, nets) for rule in rules['checks']]
+    rows = [check(rule, nets, assembly) for rule in rules['checks']]
     if len({row['id'] for row in rows}) != len(rows):
         raise InputError('rules.checks 存在重复 id')
     counts = Counter(row['status'] for row in rows)
@@ -142,13 +149,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot', type=Path)
     parser.add_argument('rules', type=Path)
+    parser.add_argument('--assembly-report', type=Path, help='钢网检查生成的同版装配证据报告')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     try:
-        for src in (args.snapshot, args.rules):
+        inputs = [args.snapshot, args.rules]
+        if args.assembly_report is not None:
+            inputs.append(args.assembly_report)
+        for src in inputs:
             if args.output.resolve() == src.resolve() or (args.output.exists() and args.output.samefile(src)):
                 raise InputError('输出路径与输入文件相同')
-        result = review(load(args.snapshot), load(args.rules))
+        assembly = load(args.assembly_report) if args.assembly_report is not None else None
+        result = review(load(args.snapshot), load(args.rules), assembly)
         content = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
         out = tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=args.output.parent, delete=False)
         temp = Path(out.name)

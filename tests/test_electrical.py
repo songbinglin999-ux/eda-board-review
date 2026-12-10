@@ -55,6 +55,23 @@ class ElectricalTest(unittest.TestCase):
             self.assertEqual(row['status'], 'fail')
             self.assertEqual(row['actual']['margins_v'], {'low': -0.000001, 'high': 0})
 
+    def test_analog_cli_reports_from_public_bioports(self):
+        native = ROOT / 'evidence/bioports/correct'
+        cases = [('nominal', 'nominal', 0, False), ('out-of-spec', 'out-of-spec', 1, False),
+                 ('missing', 'missing', 3, False), ('bias-fitted', 'bias-fitted', 0, True),
+                 ('bias-open', 'bias-open', 1, True), ('bias-fitted', 'bias-missing', 3, False)]
+        with tempfile.TemporaryDirectory() as folder:
+            for rules, archived, expected_code, include_assembly in cases:
+                with self.subTest(archived=archived):
+                    output = Path(folder) / (archived + '.json')
+                    command = [sys.executable, str(SCRIPTS / 'electrical.py'), str(native / 'snapshot.json'),
+                               str(ROOT / 'examples/analog' / (rules + '.json')), '--output', str(output)]
+                    if include_assembly:
+                        command.extend(['--assembly-report', str(native / 'stencil-report.json')])
+                    run = subprocess.run(command, capture_output=True)
+                    self.assertEqual(run.returncode, expected_code, run.stderr)
+                    self.assertEqual(output.read_bytes(), (ROOT / 'evidence/analog' / output.name).read_bytes())
+
     def test_independent_known_violation_survives_missing_value(self):
         del self.adc['driver']['min_v']
         self.adc['driver']['max_v'] = 3.31

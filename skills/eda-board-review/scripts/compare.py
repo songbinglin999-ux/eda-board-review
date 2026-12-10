@@ -20,7 +20,7 @@ def check_id(row):
         if identifier not in ('drc/sch_count', 'drc/pcb_count') or row.get('ref') is not None:
             raise InputError(f'无效 DRC id: {identifier}')
         return identifier
-    if kind in ('adc_range', 'logic_levels'):
+    if kind in ('adc_range', 'logic_levels', 'opamp_headroom', 'leakage_error', 'bias_return'):
         expected = mapping(row.get('expected'), 'check.expected')
         rule_id = name(expected.get('id'), 'check.expected.id')
         if expected.get('kind') != kind or identifier != 'electrical/' + quote(rule_id, safe=''):

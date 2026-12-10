@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "bench-j6-bias",
+      "kind": "bias_return",
+      "conditions": "仅用于无人体连接的公开直流通路教学工装；外部测量输入接连接器 1 脚，外部偏置参考接 2 脚。移除其他外部连接，按公开 correct 装配变体审查此串联支路。",
+      "source": "本教学工装接口规格 B1 对 J6 的独立连接要求。板卡版本 examples/bioports/correct 配同版 BOM、CPL 及空贴约束。此要求仅用于支路演示。",
+      "input": {
+        "ref": "J6",
+        "pin": "1",
+        "net": "DRL"
+      },
+      "reference": {
+        "ref": "J6",
+        "pin": "2",
+        "net": "RETURN6"
+      },
+      "path": [
+        {
+          "ref": "R14",
+          "pins": [
+            "1",
+            "2"
+          ],
+          "kind": "resistor",
+          "source": "examples/bioports/README.md 教学电阻器件说明。同版 manufacturing/bom.csv 对应位号的 Value 均为 10k。"
+        },
+        {
+          "ref": "R15",
+          "pins": [
+            "1",
+            "2"
+          ],
+          "kind": "resistor",
+          "source": "examples/bioports/README.md 教学电阻器件说明。同版 manufacturing/bom.csv 对应位号的 Value 均为 10k。"
+        }
+      ],
+      "assembly_sha256": "a61b2ea002818ee53beb71d46a776a96b110fdb090dbd33e72e7e5ecf28b3e3f"
+    }
+  ]
+}
