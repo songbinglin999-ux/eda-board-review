@@ -150,6 +150,8 @@ python3 skills/eda-board-review/scripts/inventory.py results/angle-snapshot.json
 
 ## 与现有工具的分工
 
+**整板 DRC 修复。** 先保存修前快照，按违规类型、规则、层和共享图元定位同一处设计改动能处理的告警。每批修后对照旧项和新增项，保存最终工程后另开会话复查。公开 Pins 板的三条间距告警指向同一段 SDA，一次绕行后 PCB DRC 从 3 降到 0，另开会话后仍为 0，原理图和飞线全程为 0。[整板修复流程与命令](skills/eda-board-review/references/drc-closure.md) · [三轮原生报告](evidence/drc-closure/README.md)
+
 | 工程师的问题 | 使用的依据与判断 |
 |---|---|
 | 线宽、间距或原生网表检查是否报错？ | 实际运行原理图和 PCB DRC，分别记录违规条数和详情。 |

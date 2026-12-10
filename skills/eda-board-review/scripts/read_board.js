@@ -40,7 +40,13 @@ const consistent = await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 
 if (!consistent.ok) throw new Error('Schematic is not consistent');
 const schematic = pinsFromNetlist(await eda.sch_Netlist.getNetlist('JLCEDA'));
 const schDrc = await eda.sch_Drc.check(true, false, true);
-if (!Array.isArray(schDrc)) throw new Error('Native schematic DRC returned no detail array');
+const schStrictPass = await eda.sch_Drc.check(true, false, false);
+if (!Array.isArray(schDrc) || typeof schStrictPass !== 'boolean' || schStrictPass !== (schDrc.length === 0)) {
+  throw new Error('Native schematic DRC detail and strict result disagree or are incomplete');
+}
+// 4.1.126 returns flat entries. Keep unfamiliar detail trees verbatim without counting their group headers.
+const schCount = schDrc.every(row => typeof row?.rule === 'string' && row.rule.length > 0
+  && ['warn', 'error', 'fatalError'].includes(row.type) && Array.isArray(row.primitives)) ? schDrc.length : null;
 
 await activate(pcbs[0].uuid);
 const pcbDrc = await eda.pcb_Drc.checkDetailed();
@@ -48,6 +54,7 @@ if (!['failed', 'passed'].includes(pcbDrc?.state)
     || !Number.isInteger(pcbDrc.totalCount) || pcbDrc.totalCount < 0
     || pcbDrc.failedItems !== 0
     || !Array.isArray(pcbDrc.violations)
+    || pcbDrc.totalCount !== pcbDrc.violations.length
     || (pcbDrc.totalCount === 0 && (pcbDrc.state !== 'passed' || pcbDrc.violations.length))
     || (pcbDrc.state === 'passed' && pcbDrc.totalCount > 0)) {
   throw new Error('Native PCB DRC did not complete');
@@ -190,7 +197,8 @@ const routeJunctionExclusions = await readOptional(async () => {
 });
 return {
   schema: 1, components, schematic_pins: schematic, silkscreen, native_rules: nativeRules,
-  drc: {pcb_count: pcbDrc.totalCount, sch_count: schDrc.length},
+  drc: {pcb_count: pcbDrc.totalCount, sch_count: schCount,
+        run: {pcb_state: pcbDrc.state, pcb_failed_items: pcbDrc.failedItems, sch_strict_pass: schStrictPass}},
   geometry: {
     line_primitive_count: traces.length, net_lines: netLines,
     vias: vias.length, via_sizes: viaSizes, route_junction_exclusions: routeJunctionExclusions,
