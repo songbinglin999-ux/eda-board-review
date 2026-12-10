@@ -142,12 +142,19 @@ python3 skills/eda-board-review/scripts/extract.py results/angle-board --output 
 python3 skills/eda-board-review/scripts/inventory.py results/angle-snapshot.json --angle-net CLK --output results/angle-report.json
 ```
 
+**复核波形线。** 下图来自公开工作站教学板的两个 SDA 副本。上图每个折角都符合 45°，三次绕折使走线从 20.000 mm 增至 22.485 mm。下图中相邻的 SCL 已占用直通位置，SDA 直走会触发三条原生间距告警，绕行一次后清零。对有调长要求的网络，报告保留实长，供工程师与指定端点的长度目标核对。[波形线与绕障的原生实测记录](evidence/routing-wave/sda.json)
+
+![公开板的 SDA 三次折返，以及为避开 SCL 保留的单次绕行](evidence/routing-wave/traces.png)
+
+运行 `python3 examples/routing-wave/make_case.py repeated results/wave-board` 可生成三次折返的副本。用上例的 `extract.py` 提取此目录，然后对同一快照运行 `inventory.py`，分别传入 `--wave-net SDA` 或 `--length-tuned-net SDA`。生成器还提供 `straight`、`blocked-straight` 和 `single-bypass` 三组对照。
+
 ## 与现有工具的分工
 
 | 工程师的问题 | 使用的依据与判断 |
 |---|---|
 | 线宽、间距或原生网表检查是否报错？ | 实际运行原理图和 PCB DRC，分别记录违规条数和详情。 |
 | 指定信号是否按 45° 布线？ | 检查直线方向及同层接点的转向角，分别定位非 45° 倍数的斜线、直角或急折。在 `inventory.py` 上加 `--angle-net CLK` 选择 CLK 网，查看报告的 `routing_angles`。[走线规则与命令](skills/eda-board-review/SKILL.md) |
+| 每个拐角都合规，普通信号线是否仍来回绕折？ | 用 `--wave-net SDA` 检查同层连续线段的横向往返、位置和长度。需要调长的网络用 `--length-tuned-net` 明确用途，再按目标长度、对照网和公差复核。[波形线与等长蛇形线](skills/eda-board-review/SKILL.md) |
 | 图和板的针序一致，线束是否仍然会接错？ | 将外部接口表与原理图网络、PCB 焊盘逐针比对。报告展示三者的值。 |
 | 焊盘针序正常，排线还能从外壳开口插入吗？ | 用工程师确认的封装插口方向、实际装配面及旋转角计算入口，再和线束来向对照。缺少方向要求时给出待确认项。 |
 | 两个接口旁应印同样的用途文字，是否各有一处？ | 读取指定面的实际丝印文字并比较局部锚点。一个文字只归给一个最近接口，等距时要求复核。 |
