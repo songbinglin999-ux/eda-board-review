@@ -59,6 +59,16 @@ class CompareTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(InputError):
                 compare(valid, bad)
 
+    def test_electrical_supply_change_is_a_constraint_change(self):
+        evidence = ROOT / 'evidence' / 'electrical'
+        before = json.loads((evidence / 'out-of-spec.json').read_text())
+        after = json.loads((evidence / 'nominal.json').read_text())
+        summary = compare(before, after)['summary']
+        self.assertEqual((summary['constraint_changes'], summary['recovered']), (2, 0))
+        after['checks'][0]['expected']['id'] = 'unrelated'
+        with self.assertRaises(InputError):
+            compare(before, after)
+
     def test_cli_writes_comparison_and_refuses_input_aliases(self):
         with tempfile.TemporaryDirectory() as folder:
             before, after, delta = (Path(folder) / name for name in ('before.json', 'after.json', 'delta.json'))

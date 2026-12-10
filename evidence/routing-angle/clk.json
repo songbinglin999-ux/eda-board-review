@@ -1,0 +1,350 @@
+{
+  "source_project": "examples/orientation/correct/Orientation.eprj3",
+  "fixture_generator": "examples/routing-angle/make_case.py",
+  "native_cli_version": "4.1.126",
+  "inventory_options": [
+    "--angle-net",
+    "CLK"
+  ],
+  "tolerance_deg": 1.0,
+  "cases": {
+    "nominal": {
+      "pcb_sha256": "37c47c2879e1400ce660ae737cd5fd8c62065edc2474d775e9e55f38202c5484",
+      "native_drc": {
+        "pcb_count": 0,
+        "sch_count": 0
+      },
+      "ratlines": 0,
+      "angle_result": {
+        "status": "pass",
+        "segments": [
+          {
+            "start_mm": [
+              19.75,
+              -18.15
+            ],
+            "end_mm": [
+              19.75,
+              -14.6
+            ],
+            "layer_id": 1,
+            "id": "cc009bf6b62a7649",
+            "heading_deg": 90.0,
+            "status": "pass"
+          },
+          {
+            "start_mm": [
+              19.75,
+              -14.6
+            ],
+            "end_mm": [
+              19.375,
+              -14.225
+            ],
+            "layer_id": 1,
+            "id": "0f9d24387a5fe5a1",
+            "heading_deg": 135.0,
+            "status": "pass"
+          },
+          {
+            "start_mm": [
+              19.375,
+              -14.225
+            ],
+            "end_mm": [
+              18.08,
+              -12.93
+            ],
+            "layer_id": 2,
+            "id": "f7cab219d801ccb6",
+            "heading_deg": 135.0,
+            "status": "pass"
+          },
+          {
+            "start_mm": [
+              18.08,
+              -12.93
+            ],
+            "end_mm": [
+              18.08,
+              -7
+            ],
+            "layer_id": 2,
+            "id": "4f5f1b9a3108090d",
+            "heading_deg": 90.0,
+            "status": "pass"
+          }
+        ],
+        "corners": [
+          {
+            "layer_id": 2,
+            "position_mm": [
+              18.08,
+              -12.93
+            ],
+            "segment_ids": [
+              "f7cab219d801ccb6",
+              "4f5f1b9a3108090d"
+            ],
+            "turn_deg": 45.0,
+            "status": "pass"
+          },
+          {
+            "layer_id": 1,
+            "position_mm": [
+              19.75,
+              -14.6
+            ],
+            "segment_ids": [
+              "cc009bf6b62a7649",
+              "0f9d24387a5fe5a1"
+            ],
+            "turn_deg": 45.0,
+            "status": "pass"
+          }
+        ],
+        "excluded": [
+          {
+            "position_mm": [
+              19.375,
+              -14.225
+            ],
+            "layer_ids": [
+              1,
+              2
+            ],
+            "reason": "cross_layer"
+          }
+        ],
+        "unverified": []
+      }
+    },
+    "oblique": {
+      "pcb_sha256": "c03d79d841d8cf70a2f46e708d4dd5159976cf8994dfb31154e009fc64eda69d",
+      "native_drc": {
+        "pcb_count": 0,
+        "sch_count": 0
+      },
+      "ratlines": 0,
+      "angle_result": {
+        "status": "fail",
+        "segments": [
+          {
+            "start_mm": [
+              19.75,
+              -18.15
+            ],
+            "end_mm": [
+              19.75,
+              -14.6
+            ],
+            "layer_id": 1,
+            "id": "cc009bf6b62a7649",
+            "heading_deg": 90.0,
+            "status": "pass"
+          },
+          {
+            "start_mm": [
+              19.75,
+              -14.6
+            ],
+            "end_mm": [
+              19.375,
+              -14.225
+            ],
+            "layer_id": 1,
+            "id": "0f9d24387a5fe5a1",
+            "heading_deg": 135.0,
+            "status": "pass"
+          },
+          {
+            "start_mm": [
+              19.375,
+              -14.225
+            ],
+            "end_mm": [
+              18.08,
+              -13.5775
+            ],
+            "layer_id": 2,
+            "id": "f7cab219d801ccb6",
+            "heading_deg": 153.434949,
+            "status": "fail"
+          },
+          {
+            "start_mm": [
+              18.08,
+              -13.5775
+            ],
+            "end_mm": [
+              18.08,
+              -7
+            ],
+            "layer_id": 2,
+            "id": "4f5f1b9a3108090d",
+            "heading_deg": 90.0,
+            "status": "pass"
+          }
+        ],
+        "corners": [
+          {
+            "layer_id": 2,
+            "position_mm": [
+              18.08,
+              -13.5775
+            ],
+            "segment_ids": [
+              "f7cab219d801ccb6",
+              "4f5f1b9a3108090d"
+            ],
+            "turn_deg": 63.434949,
+            "status": "fail"
+          },
+          {
+            "layer_id": 1,
+            "position_mm": [
+              19.75,
+              -14.6
+            ],
+            "segment_ids": [
+              "cc009bf6b62a7649",
+              "0f9d24387a5fe5a1"
+            ],
+            "turn_deg": 45.0,
+            "status": "pass"
+          }
+        ],
+        "excluded": [
+          {
+            "position_mm": [
+              19.375,
+              -14.225
+            ],
+            "layer_ids": [
+              1,
+              2
+            ],
+            "reason": "cross_layer"
+          }
+        ],
+        "unverified": []
+      }
+    },
+    "right-angle": {
+      "pcb_sha256": "b7f38151dca2da6849ad80e671372684d44ad360b983982e197eb7960f328c52",
+      "native_drc": {
+        "pcb_count": 0,
+        "sch_count": 0
+      },
+      "ratlines": 0,
+      "angle_result": {
+        "status": "fail",
+        "segments": [
+          {
+            "start_mm": [
+              19.75,
+              -18.15
+            ],
+            "end_mm": [
+              19.75,
+              -14.6
+            ],
+            "layer_id": 1,
+            "id": "cc009bf6b62a7649",
+            "heading_deg": 90.0,
+            "status": "pass"
+          },
+          {
+            "start_mm": [
+              19.75,
+              -14.6
+            ],
+            "end_mm": [
+              19.375,
+              -14.225
+            ],
+            "layer_id": 1,
+            "id": "0f9d24387a5fe5a1",
+            "heading_deg": 135.0,
+            "status": "pass"
+          },
+          {
+            "start_mm": [
+              19.375,
+              -14.225
+            ],
+            "end_mm": [
+              18.08,
+              -14.225
+            ],
+            "layer_id": 2,
+            "id": "f7cab219d801ccb6",
+            "heading_deg": 0.0,
+            "status": "pass"
+          },
+          {
+            "start_mm": [
+              18.08,
+              -14.225
+            ],
+            "end_mm": [
+              18.08,
+              -7
+            ],
+            "layer_id": 2,
+            "id": "4f5f1b9a3108090d",
+            "heading_deg": 90.0,
+            "status": "pass"
+          }
+        ],
+        "corners": [
+          {
+            "layer_id": 2,
+            "position_mm": [
+              18.08,
+              -14.225
+            ],
+            "segment_ids": [
+              "f7cab219d801ccb6",
+              "4f5f1b9a3108090d"
+            ],
+            "turn_deg": 90.0,
+            "status": "fail"
+          },
+          {
+            "layer_id": 1,
+            "position_mm": [
+              19.75,
+              -14.6
+            ],
+            "segment_ids": [
+              "cc009bf6b62a7649",
+              "0f9d24387a5fe5a1"
+            ],
+            "turn_deg": 45.0,
+            "status": "pass"
+          }
+        ],
+        "excluded": [
+          {
+            "position_mm": [
+              19.375,
+              -14.225
+            ],
+            "layer_ids": [
+              1,
+              2
+            ],
+            "reason": "cross_layer"
+          }
+        ],
+        "unverified": []
+      }
+    }
+  },
+  "pad_center_tolerance_mm": 0.003,
+  "copper_layer_ids": [
+    1,
+    2
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "fixture-amplifier",
+      "kind": "opamp_headroom",
+      "topology": "linear_opamp_independent_limits",
+      "conditions": "公开教学板的三个端子作为板外运放夹具的测试点。3.3 V 单电源、共地、25 °C，负反馈闭环增益 2，负载 10 kΩ。工作点在本例给定的独立限值下核对。",
+      "pins": {
+        "plus": {"ref": "J1", "pin": "1", "net": "CH1"},
+        "minus": {"ref": "J2", "pin": "1", "net": "CH2"},
+        "out": {"ref": "J3", "pin": "1", "net": "CH3"}
+      },
+      "demand": {"source": "教学台架 A1 接口要求，正负输入跟随同一对地信号，所需共模范围及线性输出范围。", "basis": "design_limit", "cm_min_v": 0.2, "cm_max_v": 1.5, "out_min_v": 0.4, "out_max_v": 3},
+      "limits": {"source": "教学台架 A1 替代模块工作规格，10 kΩ 负载，给定工作温度下的独立边界。", "basis": "design_limit", "cm_min_v": 0.1, "cm_max_v": 2.9, "out_min_v": 0.1, "out_max_v": 3.15}
+    },
+    {
+      "id": "fixture-high-z",
+      "kind": "leakage_error",
+      "topology": "single_node_dc",
+      "conditions": "CH4 单独接板外直流高阻教学夹具，25 °C。夹具规格将本例全部漏电和偏置电流折算到同一输入节点，按绝对值上界相加。",
+      "pins": {
+        "input": {"ref": "J4", "pin": "1", "net": "CH4"}
+      },
+      "currents": [
+        {"label": "外接缓冲器输入偏置", "source": "教学夹具 B1 的输入偏置电流上界，覆盖该工况。", "basis": "design_limit", "max_abs_na": 2},
+        {"label": "外接保护器件反向漏电", "source": "教学夹具 B1 在 25 °C 及设计反向电压下的漏电上界。", "basis": "design_limit", "max_abs_na": 1}
+      ],
+      "sources_complete": true,
+      "resistance": {"source": "教学夹具 B1 在该节点的最坏直流戴维南电阻。", "basis": "design_limit", "max_ohm": 1000000},
+      "budget": {"source": "教学接口要求 B1 分给该输入节点偏置与漏电的误差额度。", "basis": "design_limit", "max_mv": 5}
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "counts": {
+    "schematic": 0,
+    "pcb": 0,
+    "ratlines": 0
+  },
+  "groups": [],
+  "issues": [],
+  "native_zero": true,
+  "scope": "仅核对本次原生计数、明细与飞线。投板还须确认检查范围、忽略项、订单工艺和重开工程复验。",
+  "baseline_counts": {
+    "schematic": 0,
+    "pcb": 0,
+    "ratlines": 0
+  },
+  "baseline_issues": [],
+  "rule_context": {
+    "status": "comparable",
+    "missing_fields": [],
+    "changed_fields": []
+  },
+  "delta": {
+    "schematic": {
+      "comparable": true,
+      "unmatched_before": 0,
+      "unmatched_after": 0,
+      "disappeared": [],
+      "remaining": [],
+      "new": []
+    },
+    "pcb": {
+      "comparable": true,
+      "unmatched_before": 0,
+      "unmatched_after": 0,
+      "disappeared": [],
+      "remaining": [],
+      "new": []
+    }
+  }
+}

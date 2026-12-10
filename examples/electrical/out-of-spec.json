@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "sense-adc",
+      "kind": "adc_range",
+      "net": "SENSE",
+      "driver": {
+        "ref": "J1",
+        "pin": "6",
+        "basis": "design_limit",
+        "source": "教学接口规格 S1 约定板外单端传感器在连接器处的最坏输出包络。",
+        "min_v": 0.125,
+        "max_v": 3.25
+      },
+      "receiver": {
+        "ref": "J2",
+        "pin": "6",
+        "basis": "design_limit",
+        "source": "Texas Instruments ADS1115 SBAS444E，§5.3，AINx 推荐对地工作范围 [GND, VDD]。https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+        "min_v": 0.0,
+        "max_v": 3.0
+      },
+      "conditions": "教学工况下，板外传感器从 J1 输入，J2 接外部 ADS1115，单端输入对共地，PGA ±4.096 V，ADC 供电 3.0 V。输入范围含源的最坏偏差，供电按给定定值。"
+    },
+    {
+      "id": "data-logic",
+      "kind": "logic_levels",
+      "net": "DATA",
+      "driver": {
+        "ref": "J1",
+        "pin": "4",
+        "basis": "guaranteed",
+        "source": "Texas Instruments SN74LVC1G34 SCES519O，§5.5，VCC=3.0 V、IOH=−16 mA 或 IOL=16 mA 的极限值。https://www.ti.com/lit/ds/symlink/sn74lvc1g34.pdf#page=6",
+        "voh_min_v": 2.4,
+        "vol_max_v": 0.4
+      },
+      "receiver": {
+        "ref": "J2",
+        "pin": "4",
+        "basis": "guaranteed",
+        "source": "Texas Instruments SN74LVC1G34 SCES519O，§5.3，VIH 和 VIL 按接收端 VCC 取值。https://www.ti.com/lit/ds/symlink/sn74lvc1g34.pdf#page=5",
+        "vih_min_v": 3.5,
+        "vil_max_v": 1.5
+      },
+      "conditions": "教学工况下，J1、J2 外接各一枚 SN74LVC1G34，单向推挽、共地，温度 −40…85 °C。发送端 3.0 V，IOH=−16 mA、IOL=16 mA 覆盖其高低态设计负载，接收端 5.0 V。"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "summary": {
+    "pass": 1,
+    "fail": 0,
+    "needs_review": 0
+  },
+  "checks": [
+    {
+      "id": "electrical/bench-j6-bias",
+      "kind": "bias_return",
+      "status": "pass",
+      "expected": {
+        "id": "bench-j6-bias",
+        "kind": "bias_return",
+        "conditions": "仅用于无人体连接的公开直流通路教学工装；外部测量输入接连接器 1 脚，外部偏置参考接 2 脚。移除其他外部连接，按公开 correct 装配变体审查此串联支路。",
+        "source": "本教学工装接口规格 B1 对 J6 的独立连接要求。板卡版本 examples/bioports/correct 配同版 BOM、CPL 及空贴约束。此要求仅用于支路演示。",
+        "input": {
+          "ref": "J6",
+          "pin": "1",
+          "net": "DRL"
+        },
+        "reference": {
+          "ref": "J6",
+          "pin": "2",
+          "net": "RETURN6"
+        },
+        "path": [
+          {
+            "ref": "R14",
+            "pins": [
+              "1",
+              "2"
+            ],
+            "kind": "resistor",
+            "source": "examples/bioports/README.md 教学电阻器件说明。同版 manufacturing/bom.csv 对应位号的 Value 均为 10k。"
+          },
+          {
+            "ref": "R15",
+            "pins": [
+              "1",
+              "2"
+            ],
+            "kind": "resistor",
+            "source": "examples/bioports/README.md 教学电阻器件说明。同版 manufacturing/bom.csv 对应位号的 Value 均为 10k。"
+          }
+        ],
+        "assembly_sha256": "a61b2ea002818ee53beb71d46a776a96b110fdb090dbd33e72e7e5ecf28b3e3f"
+      },
+      "actual": {
+        "input": {
+          "ref": "J6",
+          "pin": "1",
+          "schematic": "DRL",
+          "pcb": "DRL"
+        },
+        "reference": {
+          "ref": "J6",
+          "pin": "2",
+          "schematic": "RETURN6",
+          "pcb": "RETURN6"
+        },
+        "path": [
+          {
+            "ref": "R14",
+            "pins": [
+              {
+                "ref": "R14",
+                "pin": "1",
+                "schematic": "DRL",
+                "pcb": "DRL"
+              },
+              {
+                "ref": "R14",
+                "pin": "2",
+                "schematic": "TAP6_1",
+                "pcb": "TAP6_1"
+              }
+            ],
+            "kind": "resistor",
+            "assembly": "fitted",
+            "assembly_role": "fitted",
+            "bom_layer": "top",
+            "cpl_layer": "top",
+            "stencil_check_status": "pass",
+            "paste_flashes": {
+              "top": 2,
+              "bottom": 0
+            }
+          },
+          {
+            "ref": "R15",
+            "pins": [
+              {
+                "ref": "R15",
+                "pin": "1",
+                "schematic": "TAP6_1",
+                "pcb": "TAP6_1"
+              },
+              {
+                "ref": "R15",
+                "pin": "2",
+                "schematic": "RETURN6",
+                "pcb": "RETURN6"
+              }
+            ],
+            "kind": "resistor",
+            "assembly": "fitted",
+            "assembly_role": "fitted",
+            "bom_layer": "bottom",
+            "cpl_layer": "bottom",
+            "stencil_check_status": "pass",
+            "paste_flashes": {
+              "top": 0,
+              "bottom": 2
+            }
+          }
+        ],
+        "open_elements": [],
+        "assembly_sha256": "a61b2ea002818ee53beb71d46a776a96b110fdb090dbd33e72e7e5ecf28b3e3f"
+      },
+      "unverified": [],
+      "scope": "按独立指定的输入、参考及装配变体判断此串联支路的设计直流连通性。其他偏置路径、参考电位或阻抗是否合适、实物焊接和导通需另行核实。"
+    }
+  ]
+}

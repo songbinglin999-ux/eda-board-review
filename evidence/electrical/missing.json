@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "needs_review",
+  "summary": {
+    "pass": 0,
+    "fail": 0,
+    "needs_review": 2
+  },
+  "checks": [
+    {
+      "id": "electrical/sense-adc",
+      "kind": "adc_range",
+      "status": "needs_review",
+      "expected": {
+        "id": "sense-adc",
+        "kind": "adc_range",
+        "net": "SENSE",
+        "driver": {
+          "ref": "J1",
+          "pin": "6",
+          "basis": "design_limit",
+          "source": "教学接口资料 S0 只给出输出下限，未提供峰值上限。",
+          "min_v": 0.125
+        },
+        "receiver": {
+          "ref": "J2",
+          "pin": "6",
+          "basis": "design_limit",
+          "source": "Texas Instruments ADS1115 SBAS444E，§5.3，AINx 推荐对地工作范围 [GND, VDD]。https://www.ti.com/lit/ds/symlink/ads1115.pdf#page=4",
+          "min_v": 0.0,
+          "max_v": 3.3
+        },
+        "conditions": "教学工况下，板外传感器从 J1 输入，J2 接外部 ADS1115，单端输入对共地，PGA ±4.096 V，ADC 供电 3.3 V。输入范围含源的最坏偏差，供电按给定定值。"
+      },
+      "actual": {
+        "driver": {
+          "ref": "J1",
+          "pin": "6",
+          "schematic": "SENSE",
+          "pcb": "SENSE"
+        },
+        "receiver": {
+          "ref": "J2",
+          "pin": "6",
+          "schematic": "SENSE",
+          "pcb": "SENSE"
+        },
+        "margins_v": {
+          "low": 0.125,
+          "high": null
+        }
+      },
+      "scope": "核对同一参考地、单端 ADC 引脚的信号包络与约定工作量程。绝对最大额定值、源阻抗、采样建立及瞬态需另外核实。",
+      "unverified": [],
+      "missing_values": [
+        "driver.max_v"
+      ]
+    },
+    {
+      "id": "electrical/data-logic",
+      "kind": "logic_levels",
+      "status": "needs_review",
+      "expected": {
+        "id": "data-logic",
+        "kind": "logic_levels",
+        "net": "DATA",
+        "driver": {
+          "ref": "J1",
+          "pin": "4",
+          "basis": "guaranteed",
+          "source": "Texas Instruments SN74LVC1G34 SCES519O，§5.5，VCC=3.0 V、IOH=−16 mA 或 IOL=16 mA 的极限值。https://www.ti.com/lit/ds/symlink/sn74lvc1g34.pdf#page=6",
+          "voh_min_v": 2.4,
+          "vol_max_v": 0.4
+        },
+        "receiver": {
+          "ref": "J2",
+          "pin": "4",
+          "basis": "typical",
+          "source": "本教学例的未确认替代接收器规格，仅提供典型输入阈值。",
+          "vih_min_v": 2.0,
+          "vil_max_v": 0.8
+        },
+        "conditions": "教学工况下，共地、单向推挽，发送端 SN74LVC1G34 供电 3.0 V（IOH=−16 mA、IOL=16 mA，−40…85 °C），接收端为 3.3 V 替代模块，缺手册保证值。"
+      },
+      "actual": {
+        "driver": {
+          "ref": "J1",
+          "pin": "4",
+          "schematic": "DATA",
+          "pcb": "DATA"
+        },
+        "receiver": {
+          "ref": "J2",
+          "pin": "4",
+          "schematic": "DATA",
+          "pcb": "DATA"
+        },
+        "margins_v": {
+          "low": null,
+          "high": null
+        }
+      },
+      "scope": "核对同一参考地、单向推挽数字接口的直流高低电平识别裕量。接收端允许的最高和最低输入电压、时序及瞬态需另核。开漏和差分接口不适用。",
+      "unverified": [
+        "receiver 缺少保证值或设计边界（basis='typical'）"
+      ],
+      "missing_values": []
+    }
+  ]
+}

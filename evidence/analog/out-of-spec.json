@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "status": "fail",
+  "summary": {
+    "pass": 0,
+    "fail": 2,
+    "needs_review": 0
+  },
+  "checks": [
+    {
+      "id": "electrical/fixture-amplifier",
+      "kind": "opamp_headroom",
+      "status": "fail",
+      "expected": {
+        "id": "fixture-amplifier",
+        "kind": "opamp_headroom",
+        "topology": "linear_opamp_independent_limits",
+        "conditions": "公开教学板的三个端子作为板外运放夹具的测试点。3.3 V 单电源、共地、25 °C，负反馈闭环增益 2，负载 1 kΩ。工作点在本例给定的独立限值下核对。",
+        "pins": {
+          "plus": {
+            "ref": "J1",
+            "pin": "1",
+            "net": "CH1"
+          },
+          "minus": {
+            "ref": "J2",
+            "pin": "1",
+            "net": "CH2"
+          },
+          "out": {
+            "ref": "J3",
+            "pin": "1",
+            "net": "CH3"
+          }
+        },
+        "demand": {
+          "source": "教学台架 A1 接口要求，正负输入跟随同一对地信号，所需共模范围及线性输出范围。",
+          "basis": "design_limit",
+          "cm_min_v": 0.2,
+          "cm_max_v": 1.5,
+          "out_min_v": 0.4,
+          "out_max_v": 3
+        },
+        "limits": {
+          "source": "教学台架 A1 替代模块工作规格，1 kΩ 负载，给定工作温度下的独立边界。",
+          "basis": "design_limit",
+          "cm_min_v": 0.1,
+          "cm_max_v": 2.9,
+          "out_min_v": 0.1,
+          "out_max_v": 2.8
+        }
+      },
+      "actual": {
+        "pins": {
+          "plus": {
+            "ref": "J1",
+            "pin": "1",
+            "schematic": "CH1",
+            "pcb": "CH1"
+          },
+          "minus": {
+            "ref": "J2",
+            "pin": "1",
+            "schematic": "CH2",
+            "pcb": "CH2"
+          },
+          "out": {
+            "ref": "J3",
+            "pin": "1",
+            "schematic": "CH3",
+            "pcb": "CH3"
+          }
+        },
+        "margins_v": {
+          "cm_low": 0.1,
+          "cm_high": 1.4,
+          "out_low": 0.3,
+          "out_high": -0.2
+        }
+      },
+      "scope": "同一参考电位下的线性运放直流工作范围。共模取两输入同时刻电压的平均值。要求输入共模与输出保证窗口在所述供电、温度和负载下可独立比较。负裕量表示所需工作点超出声明窗口。耦合工作域、差模限制和动态稳定性需另核。",
+      "unverified": [],
+      "missing_values": []
+    },
+    {
+      "id": "electrical/fixture-high-z",
+      "kind": "leakage_error",
+      "status": "fail",
+      "expected": {
+        "id": "fixture-high-z",
+        "kind": "leakage_error",
+        "topology": "single_node_dc",
+        "conditions": "CH4 单独接板外直流高阻教学夹具，85 °C。夹具规格将本例全部漏电和偏置电流折算到同一输入节点，按绝对值上界相加。",
+        "pins": {
+          "input": {
+            "ref": "J4",
+            "pin": "1",
+            "net": "CH4"
+          }
+        },
+        "currents": [
+          {
+            "label": "外接缓冲器输入偏置",
+            "source": "教学夹具 B1 的输入偏置电流上界，覆盖该工况。",
+            "basis": "design_limit",
+            "max_abs_na": 2
+          },
+          {
+            "label": "外接保护器件反向漏电",
+            "source": "教学夹具 B1 在 85 °C 及设计反向电压下的漏电上界。",
+            "basis": "design_limit",
+            "max_abs_na": 8
+          }
+        ],
+        "sources_complete": true,
+        "resistance": {
+          "source": "教学夹具 B1 在该节点的最坏直流戴维南电阻。",
+          "basis": "design_limit",
+          "max_ohm": 1000000
+        },
+        "budget": {
+          "source": "教学接口要求 B1 分给该输入节点偏置与漏电的误差额度。",
+          "basis": "design_limit",
+          "max_mv": 5
+        }
+      },
+      "actual": {
+        "pins": {
+          "input": {
+            "ref": "J4",
+            "pin": "1",
+            "schematic": "CH4",
+            "pcb": "CH4"
+          }
+        },
+        "total_max_na": 10.0,
+        "error_bound_mv": 10.0,
+        "margin_mv": -5.0
+      },
+      "scope": "单个高阻节点折算到输入端的直流误差上界。所有可能同时作用的漏电和输入偏置按绝对值累加，按同一工况的戴维南源电阻上界折算。负裕量表示该误差预算无法保证。多节点、差分抵消和动态电流需另核。",
+      "unverified": [],
+      "missing_values": []
+    }
+  ]
+}

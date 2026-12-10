@@ -36,6 +36,45 @@
 
 将四个案例的工程师装配要求分别交给 OpenAI Codex 和本地运行的阿里千问，保留原始答复，再在同一批 12 份嘉立创原生快照和制造文件上验收。固定模型逐案测试中，OpenAI 的 `gpt-6.1-sol` 通过 4/4 个案例，15/15 份报告和退出码符合基线。阿里 Qwen3.5-9B 通过 3/4 个案例，12/15 份报告和退出码符合基线。它正确处理了倒序针表、排线方向、导联和 13 个空贴位号，但漏写了丝印的 1 mm 容差，丝印三版均为待核。[双厂商逐例实测](evidence/model-parity/README.md)
 
+## 模拟量程与数字电平
+
+换传感器或改供电时，针脚仍可能接在正确的网络上。工具沿原理图和 PCB 核对两端针脚，再用独立提供的器件规格计算裕量。下面使用同一块公开直通板，分别改变 **板外** ADC 和数字接收器的供电条件。板上没有安装这两颗芯片，数值来自器件手册和教学接口要求。
+
+| 接口 | 原工况 | 改供电后 |
+|---|---|---|
+| SENSE，J1.6 → J2.6 | 传感器最高输出 3.25 V，ADS1115 供电 3.3 V，单端输入上侧余 0.05 V | ADC 供电降至 3.0 V，输入超出推荐工作上限 0.25 V |
+| DATA，J1.4 → J2.4 | 推挽接收端供电 3.3 V，高、低电平均余 0.40 V | 接收端改用 5 V，高电平要求 3.5 V，发送端仅保证 2.4 V，高电平裕量为 −1.10 V，低电平仍余 1.10 V |
+
+在仓库根目录使用原生 CLI 快照复现。将 `nominal.json` 换成 `out-of-spec.json` 或 `missing.json`，可分别观察越限和资料不足。原生快照也可通过 `extract.py` 从 `examples/orientation/correct/Orientation.eprj3` 重新提取。
+
+```sh
+mkdir -p results
+python3 skills/eda-board-review/scripts/electrical.py evidence/orientation/correct/snapshot.json examples/electrical/nominal.json --output results/electrical.json
+```
+
+三组输入各含一条模拟和一条数字检查。[正常报告](evidence/electrical/nominal.json) · [越限报告](evidence/electrical/out-of-spec.json) · [资料不足报告](evidence/electrical/missing.json) · [判断依据与复核范围](skills/eda-board-review/references/electrical-interfaces.md)
+
+### 模拟前端的七类常见问题
+
+以同一块公开 Bioports 教学板作为板外工装测试点，检查运放共模与带载输出摆幅、高阻输入漏电误差，以及指定偏置支路的直流连通。工装给出的运放和漏电参数均为教学设计边界。原生快照用于核对引脚与网络，同一装配变体的 BOM、CPL 和钢网报告用于核对元件是否应装。
+
+| 公开案例 | 可复现的结果 |
+|---|---|
+| 运放增益为 2，负载从 10 kΩ 改为 1 kΩ | 所需输出上限 3.00 V，带载输出上侧裕量从 +0.15 V 变为 −0.20 V。报告同时给出其余三侧裕量。[数值报告](evidence/analog/out-of-spec.json) |
+| 1 MΩ 输入节点，25 °C 与 85 °C 两组漏电上界 | 同一 5 mV 预算下，输入误差上界从 3 mV 增至 10 mV。热端只给典型值时，结果为待核。[正常报告](evidence/analog/nominal.json) · [资料不足](evidence/analog/missing.json) |
+| 工装指定连接器 1 脚为输入、2 脚为偏置参考 | J6 的 R14、R15 两枚应装，同版资料支持这条串联支路。J5 的 R12、R13 按该装配变体空贴，指定支路在这两处断开。缺装配证据时为待核。[J6 支路](evidence/analog/bias-fitted.json) · [J5 支路](evidence/analog/bias-open.json) · [缺装配证据](evidence/analog/bias-missing.json) |
+
+在仓库根目录可用以下命令复现。换道首笔偏差、滤波与混叠、长线振铃、泵阀切换导致多通道跳变四项，在 Skill 中按症状列出测点、复测条件和验收依据。[七类问题的审查方法](skills/eda-board-review/references/analog-front-end.md)
+
+```sh
+mkdir -p results
+CHECK=skills/eda-board-review/scripts/electrical.py
+SNAPSHOT=evidence/bioports/correct/snapshot.json
+python3 "$CHECK" "$SNAPSHOT" examples/analog/nominal.json --output results/analog.json
+python3 "$CHECK" "$SNAPSHOT" examples/analog/bias-fitted.json \
+  --assembly-report evidence/bioports/correct/stencil-report.json --output results/bias.json
+```
+
 ## 使用方式
 
 安装支持命令行的嘉立创 EDA 专业版和 Python 3.9 以上。示例以 macOS 的终端命令展示。已在 Apple Silicon 的嘉立创 EDA 专业版 4.1.126 上运行。可根据本机安装情况设置 `EDA_CLI`，指向桌面客户端的可执行文件。若 `lceda-pro` 或 `easyeda-pro` 已在 PATH 中，可跳过该设置。[官方 CLI 接入说明](https://github.com/easyeda/easyeda-cli-skill)
@@ -94,11 +133,30 @@ mkdir -p results
 python3 skills/eda-board-review/scripts/compare.py evidence/pins/faulty/report.json evidence/pins/fixed/report.json --output results/delta.json
 ```
 
+**复现 45° 走线检查。** 下面的命令复制公开板，移动 CLK 底层的一个拐点。在 `routing_angles` 中可看到横线和竖线的方向各自合规，而两段相接时转了 90°。把 `right-angle` 换成 `nominal` 或 `oblique`，在新的输出目录运行，可对照原始 45° 转角和非标准斜线。`inventory.py` 成功生成报告时退出码为 0，判定以报告中的状态为准。[三版 CLK 对照记录](evidence/routing-angle/clk.json)
+
+```sh
+mkdir -p results
+python3 examples/routing-angle/make_case.py right-angle results/angle-board
+python3 skills/eda-board-review/scripts/extract.py results/angle-board --output results/angle-snapshot.json
+python3 skills/eda-board-review/scripts/inventory.py results/angle-snapshot.json --angle-net CLK --output results/angle-report.json
+```
+
+**复核波形线。** 下图来自公开工作站教学板的两个 SDA 副本。上图每个折角都符合 45°，三次绕折使走线从 20.000 mm 增至 22.485 mm。下图中相邻的 SCL 已占用直通位置，SDA 直走会触发三条原生间距告警，绕行一次后清零。对有调长要求的网络，报告保留实长，供工程师与指定端点的长度目标核对。[波形线与绕障的原生实测记录](evidence/routing-wave/sda.json)
+
+![公开板的 SDA 三次折返，以及为避开 SCL 保留的单次绕行](evidence/routing-wave/traces.png)
+
+运行 `python3 examples/routing-wave/make_case.py repeated results/wave-board` 可生成三次折返的副本。用上例的 `extract.py` 提取此目录，然后对同一快照运行 `inventory.py`，分别传入 `--wave-net SDA` 或 `--length-tuned-net SDA`。生成器还提供 `straight`、`blocked-straight` 和 `single-bypass` 三组对照。
+
 ## 与现有工具的分工
+
+**整板 DRC 修复。** 先保存修前快照，按违规类型、规则、层和共享图元定位同一处设计改动能处理的告警。每批修后对照旧项和新增项，保存最终工程后另开会话复查。公开 Pins 板的三条间距告警指向同一段 SDA，一次绕行后 PCB DRC 从 3 降到 0，另开会话后仍为 0，原理图和飞线全程为 0。[整板修复流程与命令](skills/eda-board-review/references/drc-closure.md) · [三轮原生报告](evidence/drc-closure/README.md)
 
 | 工程师的问题 | 使用的依据与判断 |
 |---|---|
 | 线宽、间距或原生网表检查是否报错？ | 实际运行原理图和 PCB DRC，分别记录违规条数和详情。 |
+| 指定信号是否按 45° 布线？ | 检查直线方向及同层接点的转向角，分别定位非 45° 倍数的斜线、直角或急折。在 `inventory.py` 上加 `--angle-net CLK` 选择 CLK 网，查看报告的 `routing_angles`。[走线规则与命令](skills/eda-board-review/SKILL.md) |
+| 每个拐角都合规，普通信号线是否仍来回绕折？ | 用 `--wave-net SDA` 检查同层连续线段的横向往返、位置和长度。需要调长的网络用 `--length-tuned-net` 明确用途，再按目标长度、对照网和公差复核。[波形线与等长蛇形线](skills/eda-board-review/SKILL.md) |
 | 图和板的针序一致，线束是否仍然会接错？ | 将外部接口表与原理图网络、PCB 焊盘逐针比对。报告展示三者的值。 |
 | 焊盘针序正常，排线还能从外壳开口插入吗？ | 用工程师确认的封装插口方向、实际装配面及旋转角计算入口，再和线束来向对照。缺少方向要求时给出待确认项。 |
 | 两个接口旁应印同样的用途文字，是否各有一处？ | 读取指定面的实际丝印文字并比较局部锚点。一个文字只归给一个最近接口，等距时要求复核。 |

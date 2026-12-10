@@ -1,0 +1,289 @@
+{
+  "source_project": "examples/pins/correct/Pins.eprj3",
+  "native_cli_version": "4.1.126",
+  "fixture_generator": "examples/routing-wave/make_case.py",
+  "net": "SDA",
+  "conditions": {
+    "repeated": "同一公开基板只替换 SDA 的一条直线。原直走路线作为可复现的原生 DRC 对照。",
+    "declared-tuning": "在 repeated 同一份原生快照上增加工装的调长用途声明。本例未提供被匹配的端点、目标长度或公差。",
+    "single-bypass": "使用与 blocked-straight 完全相同的 SCL 铜线作为障碍，仅绕开一次。"
+  },
+  "cases": {
+    "straight": {
+      "generated_board": "straight",
+      "pcb_sha256": "09c8f97c29667baec6169d5900711a0870746ceacc3568cc3e07b9eff4bffeb9",
+      "options": [
+        "--angle-net",
+        "SDA",
+        "--wave-net",
+        "SDA"
+      ],
+      "native_drc": {
+        "pcb_count": 0,
+        "sch_count": 0
+      },
+      "ratlines": 0,
+      "angle_status": "pass",
+      "corner_count_45_deg": 0,
+      "wave_result": {
+        "classification": "no_repeated_excursion",
+        "status": "pass",
+        "chains": [
+          {
+            "layer_id": 1,
+            "start_mm": [
+              10,
+              -20.54
+            ],
+            "end_mm": [
+              30,
+              -20.54
+            ],
+            "segment_ids": [
+              "09c12fded0a82417"
+            ],
+            "excursion_count": 0,
+            "path_length_mm": 20.0,
+            "chord_mm": 20.0,
+            "excess_length_mm": 0.0
+          }
+        ],
+        "unverified": []
+      }
+    },
+    "repeated": {
+      "generated_board": "repeated",
+      "pcb_sha256": "c151e346dce4ab04e1f177192094d05ee5b9e3eaefaf0e99d1908970a9958a82",
+      "options": [
+        "--angle-net",
+        "SDA",
+        "--wave-net",
+        "SDA"
+      ],
+      "native_drc": {
+        "pcb_count": 0,
+        "sch_count": 0
+      },
+      "ratlines": 0,
+      "angle_status": "pass",
+      "corner_count_45_deg": 12,
+      "wave_result": {
+        "classification": "possible_unnecessary_meander",
+        "status": "needs_review",
+        "chains": [
+          {
+            "layer_id": 1,
+            "start_mm": [
+              10,
+              -20.54
+            ],
+            "end_mm": [
+              30,
+              -20.54
+            ],
+            "segment_ids": [
+              "09c12fded0a82417",
+              "70f3d511abb85ba2",
+              "2143c318fe4f5172",
+              "6bbfcab9297352e3",
+              "99ddd49485035757",
+              "72f1ca8c87b25432",
+              "7c503c9eeaf05013",
+              "5a18a37367565669",
+              "c9dce0a4e6ad5273",
+              "9d21ffd20a725bda",
+              "e66ba4db41335ac9",
+              "5ab6af8a8611565b",
+              "172a8d382aa45a3d"
+            ],
+            "excursion_count": 3,
+            "path_length_mm": 22.485281,
+            "chord_mm": 20.0,
+            "excess_length_mm": 2.485281
+          }
+        ],
+        "unverified": []
+      }
+    },
+    "declared-tuning": {
+      "generated_board": "repeated",
+      "pcb_sha256": "c151e346dce4ab04e1f177192094d05ee5b9e3eaefaf0e99d1908970a9958a82",
+      "options": [
+        "--angle-net",
+        "SDA",
+        "--length-tuned-net",
+        "SDA"
+      ],
+      "native_drc": {
+        "pcb_count": 0,
+        "sch_count": 0
+      },
+      "ratlines": 0,
+      "angle_status": "pass",
+      "corner_count_45_deg": 12,
+      "wave_result": {
+        "classification": "declared_length_tuning",
+        "status": "needs_review",
+        "chains": [
+          {
+            "layer_id": 1,
+            "start_mm": [
+              10,
+              -20.54
+            ],
+            "end_mm": [
+              30,
+              -20.54
+            ],
+            "segment_ids": [
+              "09c12fded0a82417",
+              "70f3d511abb85ba2",
+              "2143c318fe4f5172",
+              "6bbfcab9297352e3",
+              "99ddd49485035757",
+              "72f1ca8c87b25432",
+              "7c503c9eeaf05013",
+              "5a18a37367565669",
+              "c9dce0a4e6ad5273",
+              "9d21ffd20a725bda",
+              "e66ba4db41335ac9",
+              "5ab6af8a8611565b",
+              "172a8d382aa45a3d"
+            ],
+            "excursion_count": 3,
+            "path_length_mm": 22.485281,
+            "chord_mm": 20.0,
+            "excess_length_mm": 2.485281
+          }
+        ],
+        "unverified": []
+      }
+    },
+    "blocked-straight": {
+      "generated_board": "blocked-straight",
+      "pcb_sha256": "e6b4d95b46b224dc82ff377c95a0a348cbf862514b343c1769bbaa30a8142106",
+      "options": [
+        "--angle-net",
+        "SDA",
+        "--wave-net",
+        "SDA"
+      ],
+      "native_drc": {
+        "pcb_count": 3,
+        "sch_count": 0
+      },
+      "ratlines": 0,
+      "angle_status": "pass",
+      "corner_count_45_deg": 0,
+      "wave_result": {
+        "classification": "no_repeated_excursion",
+        "status": "pass",
+        "chains": [
+          {
+            "layer_id": 1,
+            "start_mm": [
+              10,
+              -20.54
+            ],
+            "end_mm": [
+              30,
+              -20.54
+            ],
+            "segment_ids": [
+              "09c12fded0a82417"
+            ],
+            "excursion_count": 0,
+            "path_length_mm": 20.0,
+            "chord_mm": 20.0,
+            "excess_length_mm": 0.0
+          }
+        ],
+        "unverified": []
+      },
+      "spacing_violations": [
+        {
+          "type": "Safe Spacing",
+          "primitive_ids": [
+            "09c12fded0a82417",
+            "03961e601b405418"
+          ],
+          "nets": [
+            "SDA",
+            "SCL"
+          ],
+          "min_distance_native": 0
+        },
+        {
+          "type": "Safe Spacing",
+          "primitive_ids": [
+            "c32a3b46edb25e0d",
+            "09c12fded0a82417"
+          ],
+          "nets": [
+            "SCL",
+            "SDA"
+          ],
+          "min_distance_native": 0
+        },
+        {
+          "type": "Safe Spacing",
+          "primitive_ids": [
+            "f1a95b78cf885d56",
+            "09c12fded0a82417"
+          ],
+          "nets": [
+            "SCL",
+            "SDA"
+          ],
+          "min_distance_native": 0
+        }
+      ]
+    },
+    "single-bypass": {
+      "generated_board": "single-bypass",
+      "pcb_sha256": "f9fc56e660276d5bbd24b7d28b2537810274418f0c8d668b8c13858d49c8503a",
+      "options": [
+        "--angle-net",
+        "SDA",
+        "--wave-net",
+        "SDA"
+      ],
+      "native_drc": {
+        "pcb_count": 0,
+        "sch_count": 0
+      },
+      "ratlines": 0,
+      "angle_status": "pass",
+      "corner_count_45_deg": 4,
+      "wave_result": {
+        "classification": "no_repeated_excursion",
+        "status": "pass",
+        "chains": [
+          {
+            "layer_id": 1,
+            "start_mm": [
+              10,
+              -20.54
+            ],
+            "end_mm": [
+              30,
+              -20.54
+            ],
+            "segment_ids": [
+              "09c12fded0a82417",
+              "70f3d511abb85ba2",
+              "2143c318fe4f5172",
+              "6bbfcab9297352e3",
+              "99ddd49485035757"
+            ],
+            "excursion_count": 1,
+            "path_length_mm": 20.828427,
+            "chord_mm": 20.0,
+            "excess_length_mm": 0.828427
+          }
+        ],
+        "unverified": []
+      }
+    }
+  }
+}

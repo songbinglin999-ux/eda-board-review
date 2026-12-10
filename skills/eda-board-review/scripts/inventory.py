@@ -6,6 +6,9 @@ import math
 from pathlib import Path
 import sys
 
+from routing_angles import routing_angles, segment_endpoints
+from routing_waves import routing_waves
+
 
 def segment_length(segment):
     return math.dist(segment["start_mm"], segment["end_mm"])
@@ -17,11 +20,7 @@ def shortest_segment(segments):
 
 
 def width_changes(segments):
-    endpoints = defaultdict(list)
-    for s in segments:
-        start, end = tuple(s["start_mm"]), tuple(s["end_mm"])
-        endpoints[start].append((s, end))
-        endpoints[end].append((s, start))
+    endpoints = segment_endpoints(segments)
     checked = changed = 0
     example = None
     for point, touching in sorted(endpoints.items()):
@@ -134,12 +133,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--angle-net", action="append", metavar="NET",
+                        help="对指定普通走线网络检查 45° 风格，可重复")
+    parser.add_argument("--wave-net", action="append", default=[], metavar="NET",
+                        help="在指定信号网定位反复横向绕折，可重复")
+    parser.add_argument("--length-tuned-net", action="append", default=[], metavar="NET",
+                        help="选择已确认有调长用途的网络，单列波形供等长复核")
     args = parser.parse_args()
-    rows = checklist(json.loads(args.snapshot.read_text(encoding="utf-8")))
-    if args.output.resolve() == args.snapshot.resolve():
+    snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
+    report = {"schema": 1, "items": checklist(snapshot)}
+    copper_layers = (snapshot.get("native_rules") or {}).get("copper_layer_ids")
+    if args.angle_net:
+        report["routing_angles"] = routing_angles(snapshot["geometry"], args.angle_net, copper_layers)
+    if args.wave_net or args.length_tuned_net:
+        report["routing_waves"] = routing_waves(snapshot["geometry"], args.wave_net, args.length_tuned_net, copper_layers)
+    if args.output.exists() and args.output.samefile(args.snapshot):
         raise ValueError("输出必须与输入快照使用不同路径")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps({"schema": 1, "items": rows}, indent=2, ensure_ascii=False,
+    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False,
                                       allow_nan=False) + "\n", encoding="utf-8")
 
 

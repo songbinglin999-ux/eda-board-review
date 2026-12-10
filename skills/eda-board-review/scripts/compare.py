@@ -1,4 +1,4 @@
-"""Compare two review.py reports by stable check ID and expected requirement."""
+"""Compare two review reports by stable check ID and expected requirement."""
 import argparse
 import json
 import os
@@ -19,6 +19,12 @@ def check_id(row):
     if kind == 'drc':
         if identifier not in ('drc/sch_count', 'drc/pcb_count') or row.get('ref') is not None:
             raise InputError(f'无效 DRC id: {identifier}')
+        return identifier
+    if kind in ('adc_range', 'logic_levels', 'opamp_headroom', 'leakage_error', 'bias_return'):
+        expected = mapping(row.get('expected'), 'check.expected')
+        rule_id = name(expected.get('id'), 'check.expected.id')
+        if expected.get('kind') != kind or identifier != 'electrical/' + quote(rule_id, safe=''):
+            raise InputError(f'电气检查 id 或类型与规则不符: {identifier}')
         return identifier
     parts = [kind, name(row.get('ref'), 'check.ref')]
     if kind == 'pin':
