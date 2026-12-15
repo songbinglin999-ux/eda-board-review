@@ -148,9 +148,13 @@ python3 skills/eda-board-review/scripts/inventory.py results/angle-snapshot.json
 
 运行 `python3 examples/routing-wave/make_case.py repeated results/wave-board` 可生成三次折返的副本。用上例的 `extract.py` 提取此目录，然后对同一快照运行 `inventory.py`，分别传入 `--wave-net SDA` 或 `--length-tuned-net SDA`。生成器还提供 `straight`、`blocked-straight` 和 `single-bypass` 三组对照。
 
+**怎样读绕折数量？** `routing_waves.summary` 将重复支路分为已达八方向最短、仍需核对绕障、有非严格八方向线段和已声明调长四类。例如从 (0,0) 经 (1,0)、(2,1) 到 (3,1) mm，三段线总长 3.414214 mm。它会跨过端点连线，但保持横竖和 45° 走线时已经无法缩短。报告保留这条记录，单列为 `at_45_minimum`。其余支路的理论长度差也需结合实际间距和回流判断。
+
 ## 与现有工具的分工
 
 **整板 DRC 修复。** 先保存修前快照，按违规类型、规则、层和共享图元定位同一处设计改动能处理的告警。每批修后对照旧项和新增项，保存最终工程后另开会话复查。公开 Pins 板的三条间距告警指向同一段 SDA，一次绕行后 PCB DRC 从 3 降到 0，另开会话后仍为 0，原理图和飞线全程为 0。[整板修复流程与命令](skills/eda-board-review/references/drc-closure.md) · [三轮原生报告](evidence/drc-closure/README.md)
+
+修后通过 `--reopened` 校验两次提取是否独立、保存版本是否一致。缺少修前运行记录、修后针脚网络变化或复用同一份快照，都会要求复核。钢网检查也会提示顶底两面 Gerber X2 已声明的工程版本或坐标标识冲突。文件是否属于同一批次仍需对照导出记录。
 
 | 工程师的问题 | 使用的依据与判断 |
 |---|---|

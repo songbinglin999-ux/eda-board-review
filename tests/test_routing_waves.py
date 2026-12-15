@@ -33,6 +33,40 @@ def net_result(lines, **extra):
 
 
 class RoutingWavesTest(unittest.TestCase):
+    def test_shortest_staircase_is_not_a_detour(self):
+        # The horizontal-diagonal-horizontal path crosses the chord twice
+        # but cannot be shortened with 45-degree routing.
+        for points in ([(0, 0), (1, 0), (2, 1), (3, 1)],
+                       [(5, 3), (5, 2), (4, 1), (4, 0)]):
+            board = geometry(traces(points))
+            waves = routing_waves(board, ["DATA"])
+            net = waves["nets"]["DATA"]
+            chain, = net["chains"]
+            self.assertEqual(chain["excursion_count"], 2)
+            self.assertGreater(chain["excess_length_mm"], 0)
+            self.assertAlmostEqual(chain["min_45_mm"], 2 + math.sqrt(2), places=5)
+            self.assertEqual(chain["excess_45_mm"], 0)
+            self.assertEqual(net["classification"], "at_45_minimum")
+            self.assertEqual(waves["summary"]["at_45_minimum"], 1)
+            self.assertEqual(waves["summary"]["review_detour"], 0)
+            self.assertEqual(waves["summary"]["repeated_chains"], 1)
+
+    def test_mixed_chains_and_adjusted_angles_do_not_hide_detours(self):
+        lines = traces([(0, 4), (1, 4), (2, 5), (3, 5)])
+        more = [dict(s, id="other" + s["id"]) for s in traces(TWO_DETOURS)]
+        waves = routing_waves(geometry(lines + more), ["DATA"])
+        self.assertEqual(waves["summary"]["review_detour"], 1)
+        self.assertEqual(waves["summary"]["at_45_minimum"], 1)
+        self.assertEqual(waves["nets"]["DATA"]["classification"], "possible_unnecessary_meander")
+        skew = traces([(0, 0), (1, 0), (2, 1.001), (3, 1.001)])
+        self.assertEqual(routing_angles(geometry(skew), ["DATA"])["status"], "pass")
+        chain, = net_result(skew)["chains"]
+        self.assertIsNone(chain["excess_45_mm"])
+        self.assertEqual(chain["assessment"], "review_direction")
+        tuned = routing_waves(geometry(lines), [], ["DATA"])
+        self.assertEqual(tuned["summary"]["declared_length_tuning"], 1)
+        self.assertEqual(tuned["summary"]["at_45_minimum"], 0)
+
     def test_repeated_45_degree_detours_with_measured_excess(self):
         lines = traces(TWO_DETOURS)
         self.assertEqual(routing_angles(geometry(lines), ["DATA"])["status"], "pass")

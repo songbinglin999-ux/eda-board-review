@@ -2,6 +2,7 @@
 """Read a single-board, single-sheet EasyEDA Pro project with its desktop CLI."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -79,6 +81,19 @@ def invoke_project_copy(binary, index, script):
         run_cli(binary, "session", "close", "--session", session, "--destroy")
 
 
+def design_digest(folder):
+    """Identify saved design files on the disposable copy before the editor opens it."""
+    extensions = {".eprj3", ".esch2", ".epcb2", ".ecfg", ".evar"}
+    files = sorted(p for p in folder.rglob("*") if p.suffix.lower() in extensions and p.is_file())
+    if not {".eprj3", ".esch2", ".epcb2"} <= {p.suffix.lower() for p in files}:
+        return None
+    digest = hashlib.sha256()
+    for path in files:
+        digest.update(path.relative_to(folder).as_posix().encode("utf-8") + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
 def extract(binary, index):
     validate_project(index)
     with tempfile.TemporaryDirectory(prefix="eda-board-review-") as temp:
@@ -86,7 +101,11 @@ def extract(binary, index):
         if copy.resolve().is_relative_to(index.parent):
             raise ValueError("Use a dedicated input project directory outside the temporary directory root")
         shutil.copytree(index.parent, copy)
-        return invoke_project_copy(binary, copy / index.name, SCRIPT_DIR / "read_board.js")
+        digest = design_digest(copy)
+        result = invoke_project_copy(binary, copy / index.name, SCRIPT_DIR / "read_board.js")
+        if isinstance(result, dict):
+            result["capture"] = {"id": uuid.uuid4().hex, "design_sha256": digest}
+        return result
 
 
 def cli_binary(choice):

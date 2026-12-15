@@ -37,3 +37,10 @@ python3 "$SCRIPTS/drc_closure.py" "$RUN/before-snapshot.json" --output "$RUN/bef
 python3 "$SCRIPTS/drc_closure.py" "$RUN/after-snapshot.json" --baseline "$RUN/before-snapshot.json" --output "$RUN/after.json"
 python3 "$SCRIPTS/drc_closure.py" "$RUN/reopened-snapshot.json" --baseline "$RUN/after-snapshot.json" --output "$RUN/reopened.json"
 ```
+
+使用本版 `extract.py` 取得上述三份快照后，可以一次核对修前差异、修后读数和独立重开结果。预期总状态为 `pass`，消失三条、残留和新增均为零，`pin_changes` 两组均为空。将 `--reopened` 改成修后快照本身，应得 `needs_review` 和退出码 3。
+
+```sh
+python3 "$SCRIPTS/drc_closure.py" "$RUN/after-snapshot.json" --baseline "$RUN/before-snapshot.json" \
+  --reopened "$RUN/reopened-snapshot.json" --output "$RUN/final.json"
+```

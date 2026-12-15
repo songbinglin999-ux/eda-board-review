@@ -152,6 +152,14 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False,
                                       allow_nan=False) + "\n", encoding="utf-8")
+    if "routing_angles" in report:
+        print("45° 走线", report["routing_angles"]["status"])
+    if "routing_waves" in report:
+        waves = report["routing_waves"]
+        s = waves["summary"]
+        print(f"波形线 {waves['status']}  重复支路 {s['repeated_chains']} 条（已达最短 {s['at_45_minimum']}，"
+              f"待核绕障 {s['review_detour']}，非严格八方向 {s['review_direction']}，调长 {s['declared_length_tuning']}）"
+              f"  另有 {s['unverified_nets']} 个网络的几何待核")
 
 
 if __name__ == "__main__":

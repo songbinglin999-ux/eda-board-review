@@ -90,6 +90,10 @@ def tokens(text):
 
 def paste_flashes(path, side, scope):
     """Count only attributed D03 records in the supported KiCad X2 subset."""
+    return _paste_layer(path, side, scope)[0]
+
+
+def _paste_layer(path, side, scope):
     text = path.read_text(encoding='utf-8-sig')
     fields, apertures = {}, set()
     active = owner = pad_owner = None
@@ -187,16 +191,22 @@ def paste_flashes(path, side, scope):
         count[ref] += 1
     if not ended or not locations:
         raise Unsupported('缺少有效闪绘或文件结束符')
-    return count
+    return count, fields
 
 
 def review_stencil(expected, bom, cpl, paths):
-    layers, reasons = {}, {}
+    layers, headers, reasons = {}, {}, {}
     for layer, path in paths.items():
         try:
-            layers[layer] = paste_flashes(path, layer, expected)
+            layers[layer], headers[layer] = _paste_layer(path, layer, expected)
         except Unsupported as exc:
             reasons[layer] = str(exc)
+    # A bare TF.SameCoordinates is a declaration, distinct from an absent attribute.
+    top, bottom = headers.get('top', {}), headers.get('bottom', {})
+    conflicts = [key for key in ('TF.ProjectId', 'TF.SameCoordinates')
+                 if key in top and key in bottom and top[key] != bottom[key]]
+    if conflicts:
+        reasons['pair'] = '顶底层 ' + '、'.join(conflicts) + ' 声明不一致，请核对工程版本和坐标来源。'
     checks = []
     for ref, target in expected.items():
         actual = {'bom_layer': bom.get(ref), 'cpl_layer': cpl.get(ref)}
