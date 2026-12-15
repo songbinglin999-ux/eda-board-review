@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 
@@ -91,6 +92,7 @@ def inspect(snapshot):
             complete['schematic'] = False
     else:
         issues.append('缺少原生完成状态 drc.run，请重提快照')
+        complete = dict.fromkeys(DOMAINS, False)
     ratlines = geo.get('ratlines')
     counts['ratlines'] = ratlines if nonnegative(ratlines) else None
     if counts['ratlines'] is None:
@@ -136,10 +138,27 @@ def entries(counts):
             for (domain, kind, rule, layers, objects), n in sorted(counts.items())]
 
 
-def closure(current, baseline=None):
+def pin_changes(before, after):
+    def pin_maps(snapshot):
+        parts = mapping(snapshot.get('components', {}), 'components')
+        return {'schematic': mapping(snapshot.get('schematic_pins', {}), 'schematic_pins'),
+                'pcb': {ref: mapping(item, ref).get('pins') for ref, item in parts.items()}}
+
+    old, new = pin_maps(before), pin_maps(after)
+    changes = {}
+    for domain in DOMAINS:
+        a, b = old[domain], new[domain]
+        if not a or not b or any(not isinstance(pins, dict) for pins in (*a.values(), *b.values())):
+            changes[domain] = None
+        else:
+            changes[domain] = sorted(ref for ref in a.keys() | b.keys() if a.get(ref) != b.get(ref))
+    return changes
+
+
+def batch_report(current, baseline):
     report, after, unknown_after, complete_after = inspect(current)
     report = {'schema': 1, **report, 'native_zero': report['status'] == 'pass',
-              'scope': '仅核对本次原生计数、明细与飞线。投板还须确认检查范围、忽略项、订单工艺和重开工程复验。'}
+              'scope': '本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺。'}
     if baseline is None:
         return report
     old_report, before, unknown_before, complete_before = inspect(baseline)
@@ -159,9 +178,36 @@ def closure(current, baseline=None):
                         new=entries(after[d] - before[d]))
         delta[d] = diff
     report.update(baseline_counts=old_report['counts'], baseline_issues=old_report['issues'],
-                  rule_context=rules, delta=delta)
-    if report['status'] == 'pass' and (rules['status'] != 'comparable' or not all(complete_before.values())):
+                  rule_context=rules, delta=delta, pin_changes=pin_changes(baseline, current))
+    for domain, changed in report['pin_changes'].items():
+        if changed is None:
+            report['issues'].append(f'{domain}: 缺少可比较的针脚网络表')
+        elif changed:
+            report['issues'].append(f'{domain}: 针脚网络或位号有变化，请按接口要求确认')
+    if report['status'] == 'pass' and (rules['status'] != 'comparable' or report['baseline_issues'] or report['issues']):
         report['status'] = 'needs_review'
+    return report
+
+
+def closure(current, baseline=None, reopened=None):
+    report = batch_report(current, baseline)
+    if reopened is None:
+        report['scope'] += '本报告未验证独立重开。'
+        return report
+    check = batch_report(reopened, current)
+    captures = [mapping(s.get('capture', {}), 'capture') for s in (current, reopened)]
+    ids = [label(c.get('id')) for c in captures]
+    digests = [label(c.get('design_sha256')) for c in captures]
+    if not all(re.fullmatch('[0-9a-f]{32}', i) for i in ids) or ids[0] == ids[1]:
+        check['issues'].append('缺少独立提取记录，需另开会话重提快照')
+    if not re.fullmatch('[0-9a-f]{64}', digests[0]) or digests[0] != digests[1]:
+        check['issues'].append('修后与重开的工程文件摘要缺失或不同')
+    if check['issues'] and check['status'] == 'pass':
+        check['status'] = 'needs_review'
+    report['scope'] += '已纳入重开快照，详见 reopened。'
+    report['reopened'] = check
+    states = {report['status'], check['status']}
+    report['status'] = 'fail' if 'fail' in states else 'needs_review' if 'needs_review' in states else 'pass'
     return report
 
 
@@ -169,13 +215,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot', type=Path)
     parser.add_argument('--baseline', type=Path)
+    parser.add_argument('--reopened', type=Path, help='另开会话重提同一修后工程的快照')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     try:
-        for source in (args.snapshot, args.baseline):
+        for source in (args.snapshot, args.baseline, args.reopened):
             if source and args.output.exists() and args.output.samefile(source):
                 raise InputError('输出路径与输入相同')
-        report = closure(load(args.snapshot), load(args.baseline) if args.baseline else None)
+        report = closure(load(args.snapshot), mapping(load(args.baseline), 'baseline') if args.baseline else None,
+                         mapping(load(args.reopened), 'reopened') if args.reopened else None)
         payload = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=args.output.parent, delete=False) as out:
@@ -189,7 +237,8 @@ def main():
     except (ValueError, OSError, RecursionError) as error:
         print(f'DRC 复核输入或输出错误：{error}', file=sys.stderr)
         return 2
-    print(f"{report['status']}  {report['counts']}  {args.output}")
+    repeat = f"  重开 {report['reopened']['counts']}" if args.reopened else ""
+    print(f"{report['status']}  {report['counts']}{repeat}  {args.output}")
     return {'pass': 0, 'fail': 1, 'needs_review': 3}[report['status']]
 
 

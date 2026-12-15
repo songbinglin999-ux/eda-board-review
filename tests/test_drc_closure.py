@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'skills/eda-board-review/scripts'
 sys.path.insert(0, str(SCRIPTS))
 from drc_closure import closure
+from extract import design_digest
 from review import InputError
 
 
@@ -107,12 +108,60 @@ class ClosureTests(unittest.TestCase):
         del s['drc']['run']
         self.assertEqual(closure(s)['status'], 'needs_review')
         paired = closure(snapshot(), s)
-        self.assertTrue(paired['delta']['pcb']['comparable'])
+        self.assertFalse(paired['delta']['pcb']['comparable'])
+        self.assertEqual(paired['status'], 'needs_review')
         self.assertTrue(paired['baseline_issues'])
         s['drc']['run'] = run
         del s['native_rules']
         self.assertEqual(closure(s)['status'], 'pass')
         self.assertEqual(closure(s, CLEAN)['status'], 'needs_review')
+
+    def test_incomplete_baseline_cannot_prove_repair(self):
+        for field in ('run', 'ratlines'):
+            before = snapshot(TRACK)
+            del before['drc' if field == 'run' else 'geometry'][field]
+            result = closure(snapshot(), before)
+            self.assertEqual(result['status'], 'needs_review')
+            self.assertTrue(result['native_zero'])
+            if field == 'run':
+                self.assertNotIn('disappeared', result['delta']['pcb'])
+
+    def test_zero_drc_with_changed_pin_nets_requires_confirmation(self):
+        current = snapshot()
+        for pins in (current['schematic_pins']['J1'], current['components']['J1']['pins']):
+            pins['2'], pins['3'] = pins['3'], pins['2']
+        report = closure(current, snapshot(TRACK))
+        self.assertTrue(report['native_zero'])
+        self.assertEqual(report['status'], 'needs_review')
+        self.assertEqual(report['pin_changes'], {'schematic': ['J1'], 'pcb': ['J1']})
+
+    def test_reopened_needs_independent_capture_of_same_saved_design(self):
+        before, fixed, again = snapshot(TRACK), snapshot(), snapshot()
+        for i, board in enumerate((fixed, again)):
+            board['capture'] = {'id': str(i) * 32, 'design_sha256': 'a' * 64}
+        self.assertEqual(closure(fixed, before, again)['status'], 'pass')
+        for bad in (fixed, snapshot(), dict(again, capture=dict(again['capture'], design_sha256='b' * 64))):
+            report = closure(fixed, before, bad)
+            self.assertEqual(report['status'], 'needs_review')
+            self.assertTrue(report['reopened']['issues'])
+        again['geometry']['ratlines'] = 1
+        self.assertEqual(closure(fixed, before, again)['status'], 'fail')
+        again['geometry']['ratlines'] = 0
+        again['native_rules']['name'] = 'relaxed'
+        self.assertEqual(closure(fixed, before, again)['status'], 'needs_review')
+
+    def test_design_digest_tracks_saved_design_across_copies(self):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = [Path(directory) / n for n in ('first', 'second')]
+            for folder in (a, b):
+                folder.mkdir()
+                for name in ('Board.eprj3', 'Sheet.esch2', 'Board.epcb2', 'rules.ecfg'):
+                    (folder / name).write_text(name)
+            self.assertEqual(design_digest(a), design_digest(b))
+            (b / 'Board.epcb2').write_text('changed traces')
+            self.assertNotEqual(design_digest(a), design_digest(b))
+            (b / 'Sheet.esch2').unlink()
+            self.assertIsNone(design_digest(b))
 
     def test_cli_refuses_input_alias_and_preserves_report_on_bad_input(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -127,6 +176,12 @@ class ClosureTests(unittest.TestCase):
             dest = Path(folder) / 'report.json'
             self.assertEqual(subprocess.run(cli + [str(dest)], capture_output=True).returncode, 0)
             previous = dest.read_bytes()
+            empty = Path(folder) / 'empty.json'
+            empty.write_text('null')
+            for flag in ('--baseline', '--reopened'):
+                bad = subprocess.run(cli + [str(dest), flag, str(empty)], capture_output=True)
+                self.assertEqual(bad.returncode, 2)
+                self.assertEqual(dest.read_bytes(), previous)
             source.write_text('not JSON')
             self.assertEqual(subprocess.run(cli + [str(dest)], capture_output=True).returncode, 2)
             self.assertEqual(dest.read_bytes(), previous)

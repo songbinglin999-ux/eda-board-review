@@ -41,6 +41,31 @@ class StencilTests(unittest.TestCase):
         self.assertEqual((row['ref'], row['status'], row['actual']['bottom']), ('R1', 'fail', 2))
         self.assertEqual(report['summary']['fail'], 1)
 
+    def test_conflicting_x2_source_blocks_clearance_but_keeps_confirmed_failures(self):
+        project = '%TF.ProjectId,Board,42696f70-6f72-4747-932e-6b696361645f,A*%'
+        for top, bottom, field in (
+            (project, project.replace('42696f70', '12345678'), 'TF.ProjectId'),
+            (project, project.replace(',A*', ',B*'), 'TF.ProjectId'),
+            ('%TF.SameCoordinates,Original*%', '%TF.SameCoordinates,Panel*%', 'TF.SameCoordinates'),
+            ('%TF.SameCoordinates*%', '%TF.SameCoordinates,Panel*%', 'TF.SameCoordinates'),
+        ):
+            with self.subTest(bottom=bottom):
+                report = self.run_case(top + self.top, bottom + self.bottom)
+                self.assertEqual(report['status'], 'needs_review')
+                self.assertEqual(report['summary']['needs_review'], 3)
+                self.assertIn(field, report['layer_issues']['pair'])
+                faulty = layer_file('Top', ['R2', 'R2', 'R1', 'R1'])
+                report = self.run_case(top + faulty, bottom + self.bottom)
+                self.assertEqual(report['status'], 'fail')
+                self.assertEqual(report['checks'][0]['actual']['top'], 2)
+                self.assertEqual([r['status'] for r in report['checks']], ['fail', 'needs_review', 'needs_review'])
+
+    def test_optional_x2_source_attributes(self):
+        for header in ('%TF.SameCoordinates*%', '%TF.SameCoordinates,Original*%'):
+            for other in (header, ''):
+                with self.subTest(header=header, other=other):
+                    self.assertEqual(self.run_case(header + self.top, other + self.bottom)['status'], 'pass')
+
     def test_unreliable_input_never_counts_as_absent(self):
         for bad in (
             self.top.replace('%TO.C,R2*%', ''),

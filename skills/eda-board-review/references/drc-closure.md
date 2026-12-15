@@ -36,9 +36,16 @@ python3 "$SKILL_DIR/scripts/drc_closure.py" results/drc/before.json --output res
 python3 "$SKILL_DIR/scripts/extract.py" "$PROJECT" --output results/drc/batch-1.json
 python3 "$SKILL_DIR/scripts/drc_closure.py" results/drc/batch-1.json --baseline results/drc/before.json --output results/drc/batch-1-report.json
 
-# 全部批次结束后，对保存的最终工程另开会话取证，再与修前基线对照。
+# 全部批次结束后，连续两次提取同一个已保存的最终工程。若第一批就是最终版，可直接用 batch-1.json 代替 fixed.json。
+python3 "$SKILL_DIR/scripts/extract.py" "$PROJECT" --output results/drc/fixed.json
 python3 "$SKILL_DIR/scripts/extract.py" "$PROJECT" --output results/drc/reopened.json
-python3 "$SKILL_DIR/scripts/drc_closure.py" results/drc/reopened.json --baseline results/drc/before.json --output results/drc/final-report.json
+python3 "$SKILL_DIR/scripts/drc_closure.py" results/drc/fixed.json --baseline results/drc/before.json \
+  --reopened results/drc/reopened.json --output results/drc/final-report.json
 ```
 
-报告的 `groups` 用于批量定位，`delta` 列出可靠匹配的消失、保留和新增项。`native_zero` 指本次可核实的原生结果，带基线时还要看 `rule_context` 和总状态。退出码 0 表示本次机器检查通过，1 表示仍有原生告警或飞线，3 表示证据不足或前后不可比，2 表示输入输出错误。规则对比覆盖快照实际读取的 PCB 配置、网络分配、层叠和覆盖规则。原理图规则等级以及未被接口完整列出的忽略和禁用项，交付时在编辑器比对设置与例外记录。[自定义 DRC 检查项](https://prodocs.lceda.cn/cn/pcb/design-check-drc-custom/index.html)
+查看总 `status`，同时列出修前、修后及 `reopened.counts`。退出码 0 表示所选机器检查通过，1 表示仍有原生告警或飞线，3 表示证据不足或有变化需确认，2 表示输入输出错误。修前或中间轮次返回 1 时读报告并继续排查。取证命令失败时停止使用该路径上的旧文件。
+
+- `groups` 用于批量定位，`delta` 列出可可靠匹配的消失、保留和新增项。`native_zero` 仅描述该快照的原生计数和完成状态。缺少运行记录时不得声称已消除原有告警。
+- `pin_changes` 列出原理图或 PCB 上增删、针脚网络有变化的位号，空数组表示未变，null 表示证据不足。如有变化，先对照独立接口表核查，再决定是否采用新的基线。该比较无法识别基线上已经存在且未变化的错针。
+- `--reopened` 比较两次提取的独立编号和打开前副本中 `.eprj3`、`.esch2`、`.epcb2`、`.ecfg`、`.evar` 的相对路径与文件内容摘要。复制同一份 JSON、两次之间改版、用缺少取证字段的旧快照，均不能完成重开验收。重新提取同一保存版本即可复核。
+- `rule_context` 覆盖快照实际读取的 PCB 配置、网络分配、层叠和覆盖规则。原理图规则等级以及未被接口完整列出的忽略和禁用项，交付时在编辑器比对设置与例外记录。[自定义 DRC 检查项](https://prodocs.lceda.cn/cn/pcb/design-check-drc-custom/index.html)
