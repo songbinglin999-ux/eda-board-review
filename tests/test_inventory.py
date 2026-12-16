@@ -30,6 +30,38 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual(result[4]["evidence"]["pins_by_ref"]["J1"], {"1": "SDA"})
         self.assertEqual(result[5]["evidence"]["bottom_parts"], 1)
 
+    def test_connector_candidates_include_through_parts_but_not_mixed_thermal_pads(self):
+        parts = self.snapshot["components"]
+        for ref, holes in [("X2", [True, True]), ("U8", [False, True]), ("X3", [None]),
+                           ("USB2", [False, True]), ("SW1", [False])]:
+            parts[ref] = dict(parts["J1"], pads=[{"pin": str(i), "through_hole": value}
+                                                for i, value in enumerate(holes, 1)])
+        row = checklist(self.snapshot)[4]
+        self.assertEqual(row["status"], "needs_review")
+        candidates = row["evidence"]["connector_candidates"]
+        self.assertEqual({item["ref"] for item in candidates}, {"J1", "X2", "USB2", "SW1"})
+        self.assertEqual(row["evidence"]["pads_by_ref"],
+                         {ref: parts[ref].get("pads") for ref in ("J1", "X2", "USB2", "SW1")})
+
+    def test_pin_mark_candidates_only_prescreen_designators_and_marks(self):
+        parts = self.snapshot["components"]
+        for ref in ("U1", "IC12", "D2", "LED3", "ZD4", "vd5", "USB1", "D", "U1A", "R1"):
+            parts[ref] = dict(parts["J1"])
+        marks = [{"symbol": "triangle", "side": "top", "x_mm": 2, "y_mm": -6, "state": "intact"}]
+        parts["U1"].update(side="top", silk_marks=marks)
+        parts["D2"]["silk_marks"] = []
+        row = checklist(self.snapshot)[4]
+        self.assertEqual(row["status"], "needs_review")
+        candidates = {c["ref"]: c for c in row["evidence"]["pin_mark_candidates"]}
+        self.assertEqual({ref: c["kind"] for ref, c in candidates.items()}, {
+            "U1": "pin1", "IC12": "pin1", "D2": "cathode", "LED3": "cathode",
+            "ZD4": "cathode", "vd5": "cathode"})
+        self.assertEqual(candidates["U1"]["side"], "top")
+        self.assertEqual(candidates["U1"]["silk_marks"], marks)
+        self.assertEqual(candidates["D2"], {"ref": "D2", "side": "bottom",
+                                            "kind": "cathode", "silk_marks": []})
+        self.assertIsNone(candidates["LED3"]["silk_marks"])
+
     def test_shortest_segment_retains_source_coordinates(self):
         self.snapshot["geometry"]["net_lines"] = [
             {"net": "SCL", "layer_id": 2, "start_mm": [2, -7], "end_mm": [2, -5]},

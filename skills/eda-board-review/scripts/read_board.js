@@ -97,6 +97,17 @@ const nativeRules = {
   differential_pairs: await readOptional(() => eda.pcb_Drc.getAllDifferentialPairs())
 };
 const components = Object.create(null);
+// A plated hole is a candidate for inspection, never evidence of the body side.
+function throughHole(pad) {
+  try {
+    const layer = pad.getState_Layer(), hole = pad.getState_Hole();
+    if ([1, 2].includes(layer) && hole === null) return false;
+    if (layer === 12 && Array.isArray(hole) && ['ROUND', 'SLOT'].includes(hole[0])
+        && Number.isFinite(hole[1]) && hole[1] > 0 && pad.getState_Metallization() === true) return true;
+  } catch { /* Older editors may only expose pad coordinates. */ }
+  return null;
+}
+
 const componentPads = [];
 for (const part of await eda.pcb_PrimitiveComponent.getAll()) {
   const ref = part.getState_Designator();
@@ -105,7 +116,8 @@ for (const part of await eda.pcb_PrimitiveComponent.getAll()) {
     throw new Error('Missing/duplicate PCB designator or invalid component side: ' + ref);
   }
   const pins = Object.create(null);
-  for (const pad of await part.getAllPins()) {
+  const physicalPads = await part.getAllPins();
+  for (const pad of physicalPads) {
     componentPads.push(pad);
     const number = pad.getState_PadNumber();
     if (number == null || number === '') continue; // An unnumbered mechanical pad is not an electrical pin.
@@ -115,9 +127,18 @@ for (const part of await eda.pcb_PrimitiveComponent.getAll()) {
     }
     pins[number] = net;
   }
+  // Preserve duplicate pin numbers and actual, already rotated/mirrored board coordinates.
+  // A partial set must never let a marker appear closest to the wrong pad.
+  const pads = await readOptional(() => physicalPads.flatMap(pad => {
+    const number = pad.getState_PadNumber();
+    if (number == null || number === '') return [];
+    return [{pin: String(number), x_mm: mm(pad.getState_X()), y_mm: mm(pad.getState_Y()),
+             through_hole: throughHole(pad)}];
+  }));
   components[ref] = {
     x_mm: mm(part.getState_X()), y_mm: mm(part.getState_Y()), side: layer === 1 ? 'top' : 'bottom',
-    rotation_deg: angle(part.getState_Rotation()), pins
+    rotation_deg: angle(part.getState_Rotation()), pins, pads,
+    footprint_uuid: await readOptional(() => part.getState_Footprint()?.uuid)
   };
 }
 
@@ -207,5 +228,5 @@ return {
     pcb_violations: pcbDrc.violations, schematic_violations: schDrc
   },
   coordinate_system: 'PCB native origin, top view, +X right, +Y up; mm; native CCW rotation about placement origin. Silk coordinates are text anchors.',
-  silk_scope: 'Top/bottom board text strings and visible board text attributes. Excludes artwork outlines, raster images and footprint-internal graphics.'
+  silk_scope: 'silkscreen lists board text strings and visible text attributes. Optional component silk_marks cover selected footprint shapes only. Final clipping and assembled visibility require separate checks.'
 };

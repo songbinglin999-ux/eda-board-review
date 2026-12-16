@@ -65,6 +65,7 @@ def validate(snapshot, constraints):
             side(item['side'], ref + '.side')
         if item.get('pins') is not None:
             pin_map(item['pins'], ref + '.pins')
+        validate_mark_geometry(ref, item)
     if snapshot.get('schematic_pins') is not None:
         for ref, pins in mapping(snapshot['schematic_pins'], 'schematic_pins').items():
             name(ref, 'schematic_pins 位号')
@@ -80,6 +81,8 @@ def validate(snapshot, constraints):
             number(mark.get('x_mm'), path + '.x_mm')
             number(mark.get('y_mm'), path + '.y_mm')
             side(mark.get('side'), path + '.side')
+            if 'state' in mark and mark['state'] not in ('intact', 'partial', 'unknown'):
+                raise InputError(path + ' 需要 intact、partial 或 unknown')
     if snapshot.get('drc') is not None:
         drc = mapping(snapshot['drc'], 'drc')
         for key in ('pcb_count', 'sch_count'):
@@ -88,7 +91,17 @@ def validate(snapshot, constraints):
                 raise InputError(f'drc.{key} 应为非负整数或 null')
     for ref, rule in constraints['components'].items():
         name(ref, 'constraints 位号')
-        mapping(rule, ref, ('pins', 'orientation', 'silkscreen'))
+        mapping(rule, ref, ('pins', 'orientation', 'silkscreen', 'pin_mark', 'mounting', 'pin_layout'))
+        if 'mounting' in rule:
+            mount = mapping(rule['mounting'], ref + '.mounting', ('expected_side', 'source'))
+            if mount.get('expected_side') is not None:
+                side(mount['expected_side'], ref + '.mounting.expected_side')
+            if mount.get('source') is not None:
+                name(mount['source'], ref + '.mounting.source')
+        if 'pin_layout' in rule:
+            validate_pin_layout(ref, rule['pin_layout'])
+        if 'pin_mark' in rule:
+            validate_pin_mark(ref, rule['pin_mark'])
         if 'pins' in rule:
             pin_map(rule['pins'], ref + '.pins')
         if 'orientation' in rule:
@@ -101,6 +114,8 @@ def validate(snapshot, constraints):
                 raise InputError(f'{ref}.orientation.tolerance_deg 应在 [0,180) 范围内')
             if config.get('expected_side') is not None:
                 side(config['expected_side'], ref + '.orientation.expected_side')
+                if rule.get('mounting', {}).get('expected_side') not in (None, config['expected_side']):
+                    raise InputError(ref + ' 的装配面与插口方向要求互相矛盾')
         if 'silkscreen' in rule:
             if not isinstance(rule['silkscreen'], list):
                 raise InputError(ref + '.silkscreen 应为数组')
@@ -118,8 +133,234 @@ def validate(snapshot, constraints):
                         raise InputError(path + '.offset_mm 应为 [x,y]')
                     for coordinate in offset:
                         number(coordinate, path + '.offset_mm')
-        if 'orientation' not in rule and not rule.get('pins') and not rule.get('silkscreen'):
+        if rule.keys() <= {'pins', 'silkscreen'} and not any(rule.values()):
             raise InputError(ref + ' 至少需要一条约束')
+
+
+MARK_SYMBOLS = {'pin1': ('triangle', 'dot', '1'), 'cathode': ('bar', 'K')}
+
+
+def validate_pin_mark(ref, rule):
+    path = ref + '.pin_mark'
+    mapping(rule, path, ('kind', 'symbol', 'pin', 'source', 'radius_mm'))
+    kind = name(rule.get('kind'), path + '.kind')
+    if kind not in MARK_SYMBOLS or rule.get('symbol') not in MARK_SYMBOLS[kind]:
+        raise InputError(path + ' 需要支持的标记类型和符号')
+    for key in ('pin', 'source'):
+        if rule.get(key) is not None:
+            name(rule[key], path + '.' + key)
+    if kind == 'pin1' and rule.get('pin') not in (None, '1'):
+        raise InputError(path + ' 的一脚标记必须对应 1 脚')
+    if rule.get('radius_mm') is not None and number(rule['radius_mm'], path + '.radius_mm') <= 0:
+        raise InputError(path + '.radius_mm 必须大于零')
+
+
+def validate_mark_geometry(ref, part):
+    if type(part.get('silk_marks_complete', False)) is not bool:
+        raise InputError(ref + '.silk_marks_complete 应为布尔值')
+    for field in ('pads', 'silk_marks'):
+        if part.get(field) is None:
+            continue
+        if not isinstance(part[field], list):
+            raise InputError(ref + '.' + field + ' 应为数组')
+        for i, obj in enumerate(part[field]):
+            label = f'{ref}.{field}[{i}]'
+            mapping(obj, label)
+            for coord in ('x_mm', 'y_mm'):
+                number(obj.get(coord), label + '.' + coord)
+            if field == 'pads':
+                name(obj.get('pin'), label + '.pin')
+            else:
+                side(obj.get('side'), label + '.side')
+                if obj.get('symbol') not in MARK_SYMBOLS['pin1'] + MARK_SYMBOLS['cathode']:
+                    raise InputError(label + ' 不支持的标记')
+                if obj.get('state') not in ('intact', 'partial', 'unknown'):
+                    raise InputError(label + ' 需要 intact、partial 或 unknown')
+                if obj.get('source') is not None:
+                    name(obj['source'], label + '.source')
+                if 'fit_error_mm' in obj and number(obj['fit_error_mm'], label + '.fit_error_mm') < 0:
+                    raise InputError(label + '.fit_error_mm 应为非负数')
+
+
+def pad_distances(mark, pads):
+    # Work in measured board coordinates. The editor has already mirrored bottom pads.
+    distances = {}
+    for pad in pads:
+        distance = math.hypot(mark['x_mm'] - pad['x_mm'], mark['y_mm'] - pad['y_mm'])
+        pin = pad['pin']
+        distances[pin] = min(distance, distances.get(pin, math.inf))
+    return distances
+
+
+def pin_mark(rule, part, printed, ambiguous):
+    target = '1' if rule['kind'] == 'pin1' else rule.get('pin')
+    pads, radius = part.get('pads'), rule.get('radius_mm')
+    marks = [m for m in part.get('silk_marks') or [] if m['symbol'] in MARK_SYMBOLS[rule['kind']]]
+    for text in printed:
+        same = next((m for m in marks if all(m[k] == text[k] for k in ('symbol', 'side', 'x_mm', 'y_mm'))), None)
+        if same:
+            ambiguous |= text['state'] != same['state']
+        else:
+            ambiguous |= part.get('silk_marks_complete', False)
+            marks.append(text)
+    observed = dict(target_pin=target, side=part.get('side'), marks=marks)
+    if not target or not rule.get('source') or radius is None:
+        return 'needs_review', observed, '缺少独立标记依据、目标针号或核对半径。不可默认二极管阴极为 1 脚。'
+    if not pads or not part.get('side') or len({p['pin'] for p in pads}) < 2:
+        return 'needs_review', observed, '需要装配面及至少两个不同针号的实板焊盘坐标。'
+    numbers = {p['pin'] for p in pads}
+    if part.get('pins') is not None and numbers != set(part['pins']):
+        return 'needs_review', observed, '焊盘坐标清单与 PCB 针号不一致。'
+    if target not in numbers:
+        return 'fail', observed, 'PCB 焊盘清单没有指定的目标针号。'
+    observed['target_pads'] = [p for p in pads if p['pin'] == target]
+    if ambiguous or len(marks) > 1:
+        return 'needs_review', observed, '标记归属不唯一或同一位号有多个候选，核对丝印图。'
+    if not marks:
+        if part.get('silk_marks_complete') and part.get('silk_marks') is not None:
+            return 'fail', observed, '已核对完整丝印，缺少指定的一脚或阴极标记。'
+        return 'needs_review', observed, '未找到指定标记，封装图形或最终丝印覆盖范围尚未核实。'
+    mark = marks[0]
+    if mark['symbol'] != rule['symbol']:
+        return 'needs_review', observed, '实际符号与指定符号不同，核对装配标注。'
+    distances = pad_distances(mark, pads)
+    best = min(distances.values())
+    tolerance = 2 * mark.get('fit_error_mm', 0) + 1e-6
+    nearest = sorted(pin for pin, d in distances.items() if d <= best + tolerance)
+    observed.update(nearest_pins=nearest, nearest_mm=round(best, 6), target_mm=round(distances[target], 6))
+    if mark['state'] != 'intact' or not mark.get('source'):
+        return 'needs_review', observed, '标记中断、完整性未知或缺少图形依据，复核最终丝印。'
+    if mark['side'] != part['side']:
+        return 'fail', observed, '标记所在丝印面与器件装配面不一致。'
+    if len(nearest) != 1:
+        return 'needs_review', observed, '标记距多个针号等近，无法确定指向。'
+    if best <= tolerance:
+        return 'needs_review', observed, '标记中心与焊盘中心重合，核对阻焊开窗及丝印裁切。'
+    if mark.get('fit_error_mm', 0) and abs(best - radius) <= mark['fit_error_mm']:
+        return 'needs_review', observed, '封装定位误差可能改变距离判定，核对实际丝印。'
+    if best > radius + 1e-9:
+        return 'fail', observed, '标记超出约定的焊盘中心距离。'
+    if nearest[0] != target:
+        return 'fail', observed, f'标记最靠近 {nearest[0]} 脚，目标为 {target} 脚。'
+    return 'pass', observed, f'同面标记最近的焊盘为指定的 {target} 脚。可印性和装配后可见性需单独核实。'
+
+
+def text_marks(snapshot, constraints):
+    # A board-level "1" or "K" has no owner. Compare against all candidate pads,
+    # including wrong pins, so a reversed legend cannot pass a wide search radius.
+    assigned, ambiguous, owners_by_point = {}, set(), {}
+    for ref, part in snapshot['components'].items():
+        for mark in part.get('silk_marks') or []:
+            key = (mark['symbol'], mark['side'], mark['x_mm'], mark['y_mm'])
+            owner = owners_by_point.setdefault(key, ref)
+            if owner != ref:
+                ambiguous.update((ref, owner))
+    for ref, rule in constraints['components'].items():
+        mark = rule.get('pin_mark', {})
+        part = snapshot['components'].get(ref, {})
+        if mark.get('radius_mm') and part.get('pads'):
+            assigned[ref] = []
+    if not assigned:
+        return assigned, ambiguous
+    for text in snapshot.get('silkscreen') or []:
+        if text['text'] not in ('1', 'K'):
+            continue
+        candidates = {}
+        for ref in assigned:
+            rule = constraints['components'][ref]['pin_mark']
+            part = snapshot['components'][ref]
+            if text['text'] not in MARK_SYMBOLS[rule['kind']] or text['side'] != part.get('side'):
+                continue
+            distance = min(pad_distances(text, part['pads']).values())
+            if distance <= rule['radius_mm'] + 1e-9:
+                candidates[ref] = distance
+        if candidates:
+            best = min(candidates.values())
+            owners = [ref for ref, d in candidates.items() if d <= best + 1e-6]
+            if len(owners) > 1 or any(
+                    ref not in candidates and part.get('side') == text['side'] and part.get('pads')
+                    and min(pad_distances(text, part['pads']).values()) <= best + 1e-6
+                    for ref, part in snapshot['components'].items()):
+                ambiguous.update(owners)
+            else:
+                mark = dict(symbol=text['text'], side=text['side'], x_mm=text['x_mm'], y_mm=text['y_mm'],
+                            state=text.get('state', 'intact'), source=text.get('source', '板面可见文字锚点'))
+                assigned[owners[0]].append(mark)
+    return assigned, ambiguous
+
+
+def validate_pin_layout(ref, config):
+    path = ref + '.pin_layout'
+    mapping(config, path, ('view', 'anchor_pin', 'offsets_mm', 'tolerance_mm', 'source'))
+    if config.get('view') is not None:
+        side(config['view'], path + '.view')
+    for key in ('anchor_pin', 'source'):
+        if config.get(key) is not None:
+            name(config[key], path + '.' + key)
+    tol = config.get('tolerance_mm')
+    if tol is not None and number(tol, path + '.tolerance_mm') < 0:
+        raise InputError(path + '.tolerance_mm 应为非负数')
+    if config.get('offsets_mm') is None:
+        return
+    for pin, offset in mapping(config['offsets_mm'], path + '.offsets_mm').items():
+        label = path + '.offsets_mm.' + name(pin, path + ' 针号')
+        if pin == config.get('anchor_pin'):
+            raise InputError(label + ' 不能重复指定基准脚')
+        if not isinstance(offset, list) or len(offset) != 2:
+            raise InputError(label + ' 应为 [dx,dy]')
+        for coord in offset:
+            number(coord, label)
+
+
+def mounting(config, component):
+    actual = {'side': component.get('side')}
+    if not config.get('source') or not config.get('expected_side') or not actual['side']:
+        return 'needs_review', actual, '缺少装配图依据、要求的本体面或实测器件面。通孔两面可见，不能据此推定装配面。'
+    if actual['side'] != config['expected_side']:
+        return 'fail', actual, '器件本体在要求的反面，复核插入面、焊接面和装配图。'
+    return 'pass', actual, 'PCB 器件面符合装配要求，针位和插口方向需分别核对。'
+
+
+def pin_layout(config, component):
+    anchor, view = config.get('anchor_pin'), config.get('view')
+    offsets, tol = config.get('offsets_mm'), config.get('tolerance_mm')
+    actual = dict(view=view, anchor_pin=anchor, offsets_mm={}, error_mm={})
+    if not (anchor and view and offsets and config.get('source')) or tol is None:
+        return 'needs_review', actual, '缺少针位图依据、观察面、基准脚、相对针位或容差。'
+    pads = {}
+    for pad in component.get('pads') or []:
+        pads.setdefault(pad['pin'], []).append((pad['x_mm'], pad['y_mm']))
+    missing = [p for p in (anchor, *offsets) if len(pads.get(p, [])) != 1]
+    actual['unresolved_pins'] = missing
+    if anchor in missing:
+        return 'needs_review', actual, '基准脚缺少实测焊盘或有多个同号焊盘，无法确定针排方向。'
+    x, y = pads[anchor][0]
+    actual['anchor_top_mm'] = [x, y]
+    # Placement is already reflected in pad coordinates. Only change the
+    # observer's view, keeping the same board edge at the top of both drawings.
+    wrong = []
+    for pin, expected in offsets.items():
+        if pin in missing:
+            continue
+        px, py = pads[pin][0]
+        measured = (px - x if view == 'top' else x - px, py - y)
+        error = math.dist(measured, expected)
+        actual['offsets_mm'][pin] = [round(v, 6) for v in measured]
+        actual['error_mm'][pin] = round(error, 6)
+        if error > tol + 1e-9:
+            wrong.append(pin)
+    actual['out_of_tolerance'] = wrong
+    if wrong:
+        return 'fail', actual, f'相对 {anchor} 脚的针位超差：{", ".join(wrong)}。核对左右镜像、排间互换、倒序或旋转。'
+    if missing:
+        return 'needs_review', actual, '以下针号缺少实测焊盘或同号不唯一：' + ', '.join(missing)
+    points = [(0, 0), *offsets.values()]
+    if any(math.dist(a, b) <= 2 * tol for i, a in enumerate(points) for b in points[:i]):
+        return 'needs_review', actual, '针位重合或容差范围重叠，无法可靠地区分相邻针号。'
+    dx, dy = max(offsets.values(), key=lambda p: math.hypot(*p))
+    aligned = all(abs(dx * y - dy * x) <= 1e-6 * math.hypot(dx, dy) for x, y in offsets.values())
+    note = '所选针位共线，仍需独立核对本体面及防呆方向。' if aligned else ''
+    return 'pass', actual, f'指定针位相对 {anchor} 脚的偏移符合给定基准。' + note
 
 
 def direction(config, component):
@@ -127,6 +368,8 @@ def direction(config, component):
     needed = [k for k in ('footprint_entry_deg', 'expected_entry_deg', 'expected_side', 'tolerance_deg') if config.get(k) is None]
     needed.extend(k for k, v in actual.items() if v is None)
     if needed:
+        if actual['side'] and config.get('expected_side') and actual['side'] != config['expected_side']:
+            return 'fail', actual, '装配面不符。插口方向另缺 ' + ', '.join(needed)
         return 'needs_review', actual, '方向判断缺少 ' + ', '.join(needed)
     # Looking down from the top, a backside footprint mirrors its local Y
     # coordinate across X before the native counterclockwise rotation.
@@ -141,6 +384,7 @@ def direction(config, component):
 def review(snapshot, constraints):
     validate(snapshot, constraints)
     checks, regions = [], []
+    printed, ambiguous = text_marks(snapshot, constraints)
 
     def add(kind, ref, status, expected, actual, evidence, suffix=None, **details):
         identifier = '/'.join(quote(str(s), safe='') for s in (kind, ref, suffix) if s is not None)
@@ -160,6 +404,14 @@ def review(snapshot, constraints):
             add('component', ref, 'fail', '位号存在', None, 'PCB 元件清单中无此位号。')
             continue
         component = snapshot['components'][ref]
+        for kind, check in (('mounting', mounting), ('pin_layout', pin_layout)):
+            if kind in rule:
+                status, actual, evidence = check(rule[kind], component)
+                add(kind, ref, status, rule[kind], actual, evidence)
+        if 'pin_mark' in rule:
+            spec = rule['pin_mark']
+            status, actual, evidence = pin_mark(spec, component, printed.get(ref, []), ref in ambiguous)
+            add('pin_mark', ref, status, spec, actual, evidence)
         for pin, expected in rule.get('pins', {}).items():
             measured, missing, mismatches = {}, [], []
             for source, pins in [('schematic', (snapshot.get('schematic_pins') or {}).get(ref)), ('pcb', component.get('pins'))]:

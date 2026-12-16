@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "components": {
+    "J2": {
+      "mounting": {"expected_side": "top", "source": "本教学试验指定 J2 排针本体装在顶面。"},
+      "pin_layout": {
+        "view": "top", "anchor_pin": "1", "tolerance_mm": 0.01,
+        "offsets_mm": {"2": [2.54, 0], "3": [5.08, 0], "4": [7.62, 0], "5": [10.16, 0], "6": [12.70, 0]},
+        "source": "本教学试验要求 J2 单排六针，顶视从左至右为 1 至 6，标称间距 2.54 mm，容差仅用于坐标比对。"
+      },
+      "pins": {"1": "GND", "2": "VDD", "3": "CLK", "4": "DATA", "5": "ALERT", "6": "SENSE"}
+    }
+  }
+}
