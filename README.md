@@ -22,6 +22,8 @@
 
 前三例为立项目标，第四例为追加的真实场景脱敏验证。四例均对照嘉立创原生 DRC，并记录正确对象误报和修正后残留告警。
 
+**通孔排针装反也可能通过原生 DRC。** 用嘉立创 EDA 专业版 4.1.126 在第二例的副本中，将 J2 从[顶面 90°](evidence/orientation/mounting/top.json)改为[底面 270°](evidence/orientation/mounting/back.json)。六个孔的坐标与针网全部相同，两版原理图 DRC、PCB DRC 和飞线均为 0。按[教学板顶面装配要求](evidence/orientation/mounting/constraints.json)，新版 Skill 仅对翻面版报出 `mounting/J2`。两份快照只保留 J2 及全板计数。用 `python3 -m unittest discover -s tests -p test_mounting.py` 可离线复验。[插件、双排针和排线座检查方法](skills/eda-board-review/references/connector-mounting.md)
+
 **实测。** 十二份公开工程的原理图 DRC、PCB DRC 和飞线均为 0。四个案例共检出 19/19 项预设问题，误报、漏报及修正后残留均为 0。计数按检查项：两针互换计两个针脚，空贴钢网按位号计数，每个电阻的两个开口合计一项。另验证了缺少进线要求时提示确认，以及 Codex 从自然语言定位漏印的接口。[实测记录](evidence/README.md)
 
 <img src="evidence/silk-faulty-top.png" alt="嘉立创原生顶层装配图，J1 上方缺少 SENSOR，右侧 J2 上方仍保留 SENSOR" width="440">
@@ -164,6 +166,7 @@ python3 skills/eda-board-review/scripts/inventory.py results/angle-snapshot.json
 | 图和板的针序一致，线束是否仍然会接错？ | 将外部接口表与原理图网络、PCB 焊盘逐针比对。报告展示三者的值。 |
 | 焊盘针序正常，排线还能从外壳开口插入吗？ | 用工程师确认的封装插口方向、实际装配面及旋转角计算入口，再和线束来向对照。缺少方向要求时给出待确认项。 |
 | 两个接口旁应印同样的用途文字，是否各有一处？ | 读取指定面的实际丝印文字并比较局部锚点。一个文字只归给一个最近接口，等距时要求复核。 |
+| 芯片 1 脚三角、二极管阴极挡边画对了吗？ | 对照装配图和实际针号核对标记所在面、最近焊盘和距离。封装图形可识别时自动定位，阴极针号需独立确认。断线或取证不全列为待核。[标记约束、识别范围和交付复核](skills/eda-board-review/references/pin-marks.md) |
 | BOM 和贴片坐标都排除了某电阻，制造文件还会给它上膏吗？ | 按位号交叉核对 BOM、CPL 和两面 X2 正片闪绘，与同面应装对照一起验收。[第四例与独立运行命令](examples/bioports/README.md) |
 | 布局、布线、铺铜、丝印、极性方向和装配空间还需看什么？ | 从快照提取器件位置、实际短线段、过孔、铺铜子区、文字锚点与装配面，附所缺的结构或工艺信息。差分耦合、铜岛连通、丝印遮挡和插拔空间等保留人工复核。 |
 

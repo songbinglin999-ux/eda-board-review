@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "capture": {
+    "id": "1b391747465f4e259a1e9b93b892a030",
+    "design_sha256": "ff2f732238268e44b163340e210248fd46163b20ecbb8f8fe625bcfdfcd7e306"
+  },
+  "coordinate_system": "PCB native origin, top view, +X right, +Y up; mm; native CCW rotation about placement origin. Silk coordinates are text anchors.",
+  "drc": {
+    "pcb_count": 0,
+    "sch_count": 0,
+    "run": {
+      "pcb_state": "passed",
+      "pcb_failed_items": 0,
+      "sch_strict_pass": true
+    }
+  },
+  "geometry": {
+    "ratlines": 0
+  },
+  "components": {
+    "J2": {
+      "x_mm": 12.999999,
+      "y_mm": -7.000001,
+      "side": "top",
+      "rotation_deg": 90,
+      "pins": {
+        "1": "GND",
+        "2": "VDD",
+        "3": "CLK",
+        "4": "DATA",
+        "5": "ALERT",
+        "6": "SENSE"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "x_mm": 12.99972,
+          "y_mm": -7.00024,
+          "through_hole": true
+        },
+        {
+          "pin": "2",
+          "x_mm": 15.53972,
+          "y_mm": -7.00024,
+          "through_hole": true
+        },
+        {
+          "pin": "3",
+          "x_mm": 18.07972,
+          "y_mm": -7.00024,
+          "through_hole": true
+        },
+        {
+          "pin": "4",
+          "x_mm": 20.61972,
+          "y_mm": -7.00024,
+          "through_hole": true
+        },
+        {
+          "pin": "5",
+          "x_mm": 23.15972,
+          "y_mm": -7.00024,
+          "through_hole": true
+        },
+        {
+          "pin": "6",
+          "x_mm": 25.69972,
+          "y_mm": -7.00024,
+          "through_hole": true
+        }
+      ],
+      "footprint_uuid": "82d3bdbc2106e553"
+    }
+  },
+  "schematic_pins": {
+    "J2": {
+      "1": "GND",
+      "2": "VDD",
+      "3": "CLK",
+      "4": "DATA",
+      "5": "ALERT",
+      "6": "SENSE"
+    }
+  }
+}

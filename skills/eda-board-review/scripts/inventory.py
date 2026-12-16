@@ -4,6 +4,7 @@ from collections import defaultdict
 import json
 import math
 from pathlib import Path
+import re
 import sys
 
 from routing_angles import routing_angles, segment_endpoints
@@ -88,8 +89,20 @@ def checklist(snapshot):
     geo = snapshot["geometry"]
     anchors = [{"ref": ref, "x_mm": p["x_mm"], "y_mm": p["y_mm"], "side": p["side"],
                 "rotation_deg": p["rotation_deg"]} for ref, p in sorted(parts.items())]
-    # J/P/CN are common designator prefixes. This list is an index for human review.
-    connectors = [a for a in anchors if a["ref"].startswith(("J", "P", "CN"))]
+    # Mixed footprints can have mounting posts or thermal vias on an SMD part.
+    connectors = []
+    pin_marks = []
+    for anchor in anchors:
+        ref = anchor["ref"]
+        pads = parts[ref].get("pads") or []
+        if (ref.upper().startswith(("J", "P", "CN", "CON", "USB", "FPC", "FFC", "SW", "HDR", "TB"))
+                or (pads and all(p.get("through_hole") is True for p in pads))):
+            connectors.append(anchor)
+        match = re.fullmatch(r"(U|IC|D|LED|ZD|VD)[0-9]+", ref.upper())
+        if match:
+            kind = "pin1" if match[1] in ("U", "IC") else "cathode"
+            pin_marks.append({"ref": ref, "kind": kind, "side": anchor["side"],
+                              "silk_marks": parts[ref].get("silk_marks")})
     lines = geo["net_lines"]
     bounds = {}
     for axis in ("x_mm", "y_mm"):
@@ -118,9 +131,11 @@ def checklist(snapshot):
             "用同面不同文字的最近锚点找到复核位置，再看实际字框有无重叠、压焊盘或被器件遮挡。",
             "必需标识、封装本体外形、文字字框及板厂丝印裁切结果"),
         row("极性与接口方向", {"connector_candidates": connectors,
+                         "pads_by_ref": {a["ref"]: parts[a["ref"]].get("pads") for a in connectors},
+                         "pin_mark_candidates": pin_marks,
                          "pins_by_ref": {a["ref"]: parts[a["ref"]]["pins"] for a in connectors}},
-            "逐个核对一脚、极性标识、装配面和线束入口，并对照实际封装方向。",
-            "已确认的接口表、厂商一脚图、极性资料及实际线束方向"),
+            "位号、通孔和丝印记录仅用于预筛。核对插件本体面、观察面、基准针与各排针位、插口方向和接线。通孔不能确定装配面。对照封装和最终丝印核对芯片 1 脚与二极管阴极 K，阴极针号查厂商资料，不默认是 1 脚。",
+            "标明观察方向和板边的装配图、对插面与线端针序、厂商一脚图与阴极针号、封装图形和最终丝印 Gerber"),
         row("装配空间", {"connector_candidates": connectors,
                       "top_parts": sum(a["side"] == "top" for a in anchors),
                       "bottom_parts": sum(a["side"] == "bottom" for a in anchors)},

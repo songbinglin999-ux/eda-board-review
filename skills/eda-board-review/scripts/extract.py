@@ -13,6 +13,8 @@ import tempfile
 import time
 import uuid
 
+from footprint_marks import attach_marks
+
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 
@@ -104,6 +106,7 @@ def extract(binary, index):
         digest = design_digest(copy)
         result = invoke_project_copy(binary, copy / index.name, SCRIPT_DIR / "read_board.js")
         if isinstance(result, dict):
+            attach_marks(copy, result)
             result["capture"] = {"id": uuid.uuid4().hex, "design_sha256": digest}
         return result
 
