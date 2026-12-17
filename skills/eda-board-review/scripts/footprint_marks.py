@@ -1,4 +1,4 @@
-"""Supplement the CLI snapshot with a narrow subset of embedded silk POLYs."""
+"""Cross-check copper pad shapes and embedded silk POLYs against the CLI snapshot."""
 import json
 import math
 
@@ -53,6 +53,34 @@ def end_bar(lines, pads):
             return point[axis], point[cross]
 
 
+def copper_shape(pad, native):
+    # The CLI rounds dimensions to 0.1 mil and can return equal axes for an
+    # unequal ELLIPSE. Require the saved footprint and the editor to agree.
+    land = pad.get('defaultPad')
+    if (not isinstance(land, dict) or pad.get('specialPad') != [] or pad.get('padType') != 'NORMAL'
+            or not isinstance(native, list) or not native):
+        return None
+    kind = land.get('padType')
+    if kind not in ('RECT', 'ELLIPSE', 'OVAL') or native[0] != kind or len(native) != (4 if kind == 'RECT' else 3):
+        return None
+    width, height = land.get('width'), land.get('height')
+    if not all(type(v) in (int, float) and math.isfinite(v) and v > 0
+               for v in (width, height, native[1], native[2])):
+        return None
+    if abs(width - native[1]) > .050001 or abs(height - native[2]) > .050001:
+        return None
+    if kind == 'RECT':
+        radius = land.get('radius')
+        if type(radius) not in (int, float) or not math.isfinite(radius) or radius < 0 or radius != native[3]:
+            return None
+        if radius:
+            return 'roundrect'
+        return 'square' if width == height and native[1] == native[2] else 'rect'
+    if kind == 'OVAL':
+        return 'oval'
+    return 'circle' if width == height and native[1] == native[2] else 'oval'
+
+
 def candidates(part, block):
     canvas = block['CANVAS'][1]
     if canvas['originX'] or canvas['originY'] or canvas.get('yAxisDirection', 'up') != 'up':
@@ -71,7 +99,7 @@ def candidates(part, block):
                 round(part['y_mm'] + .0254 * (x * sin + y * cos), 6))
 
     # Use the editor's physical pad centres as an independent transform check.
-    remaining = list(actual)
+    remaining, matched = list(actual), []
     error = 0
     for p in local:
         if p.get('padOffsetX') or p.get('padOffsetY'):
@@ -82,8 +110,12 @@ def candidates(part, block):
         if len(matches) != 1:
             return []
         q = matches[0]
+        matched.append((p, q))
         error = max(error, math.hypot(q['x_mm'] - x, q['y_mm'] - y))
         remaining.remove(q)
+
+    for p, q in matched:
+        q['shape'] = copper_shape(p, q.get('native_pad'))
 
     marks = []
     for layer in (3, 4):

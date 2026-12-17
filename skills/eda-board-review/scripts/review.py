@@ -1,6 +1,7 @@
 """Check confirmed interface requirements against a single-board EDA snapshot."""
 import argparse
 from collections import Counter
+from copy import deepcopy
 import json
 import math
 import os
@@ -91,7 +92,7 @@ def validate(snapshot, constraints):
                 raise InputError(f'drc.{key} 应为非负整数或 null')
     for ref, rule in constraints['components'].items():
         name(ref, 'constraints 位号')
-        mapping(rule, ref, ('pins', 'orientation', 'silkscreen', 'pin_mark', 'mounting', 'pin_layout'))
+        mapping(rule, ref, ('pins', 'orientation', 'silkscreen', 'pin_mark', 'mounting', 'pin_layout', 'pad_polarity'))
         if 'mounting' in rule:
             mount = mapping(rule['mounting'], ref + '.mounting', ('expected_side', 'source'))
             if mount.get('expected_side') is not None:
@@ -104,6 +105,8 @@ def validate(snapshot, constraints):
             validate_pin_mark(ref, rule['pin_mark'])
         if 'pins' in rule:
             pin_map(rule['pins'], ref + '.pins')
+        if 'pad_polarity' in rule:
+            validate_pad_polarity(ref, rule)
         if 'orientation' in rule:
             config = mapping(rule['orientation'], ref + '.orientation',
                              ('footprint_entry_deg', 'expected_entry_deg', 'expected_side', 'tolerance_deg'))
@@ -135,6 +138,97 @@ def validate(snapshot, constraints):
                         number(coordinate, path + '.offset_mm')
         if rule.keys() <= {'pins', 'silkscreen'} and not any(rule.values()):
             raise InputError(ref + ' 至少需要一条约束')
+
+
+PAD_SHAPES = {'square': '正方形', 'circle': '正圆形', 'rect': '长方形', 'roundrect': '圆角矩形', 'oval': '椭圆或长圆'}
+PAD_ROLES = {'positive': '正极', 'negative': '负极', 'anode': '阳极 A', 'cathode': '阴极 K'}
+
+
+def polarity_roles(spec):
+    return ('anode', 'cathode') if 'anode' in spec or 'cathode' in spec else ('positive', 'negative')
+
+
+def validate_pad_polarity(ref, rule):
+    path = ref + '.pad_polarity'
+    spec = mapping(rule['pad_polarity'], path)
+    roles = polarity_roles(spec)
+    mapping(spec, path, ('source', *roles))
+    if spec.get('source') is not None:
+        name(spec['source'], path + '.source')
+    pins, shapes, nets = set(), set(), set()
+    for role in roles:
+        end = mapping(spec.get(role, {}), path + '.' + role, ('pin', 'shape'))
+        pin, shape = end.get('pin'), end.get('shape')
+        if shape is not None:
+            if shape not in ('square', 'circle') or shape in shapes:
+                raise InputError(path + ' 要求一端为 square，另一端为 circle')
+            shapes.add(shape)
+        if pin is None:
+            continue
+        name(pin, path + '.' + role + '.pin')
+        net = rule.get('pins', {}).get(pin)
+        if pin in pins or (net and net in nets):
+            raise InputError(path + ' 两端不能约定同一针号或同一网络')
+        pins.add(pin)
+        nets.add(net)
+        mark = rule.get('pin_mark', {})
+        if role == 'cathode' and mark.get('kind') == 'cathode' and mark.get('pin') not in (None, pin):
+            raise InputError(path + ' 阴极针号与丝印要求冲突')
+
+
+def pad_polarity(spec, component, pin_rows):
+    roles = polarity_roles(spec)
+    expected = dict(deepcopy(spec), nets={})
+    actual = {}
+    missing, wrong_shape, wrong_net = [], [], []
+    net_incomplete = False
+    points = set()
+    for role in roles:
+        end = spec.get(role, {})
+        pin, shape = end.get('pin'), end.get('shape')
+        row = pin_rows.get(pin, {})
+        pads = [p for p in component.get('pads') or [] if p['pin'] == pin]
+        actual[role] = dict(pin=pin, pads=deepcopy(pads), **row.get('actual', {}))
+        net = row.get('expected')
+        expected['nets'][role] = net
+        label = PAD_ROLES[role]
+        if not pin:
+            missing.append(label + '的针号')
+        elif not shape:
+            missing.append(f'{label} {pin} 脚的方圆约定')
+        elif len(pads) != 1:
+            missing.append(f'{label} {pin} 脚有 {len(pads)} 个同号焊盘，无法唯一定位')
+        elif pads[0].get('shape') not in PAD_SHAPES:
+            missing.append(f'{label} {pin} 脚铜面未确认，请核对顶底层和封装')
+        else:
+            pad = pads[0]
+            points.add((pad['x_mm'], pad['y_mm']))
+            if pad['shape'] != shape:
+                wrong_shape.append(f"{label} {pin} 脚应为{PAD_SHAPES[shape]}，实为{PAD_SHAPES[pad['shape']]}")
+        if not net or not net.strip() or row['status'] == 'needs_review':
+            net_incomplete = True
+        elif row['status'] == 'fail':
+            wrong_net.append(pin)
+    if not missing and len(points) < 2:
+        missing.append('两端独立的焊盘位置')
+    if not spec.get('source'):
+        missing.append('独立极性与形状依据')
+    actual['net_status'] = 'fail' if wrong_net else 'needs_review' if net_incomplete else 'pass'
+    actual['shape_status'] = ('fail' if wrong_shape and spec.get('source') else
+                              'needs_review' if missing else 'pass')
+    notes = list(wrong_shape) if spec.get('source') else []
+    if wrong_net:
+        notes.append('针网不符，见逐针结果 ' + ', '.join(wrong_net))
+    if net_incomplete:
+        missing.append('两端预期网络及原理图、PCB 针网')
+    if missing:
+        notes.append('待核 ' + '、'.join(missing))
+    if actual['shape_status'] == 'fail' and actual['net_status'] == 'pass':
+        notes.append('针网符合，形状不符不能证明电气反接')
+    status = 'needs_review' if missing else 'pass'
+    if 'fail' in (actual['shape_status'], actual['net_status']):
+        status = 'fail'
+    return status, expected, actual, '。'.join(notes) or '两端的方圆铜面、针号和原理图及 PCB 针网均符合约定。'
 
 
 MARK_SYMBOLS = {'pin1': ('triangle', 'dot', '1'), 'cathode': ('bar', 'K')}
@@ -170,6 +264,8 @@ def validate_mark_geometry(ref, part):
                 number(obj.get(coord), label + '.' + coord)
             if field == 'pads':
                 name(obj.get('pin'), label + '.pin')
+                if obj.get('shape') is not None:
+                    name(obj['shape'], label + '.shape')
             else:
                 side(obj.get('side'), label + '.side')
                 if obj.get('symbol') not in MARK_SYMBOLS['pin1'] + MARK_SYMBOLS['cathode']:
@@ -412,6 +508,7 @@ def review(snapshot, constraints):
             spec = rule['pin_mark']
             status, actual, evidence = pin_mark(spec, component, printed.get(ref, []), ref in ambiguous)
             add('pin_mark', ref, status, spec, actual, evidence)
+        pin_rows = {}
         for pin, expected in rule.get('pins', {}).items():
             measured, missing, mismatches = {}, [], []
             for source, pins in [('schematic', (snapshot.get('schematic_pins') or {}).get(ref)), ('pcb', component.get('pins'))]:
@@ -428,7 +525,9 @@ def review(snapshot, constraints):
                 evidence += ' 不符或无该针号：' + ', '.join(mismatches) + '。'
             if missing:
                 evidence += ' 缺少数据：' + ', '.join(missing) + '。'
-            add('pin', ref, status, expected, measured, evidence, pin, pin=pin)
+            pin_rows[pin] = add('pin', ref, status, expected, measured, evidence, pin, pin=pin)
+        if 'pad_polarity' in rule:
+            add('pad_polarity', ref, *pad_polarity(rule['pad_polarity'], component, pin_rows))
         if 'orientation' in rule:
             status, actual, evidence = direction(rule['orientation'], component)
             add('orientation', ref, status, rule['orientation'], actual, evidence)

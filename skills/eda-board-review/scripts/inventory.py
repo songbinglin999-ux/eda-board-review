@@ -92,12 +92,21 @@ def checklist(snapshot):
     # Mixed footprints can have mounting posts or thermal vias on an SMD part.
     connectors = []
     pin_marks = []
+    pad_pairs = []
     for anchor in anchors:
         ref = anchor["ref"]
         pads = parts[ref].get("pads") or []
         if (ref.upper().startswith(("J", "P", "CN", "CON", "USB", "FPC", "FFC", "SW", "HDR", "TB"))
                 or (pads and all(p.get("through_hole") is True for p in pads))):
             connectors.append(anchor)
+        if len({p["pin"] for p in pads}) >= 2 and (
+                any(p.get("shape") in ("square", "circle") for p in pads)
+                or all(p.get("through_hole") is True for p in pads)):
+            schematic = (snapshot.get("schematic_pins") or {}).get(ref) or {}
+            pcb = parts[ref].get("pins") or {}
+            pad_pairs.append({"ref": ref, "side": anchor["side"], "pads": [
+                {"pin": p["pin"], "shape": p.get("shape"), "pcb": pcb.get(p["pin"]),
+                 "schematic": schematic.get(p["pin"])} for p in pads]})
         match = re.fullmatch(r"(U|IC|D|LED|ZD|VD)[0-9]+", ref.upper())
         if match:
             kind = "pin1" if match[1] in ("U", "IC") else "cathode"
@@ -132,9 +141,10 @@ def checklist(snapshot):
             "必需标识、封装本体外形、文字字框及板厂丝印裁切结果"),
         row("极性与接口方向", {"connector_candidates": connectors,
                          "pads_by_ref": {a["ref"]: parts[a["ref"]].get("pads") for a in connectors},
+                         "pad_polarity_candidates": pad_pairs,
                          "pin_mark_candidates": pin_marks,
                          "pins_by_ref": {a["ref"]: parts[a["ref"]]["pins"] for a in connectors}},
-            "位号、通孔和丝印记录仅用于预筛。核对插件本体面、观察面、基准针与各排针位、插口方向和接线。通孔不能确定装配面。对照封装和最终丝印核对芯片 1 脚与二极管阴极 K，阴极针号查厂商资料，不默认是 1 脚。",
+            "位号、通孔和丝印记录仅用于预筛。按接线表逐针核对方圆铜面和正负极，不能按孔形或 1 脚猜极性。核对插件本体面、观察面、基准针与各排针位、插口方向和接线。通孔不能确定装配面。对照封装和最终丝印核对芯片 1 脚与二极管阴极 K，阴极针号查厂商资料，不默认是 1 脚。",
             "标明观察方向和板边的装配图、对插面与线端针序、厂商一脚图与阴极针号、封装图形和最终丝印 Gerber"),
         row("装配空间", {"connector_candidates": connectors,
                       "top_parts": sum(a["side"] == "top" for a in anchors),

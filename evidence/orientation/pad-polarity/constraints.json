@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "components": {
+    "J2": {
+      "pins": {
+        "1": "GND",
+        "2": "VDD"
+      },
+      "pad_polarity": {
+        "source": "教学板 J2 装配约定，1 脚方形为电源回线，2 脚圆形为供电端。其余针不参与本项。",
+        "positive": {
+          "pin": "2",
+          "shape": "circle"
+        },
+        "negative": {
+          "pin": "1",
+          "shape": "square"
+        }
+      }
+    }
+  }
+}

@@ -108,6 +108,17 @@ function throughHole(pad) {
   return null;
 }
 
+// The drill can be round on both a square land and a circular one.
+function nativePad(pad) {
+  try {
+    const special = pad.getState_SpecialPad();
+    if (pad.getState_PadType() !== 0 || !Array.isArray(special) || special.length) return null;
+    const land = pad.getState_Pad();
+    if (Array.isArray(land) && ['RECT', 'ELLIPSE', 'OVAL'].includes(land[0])) return land;
+  } catch { /* Older editors may not expose the copper outline. */ }
+  return null;
+}
+
 const componentPads = [];
 for (const part of await eda.pcb_PrimitiveComponent.getAll()) {
   const ref = part.getState_Designator();
@@ -133,7 +144,7 @@ for (const part of await eda.pcb_PrimitiveComponent.getAll()) {
     const number = pad.getState_PadNumber();
     if (number == null || number === '') return [];
     return [{pin: String(number), x_mm: mm(pad.getState_X()), y_mm: mm(pad.getState_Y()),
-             through_hole: throughHole(pad)}];
+             through_hole: throughHole(pad), native_pad: nativePad(pad), shape: null}];
   }));
   components[ref] = {
     x_mm: mm(part.getState_X()), y_mm: mm(part.getState_Y()), side: layer === 1 ? 'top' : 'bottom',

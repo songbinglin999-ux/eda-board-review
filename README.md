@@ -164,6 +164,7 @@ python3 skills/eda-board-review/scripts/inventory.py results/angle-snapshot.json
 | 指定信号是否按 45° 布线？ | 检查直线方向及同层接点的转向角，分别定位非 45° 倍数的斜线、直角或急折。在 `inventory.py` 上加 `--angle-net CLK` 选择 CLK 网，查看报告的 `routing_angles`。[走线规则与命令](skills/eda-board-review/SKILL.md) |
 | 每个拐角都合规，普通信号线是否仍来回绕折？ | 用 `--wave-net SDA` 检查同层连续线段的横向往返、位置和长度。需要调长的网络用 `--length-tuned-net` 明确用途，再按目标长度、对照网和公差复核。[波形线与等长蛇形线](skills/eda-board-review/SKILL.md) |
 | 图和板的针序一致，线束是否仍然会接错？ | 将外部接口表与原理图网络、PCB 焊盘逐针比对。报告展示三者的值。 |
+| 方圆焊盘对调，电气检查能看出来吗？ | 教学板 J2 的 1 脚是方形 GND，2 脚是圆形 VDD。[原版](evidence/orientation/pad-polarity/top.json)与[仅换铜面版](evidence/orientation/pad-polarity/swap.json)的原理图 DRC、PCB DRC、飞线均为 0。按[本例约定](evidence/orientation/pad-polarity/constraints.json)复验，仅后者报形状不符，两版针网均正确。[极性验收说明](skills/eda-board-review/references/pad-polarity.md) |
 | 焊盘针序正常，排线还能从外壳开口插入吗？ | 用工程师确认的封装插口方向、实际装配面及旋转角计算入口，再和线束来向对照。缺少方向要求时给出待确认项。 |
 | 两个接口旁应印同样的用途文字，是否各有一处？ | 读取指定面的实际丝印文字并比较局部锚点。一个文字只归给一个最近接口，等距时要求复核。 |
 | 芯片 1 脚三角、二极管阴极挡边画对了吗？ | 对照装配图和实际针号核对标记所在面、最近焊盘和距离。封装图形可识别时自动定位，阴极针号需独立确认。断线或取证不全列为待核。[标记约束、识别范围和交付复核](skills/eda-board-review/references/pin-marks.md) |

@@ -43,6 +43,18 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual(row["evidence"]["pads_by_ref"],
                          {ref: parts[ref].get("pads") for ref in ("J1", "X2", "USB2", "SW1")})
 
+    def test_pad_pair_prescreen_keeps_both_nets_without_guessing_polarity(self):
+        part = self.snapshot["components"]["J1"]
+        part.update(pins={"1": "GND", "2": "VDD"},
+                    pads=[{"pin": "1", "shape": "square"}, {"pin": "2", "shape": "circle"}])
+        self.snapshot["schematic_pins"] = {"J1": {"1": "VDD", "2": "GND"}}
+        row = checklist(self.snapshot)[4]
+        self.assertEqual(row["status"], "needs_review")
+        pair, = row["evidence"]["pad_polarity_candidates"]
+        self.assertEqual(pair["pads"], [
+            {"pin": "1", "shape": "square", "pcb": "GND", "schematic": "VDD"},
+            {"pin": "2", "shape": "circle", "pcb": "VDD", "schematic": "GND"}])
+
     def test_pin_mark_candidates_only_prescreen_designators_and_marks(self):
         parts = self.snapshot["components"]
         for ref in ("U1", "IC12", "D2", "LED3", "ZD4", "vd5", "USB1", "D", "U1A", "R1"):
