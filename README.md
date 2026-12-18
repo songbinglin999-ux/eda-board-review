@@ -79,6 +79,8 @@ python3 "$CHECK" "$SNAPSHOT" examples/analog/bias-fitted.json \
 
 ## 使用方式
 
+**跨会话复核。** 使用 [Skill 入口](skills/eda-board-review/SKILL.md) 前，先按[版本核对说明](skills/eda-board-review/references/version-check.md)检查项目脚本实际调用的目录。新版可以分开比较 [PCB 与 SMT 告警](skills/eda-board-review/references/dfm-closure.md)，量出[扩铜后实际露铜和有效锡膏面积](skills/eda-board-review/references/land-coverage.md)，追踪[散热盘内外的孔位变化](skills/eda-board-review/references/thermal-review.md)。仅有原生 DRC 零计数不足以判断可以贴装。
+
 安装支持命令行的嘉立创 EDA 专业版和 Python 3.9 以上。示例以 macOS 的终端命令展示。已在 Apple Silicon 的嘉立创 EDA 专业版 4.1.126 上运行。可根据本机安装情况设置 `EDA_CLI`，指向桌面客户端的可执行文件。若 `lceda-pro` 或 `easyeda-pro` 已在 PATH 中，可跳过该设置。[官方 CLI 接入说明](https://github.com/easyeda/easyeda-cli-skill)
 
 ```sh
@@ -153,6 +155,8 @@ python3 skills/eda-board-review/scripts/inventory.py results/angle-snapshot.json
 **怎样读绕折数量？** `routing_waves.summary` 将重复支路分为已达八方向最短、仍需核对绕障、有非严格八方向线段和已声明调长四类。例如从 (0,0) 经 (1,0)、(2,1) 到 (3,1) mm，三段线总长 3.414214 mm。它会跨过端点连线，但保持横竖和 45° 走线时已经无法缩短。报告保留这条记录，单列为 `at_45_minimum`。其余支路的理论长度差也需结合实际间距和回流判断。
 
 ## 与现有工具的分工
+
+**原生 DRC 清零后，贴装还有告警怎么办？** 出图前用 `inventory.py` 定位贴片焊盘和钻孔的投影重叠。复检时用 `dfm_closure.py` 分别核对嘉立创 PCB、SMT 的网页和综合报告统计，检查制造文件版本与位号覆盖，比较各轮未下降的项目。红项或黄项仍在时保留未清零结论。[取证格式、修复顺序和验收命令](skills/eda-board-review/references/dfm-closure.md)
 
 **整板 DRC 修复。** 先保存修前快照，按违规类型、规则、层和共享图元定位同一处设计改动能处理的告警。每批修后对照旧项和新增项，保存最终工程后另开会话复查。公开 Pins 板的三条间距告警指向同一段 SDA，一次绕行后 PCB DRC 从 3 降到 0，另开会话后仍为 0，原理图和飞线全程为 0。[整板修复流程与命令](skills/eda-board-review/references/drc-closure.md) · [三轮原生报告](evidence/drc-closure/README.md)
 

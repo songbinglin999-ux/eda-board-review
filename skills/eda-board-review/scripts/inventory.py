@@ -81,6 +81,81 @@ def nearest_silk_anchors(silk):
     return pairs
 
 
+def pad_holes(parts, geo):
+    """Screen projected drill disks against individual SMD lands, independent of net."""
+    lands, drills, candidates, unverified = [], [], [], []
+
+    def finite(value):
+        return type(value) in (int, float) and math.isfinite(value)
+
+    def record(obj, source, through):
+        x, y = obj.get("x_mm"), obj.get("y_mm")
+        if not finite(x) or not finite(y):
+            unverified.append(dict(source, reason="缺少中心坐标"))
+            return
+        source.update(x_mm=x, y_mm=y)
+        hole = obj.get("drill_mm")
+        if through is True:
+            if finite(hole) and hole > 0:
+                drills.append(dict(source, drill_mm=hole))
+            else:
+                unverified.append(dict(source, reason="缺少有效钻孔直径"))
+            return
+        if through is not False or hole not in (None, 0):
+            unverified.append(dict(source, reason="焊盘孔型不明或矛盾"))
+            return
+        shape, size = obj.get("shape"), obj.get("size_mm")
+        native = obj.get("native_pad")
+        from_mil = size is None and isinstance(native, list) and (
+            (len(native) == 4 and native[0] == "RECT" and shape in ("square", "rect", "roundrect"))
+            or (len(native) == 3 and native[0] in ("ELLIPSE", "OVAL") and shape in ("circle", "oval")))
+        if from_mil:
+            size = native[1:3]
+        if (shape not in ("square", "rect", "roundrect", "circle", "oval")
+                or not isinstance(size, list) or len(size) != 2
+                or not all(finite(n) and n > 0 for n in size)
+                or (shape in ("circle", "square") and size[0] != size[1])):
+            unverified.append(dict(source, reason="铜面形状或尺寸未确认"))
+            return
+        # Native land axes are rounded to 0.1 mil. Do not use the component
+        # rotation as the individual pad rotation.
+        if from_mil:
+            size = [n * 0.0254 for n in size]
+        error = 0.05 * 0.0254 if from_mil else 0
+        inner = max(0, min(size) - error) / 2
+        outer_size = [n + error for n in size]
+        outer = (max(outer_size) if shape in ("circle", "oval") else math.hypot(*outer_size)) / 2
+        lands.append((dict(source, shape=shape, size_mm=size), inner, outer))
+
+    vias = geo.get("via_sizes") or []
+    if type(geo.get("vias")) is not int or geo["vias"] != len(vias):
+        unverified.append(dict(kind="via", reason="过孔计数缺失或与明细不符"))
+    for index, via in enumerate(vias):
+        record(via, dict(kind="via", id=via.get("id"), via_index=index), True)
+    via_count = len(drills)
+    for ref, part in sorted(parts.items()):
+        if not part.get("pads"):
+            unverified.append(dict(ref=ref, reason="无编号焊盘明细"))
+        for index, pad in enumerate(part.get("pads") or []):
+            source = dict(ref=ref, pin=pad["pin"], pad_index=index, side=part.get("side"))
+            if pad.get("through_hole") is True:
+                source["kind"] = "through_pad"
+            record(pad, source, pad.get("through_hole"))
+
+    for land, inner, outer in lands:
+        for drill in drills:
+            distance = math.hypot(land["x_mm"] - drill["x_mm"], land["y_mm"] - drill["y_mm"])
+            radius = drill["drill_mm"] / 2
+            if distance <= outer + radius or math.isclose(distance, outer + radius):
+                inside = distance < inner + radius and not math.isclose(distance, inner + radius)
+                candidates.append(dict(land, drill=drill, center_distance_mm=round(distance, 6),
+                                       projection="definite" if inside else "possible"))
+    definite = sum(row["projection"] == "definite" for row in candidates)
+    summary = dict(smd_pads=len(lands), via_drills=via_count, through_pad_drills=len(drills) - via_count,
+                   definite=definite, possible=len(candidates) - definite, unverified=len(unverified))
+    return dict(summary=summary, candidates=candidates, unverified=unverified)
+
+
 def checklist(snapshot):
     if snapshot.get("schema") != 1:
         raise ValueError("需要 schema 1 原生快照")
@@ -147,9 +222,10 @@ def checklist(snapshot):
             "位号、通孔和丝印记录仅用于预筛。按接线表逐针核对方圆铜面和正负极，不能按孔形或 1 脚猜极性。核对插件本体面、观察面、基准针与各排针位、插口方向和接线。通孔不能确定装配面。对照封装和最终丝印核对芯片 1 脚与二极管阴极 K，阴极针号查厂商资料，不默认是 1 脚。",
             "标明观察方向和板边的装配图、对插面与线端针序、厂商一脚图与阴极针号、封装图形和最终丝印 Gerber"),
         row("装配空间", {"connector_candidates": connectors,
+                      "pad_holes": pad_holes(parts, geo),
                       "top_parts": sum(a["side"] == "top" for a in anchors),
                       "bottom_parts": sum(a["side"] == "bottom" for a in anchors)},
-            "按装配顺序检查连接器插拔行程、线束弯折空间、螺钉孔和工具进入路径。",
+            "按装配顺序检查连接器插拔行程、线束弯折空间、螺钉孔和工具进入路径。钻孔与贴片铜面的二维投影仅作定位，另核钻孔文件、孔跨层、开窗、填孔工艺和在线 SMT 报告。",
             "板壳装配图、器件与线束包络、紧固工具、烙铁头和测试探针尺寸"),
     ]
 
@@ -177,6 +253,9 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False,
                                       allow_nan=False) + "\n", encoding="utf-8")
+    holes = report["items"][-1]["evidence"]["pad_holes"]["summary"]
+    print(f"钻孔与贴片焊盘投影重叠 {holes['definite']} 处，可能重叠 {holes['possible']} 处，"
+          f"{holes['unverified']} 项待核。另查钻孔文件与在线 DFM。")
     if "routing_angles" in report:
         print("45° 走线", report["routing_angles"]["status"])
     if "routing_waves" in report:

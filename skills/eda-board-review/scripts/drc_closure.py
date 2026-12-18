@@ -158,7 +158,7 @@ def pin_changes(before, after):
 def batch_report(current, baseline):
     report, after, unknown_after, complete_after = inspect(current)
     report = {'schema': 1, **report, 'native_zero': report['status'] == 'pass',
-              'scope': '本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺。'}
+              'scope': '本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺，另用 dfm_closure.py 核对 PCB 和 SMT 的红黄项。'}
     if baseline is None:
         return report
     old_report, before, unknown_before, complete_before = inspect(baseline)
