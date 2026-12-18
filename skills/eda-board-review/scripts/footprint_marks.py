@@ -116,6 +116,15 @@ def candidates(part, block):
 
     for p, q in matched:
         q['shape'] = copper_shape(p, q.get('native_pad'))
+        # 4.1.126 also returns ['ROUND', short_axis] for slots.
+        hole = p.get('hole')
+        if (q.get('through_hole') is True and p.get('plated') is True and p.get('layerId') == 12
+                and p.get('padOffsetX') == p.get('padOffsetY') == 0
+                and isinstance(hole, dict) and hole.get('holeType') == 'ROUND'):
+            diameter = hole.get('width')
+            if (type(diameter) in (int, float) and math.isfinite(diameter) and diameter > 0
+                    and diameter == hole.get('height') and q.get('native_hole') == ['ROUND', diameter]):
+                q['drill_mm'] = round(diameter * .0254, 6)
 
     marks = []
     for layer in (3, 4):

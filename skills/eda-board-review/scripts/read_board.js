@@ -98,14 +98,19 @@ const nativeRules = {
 };
 const components = Object.create(null);
 // A plated hole is a candidate for inspection, never evidence of the body side.
-function throughHole(pad) {
+function padHole(pad) {
+  const result = {through_hole: null};
   try {
     const layer = pad.getState_Layer(), hole = pad.getState_Hole();
-    if ([1, 2].includes(layer) && hole === null) return false;
+    if ([1, 2].includes(layer) && hole === null) result.through_hole = false;
     if (layer === 12 && Array.isArray(hole) && ['ROUND', 'SLOT'].includes(hole[0])
-        && Number.isFinite(hole[1]) && hole[1] > 0 && pad.getState_Metallization() === true) return true;
+        && Number.isFinite(hole[1]) && hole[1] > 0 && pad.getState_Metallization() === true) {
+      result.through_hole = true;
+      if (hole[0] === 'ROUND' && hole.length === 2 && pad.getState_HoleOffsetX() === 0
+          && pad.getState_HoleOffsetY() === 0) result.native_hole = hole;
+    }
   } catch { /* Older editors may only expose pad coordinates. */ }
-  return null;
+  return result;
 }
 
 // The drill can be round on both a square land and a circular one.
@@ -144,7 +149,7 @@ for (const part of await eda.pcb_PrimitiveComponent.getAll()) {
     const number = pad.getState_PadNumber();
     if (number == null || number === '') return [];
     return [{pin: String(number), x_mm: mm(pad.getState_X()), y_mm: mm(pad.getState_Y()),
-             through_hole: throughHole(pad), native_pad: nativePad(pad), shape: null}];
+             ...padHole(pad), native_pad: nativePad(pad), shape: null}];
   }));
   components[ref] = {
     x_mm: mm(part.getState_X()), y_mm: mm(part.getState_Y()), side: layer === 1 ? 'top' : 'bottom',
