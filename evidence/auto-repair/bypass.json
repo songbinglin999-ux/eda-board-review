@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "counts": {
+    "schematic": 0,
+    "pcb": 0,
+    "ratlines": 0
+  },
+  "groups": [],
+  "issues": [],
+  "native_zero": true,
+  "scope": "本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺，另用 dfm_closure.py 核对 PCB 和 SMT 的红黄项。已纳入重开快照，详见 reopened。",
+  "baseline_counts": {
+    "schematic": 0,
+    "pcb": 3,
+    "ratlines": 0
+  },
+  "baseline_issues": [],
+  "rule_context": {
+    "status": "comparable",
+    "missing_fields": [],
+    "changed_fields": []
+  },
+  "delta": {
+    "schematic": {
+      "comparable": true,
+      "unmatched_before": 0,
+      "unmatched_after": 0,
+      "disappeared": [],
+      "remaining": [],
+      "new": []
+    },
+    "pcb": {
+      "comparable": true,
+      "unmatched_before": 0,
+      "unmatched_after": 0,
+      "disappeared": [
+        {
+          "domain": "pcb",
+          "type": "Safe Spacing",
+          "rule": "copperThickness1oz",
+          "layers": [
+            1
+          ],
+          "objects": [
+            "03961e601b405418",
+            "09c12fded0a82417"
+          ],
+          "count": 1
+        },
+        {
+          "domain": "pcb",
+          "type": "Safe Spacing",
+          "rule": "copperThickness1oz",
+          "layers": [
+            1
+          ],
+          "objects": [
+            "09c12fded0a82417",
+            "c32a3b46edb25e0d"
+          ],
+          "count": 1
+        },
+        {
+          "domain": "pcb",
+          "type": "Safe Spacing",
+          "rule": "copperThickness1oz",
+          "layers": [
+            1
+          ],
+          "objects": [
+            "09c12fded0a82417",
+            "f1a95b78cf885d56"
+          ],
+          "count": 1
+        }
+      ],
+      "remaining": [],
+      "new": [],
+      "worsened": [],
+      "unverified_spacing": [],
+      "measurement_unit": "native"
+    }
+  },
+  "pin_changes": {
+    "schematic": [],
+    "pcb": []
+  },
+  "reopened": {
+    "schema": 1,
+    "status": "pass",
+    "counts": {
+      "schematic": 0,
+      "pcb": 0,
+      "ratlines": 0
+    },
+    "groups": [],
+    "issues": [],
+    "native_zero": true,
+    "scope": "本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺，另用 dfm_closure.py 核对 PCB 和 SMT 的红黄项。",
+    "baseline_counts": {
+      "schematic": 0,
+      "pcb": 0,
+      "ratlines": 0
+    },
+    "baseline_issues": [],
+    "rule_context": {
+      "status": "comparable",
+      "missing_fields": [],
+      "changed_fields": []
+    },
+    "delta": {
+      "schematic": {
+        "comparable": true,
+        "unmatched_before": 0,
+        "unmatched_after": 0,
+        "disappeared": [],
+        "remaining": [],
+        "new": []
+      },
+      "pcb": {
+        "comparable": true,
+        "unmatched_before": 0,
+        "unmatched_after": 0,
+        "disappeared": [],
+        "remaining": [],
+        "new": [],
+        "worsened": [],
+        "unverified_spacing": [],
+        "measurement_unit": "native"
+      }
+    },
+    "pin_changes": {
+      "schematic": [],
+      "pcb": []
+    }
+  },
+  "repair": {
+    "net": "SDA",
+    "action": "bypass",
+    "points_mm": [
+      [
+        10,
+        -20.54
+      ],
+      [
+        15.898001220000001,
+        -20.54
+      ],
+      [
+        16.39800122,
+        -20.04
+      ],
+      [
+        23.60199878,
+        -20.04
+      ],
+      [
+        24.10199878,
+        -20.54
+      ],
+      [
+        30,
+        -20.54
+      ]
+    ],
+    "before_segments": 1,
+    "after_segments": 5,
+    "unchanged_legacy_format_errors": 14,
+    "input_sha256": "11d4d14245c85871b9890b53ceba8d167fc2519766d878e7746efede760edeff",
+    "candidate_sha256": "c717bc89a67e772885567c29de183d6ebf65137f13d9e55860309c23f94bf82e",
+    "accepted": true
+  }
+}

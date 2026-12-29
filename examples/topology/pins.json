@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "checks": [
+    {
+      "id": "geometry-demo",
+      "kind": "matched_pair",
+      "positive": "SCL",
+      "negative": "SDA",
+      "max_skew_mm": 0.1,
+      "source": "公开 Pins 教学工程，用 0.1 mm 作几何量尺。两网不构成差分对，该值不代表 I²C 要求。"
+    }
+  ]
+}

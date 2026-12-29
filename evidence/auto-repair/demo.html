@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>板级复核 · EDA Board Review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#163038;font:15px/1.6 system-ui,sans-serif}
+header,main,footer{width:min(1440px,95%);margin:auto}header,.tools,.stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:22px 0}h1{font-size:25px;margin:0 auto 0 0;letter-spacing:1px}small,footer{color:#546b73}
+.stats{margin-bottom:16px}.stats b{background:white;border:1px solid #dbe3e6;padding:12px 18px;border-radius:9px;flex:1;white-space:nowrap;font-weight:500}
+.stats strong{font-size:22px;padding-left:12px;font-variant-numeric:tabular-nums}
+.workspace{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}section{min-width:0;background:white;border:1px solid #dbe3e6;border-radius:12px;overflow:hidden}
+.tools{padding:14px;gap:8px}.tools span{margin-right:auto;font-weight:650}button,select,input{border:1px solid #cfdbdf;border-radius:6px;background:white;padding:7px 10px;color:inherit;font:inherit;cursor:pointer}input{min-width:0;flex:1}
+button:hover,button:focus-visible,button.current{background:#e4f5f2;outline:2px solid #178a80;outline-offset:-2px}
+canvas{display:block;width:100%;height:clamp(340px,55vh,720px);background:#102b32;cursor:crosshair;touch-action:none}
+#rows{overflow:auto;height:clamp(385px,62vh,780px)}#rows button{display:block;text-align:left;border:0;border-radius:0;border-top:1px solid #e1e7e9;width:100%;padding:13px 16px;overflow-wrap:anywhere}
+#rows span{font-size:13px;font-weight:700;display:inline-block;margin-right:10px}#rows small{display:block;margin-top:4px;white-space:pre-wrap}
+.fail{color:#b53931}.needs_review{color:#865600}.pass{color:#087166}#focus{padding:12px 16px;overflow-wrap:anywhere}footer{margin:14px auto 22px;font-size:14px}
+@media(max-width:860px){.workspace{display:block}section{margin:12px 0}canvas{height:360px}#rows{height:400px}.stats b{padding:6px 10px}.stats strong{font-size:18px}}
+</style>
+<header><h1>板级复核 <small> / EDA Board Review</small></h1><b id="state"></b><small>本地报告 · 含板图，请勿直接公开</small></header>
+<main><div class="stats" id="stats"></div><div class="workspace">
+<section><div class="tools"><span>顶视图 · mm</span><select id="layer" aria-label="铜层"><option value="">全部铜层</option></select><button id="out">－</button><button id="in">＋</button><button id="reset">全板</button></div>
+<canvas id="board" aria-label="走线及焊盘中心，按右侧条目定位"></canvas><div id="focus">选择检查项定位。滚轮缩放，拖动平移。只画具名直线、孔及焊盘中心。</div></section>
+<section><div class="tools"><select id="filter" aria-label="结论"><option value="">全部结果</option><option value="fail">未通过</option><option value="needs_review">待复核</option><option value="pass">通过</option></select><input id="query" placeholder="查位号、网络、规则" aria-label="搜索"><small id="total"></small></div>
+<div id="rows"></div></section></div></main><footer id="scope"></footer>
+<script type="application/json" id="model">{"report": {"schema": 1, "status": "fail", "counts": {"fail": 3}, "drc": {"schema": 1, "status": "fail", "counts": {"schematic": 0, "pcb": 3, "ratlines": 0}, "groups": [{"domain": "pcb", "type": "Safe Spacing", "rule": "copperThickness1oz", "layers": [1], "count": 3, "shared_objects": [{"object": "09c12fded0a82417", "count": 3, "net": "SDA"}], "records": [{"ruleName": "copperThickness1oz", "errorType": "Safe Spacing", "layerIds": [1], "position": {"x": 759.8425189100001, "y": -810.4330700394999}, "obj1": "09c12fded0a82417", "obj1Type": "Track", "obj2": "03961e601b405418", "obj2Type": "Track", "explanation": "copperThickness1oz", "minDistance": 0, "clearance": 0.40157, "globalIndex": "err0"}, {"ruleName": "copperThickness1oz", "errorType": "Safe Spacing", "layerIds": [1], "position": {"x": 759.8425189100001, "y": -810.4330700394999}, "obj1": "c32a3b46edb25e0d", "obj1Type": "Track", "obj2": "09c12fded0a82417", "obj2Type": "Track", "explanation": "copperThickness1oz", "minDistance": 0, "clearance": 0.40157, "globalIndex": "err1"}, {"ruleName": "copperThickness1oz", "errorType": "Safe Spacing", "layerIds": [1], "position": {"x": 814.9606290899999, "y": -810.4330700394999}, "obj1": "f1a95b78cf885d56", "obj1Type": "Track", "obj2": "09c12fded0a82417", "obj2Type": "Track", "explanation": "copperThickness1oz", "minDistance": 0, "clearance": 0.40157, "globalIndex": "err2"}]}], "issues": [], "native_zero": false, "scope": "本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺，另用 dfm_closure.py 核对 PCB 和 SMT 的红黄项。本报告未验证独立重开。"}, "checks": [{"kind": "DRC", "status": "fail", "title": "Safe Spacing · copperThickness1oz", "note": "09c12fded0a82417 / 03961e601b405418", "point": [19.299999980314002, -20.584999979003296], "net": "SDA", "layer": 1}, {"kind": "DRC", "status": "fail", "title": "Safe Spacing · copperThickness1oz", "note": "c32a3b46edb25e0d / 09c12fded0a82417", "point": [19.299999980314002, -20.584999979003296], "net": "SCL", "layer": 1}, {"kind": "DRC", "status": "fail", "title": "Safe Spacing · copperThickness1oz", "note": "f1a95b78cf885d56 / 09c12fded0a82417", "point": [20.699999978885995, -20.584999979003296], "net": "SCL", "layer": 1}], "not_run": ["独立重开", "接口约束", "拓扑约束", "线束", "PCB DFM", "SMT DFM", "实物验证"], "nets": ["GND", "SCL", "SDA", "VDD"], "short_mm": null, "capture": {"id": "85260cc8d848455a90cbd176e2ab1217", "design_sha256": "11d4d14245c85871b9890b53ceba8d167fc2519766d878e7746efede760edeff"}, "scope": "仅汇总本轮已选检查。证据提示可与原始告警重叠，计数不等于缺陷数。未执行项另列。"}, "lines": [{"id": "fd3d238e71c7b91e", "net": "GND", "layer_id": 1, "start_mm": [10, -18], "end_mm": [30, -18], "width_mm": 0.3}, {"id": "dfb7587900543630", "net": "SCL", "layer_id": 1, "start_mm": [10, -23.08], "end_mm": [16.85, -23.08], "width_mm": 0.3}, {"id": "09c12fded0a82417", "net": "SDA", "layer_id": 1, "start_mm": [10, -20.54], "end_mm": [30, -20.54], "width_mm": 0.3}, {"id": "278cab0a0152e562", "net": "VDD", "layer_id": 1, "start_mm": [10, -25.62], "end_mm": [30, -25.62], "width_mm": 0.3}, {"id": "03961e601b405418", "net": "SCL", "layer_id": 1, "start_mm": [16.85, -23.08], "end_mm": [19.3, -20.63], "width_mm": 0.3}, {"id": "c32a3b46edb25e0d", "net": "SCL", "layer_id": 1, "start_mm": [19.3, -20.63], "end_mm": [20.7, -20.63], "width_mm": 0.3}, {"id": "f1a95b78cf885d56", "net": "SCL", "layer_id": 1, "start_mm": [20.7, -20.63], "end_mm": [23.15, -23.08], "width_mm": 0.3}, {"id": "0e02b6d8821a58c6", "net": "SCL", "layer_id": 1, "start_mm": [23.15, -23.08], "end_mm": [30, -23.08], "width_mm": 0.3}], "vias": [], "parts": [{"ref": "J1", "point": [10, -18], "side": "top", "pads": [[9.99998, -18.00098], [9.99998, -20.54098], [9.99998, -23.08098], [9.99998, -25.62098]]}, {"ref": "J2", "point": [30.000001, -18], "side": "top", "pads": [[29.99994, -18.00098], [29.99994, -20.54098], [29.99994, -23.08098], [29.99994, -25.62098]]}]}</script>
+<script>
+const el=id=>document.getElementById(id), {report:r,parts,lines,vias}=JSON.parse(el('model').textContent);
+const label={fail:'未通过',needs_review:'待复核',pass:'已选项通过'};
+function tag(parent,name,text,cls=''){const x=document.createElement(name); x.textContent=text; x.className=cls;parent.append(x);return x}
+const counts=r.drc.counts;
+for (const [key,n] of [['原理图 DRC',counts.schematic],['PCB DRC',counts.pcb],['飞线',counts.ratlines],['未通过项',r.counts.fail||0],['待复核',r.counts.needs_review||0]]){
+ tag(tag(el('stats'),'b',key),'strong',n??'—');
+}
+el('state').textContent=label[r.status]; el('state').className=r.status;
+const repeat=r.drc.reopened, base=r.drc.baseline_counts;
+const sequence=base?'PCB DRC  '+[base.pcb,counts.pcb,...(repeat?[repeat.counts.pcb]:[])].map(v=>v??'—').join(' → ')+'。 ':'';
+el('scope').textContent=sequence+r.scope+' 本页未核验 '+r.not_run.join('、')+'。 不代表投板许可。';
+const c=el('board'), ctx=c.getContext('2d'), layer=el('layer');
+for(const n of [...new Set(lines.map(s=>s.layer_id))].sort((a,b)=>a-b))layer.add(new Option('层 '+n,n));
+const points=[...parts.flatMap(o=>[o.point,...o.pads]),...lines.flatMap(s=>[s.start_mm,s.end_mm]),...vias.map(o=>[o.x_mm,o.y_mm])];
+let lo=[Infinity,Infinity],hi=[-Infinity,-Infinity];
+for(const p of points)for(let i=0;i<2;i++){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i])}
+if(!points.length){lo=[0,0];hi=[1,1]}
+const mid=lo.map((v,i)=>(v+hi[i])/2);
+let center=mid.slice(),zoom=1,selected=null,drag=null,scale=1;
+function draw(){
+ const w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;
+ c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);
+ scale=zoom*Math.min((w-68)/Math.max(hi[0]-lo[0],1),(h-68)/Math.max(hi[1]-lo[1],1));
+ const pixel=p=>[w/2+(p[0]-center[0])*scale,h/2-(p[1]-center[1])*scale];
+ function dot(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(...pixel(p),r,0,2*Math.PI);ctx.fill()}
+ for(const s of lines){
+  if(layer.value && +layer.value!==s.layer_id)continue;
+  const hot=selected?.net===s.net;
+  ctx.lineWidth=Math.max(1,(s.width_mm||.1)*scale);ctx.lineCap='round';
+  ctx.strokeStyle=hot?'#ffcc66':s.layer_id===2?'#789fed':'#41bcaf';
+  ctx.globalAlpha=selected?.net && !hot ? .35 : .9;
+  ctx.beginPath();ctx.moveTo(...pixel(s.start_mm));ctx.lineTo(...pixel(s.end_mm));ctx.stroke()
+ }
+ ctx.globalAlpha=1;
+ for(const v of vias){dot([v.x_mm,v.y_mm],3,'#9cdfef');dot([v.x_mm,v.y_mm],1.5,'#102b32')}
+ ctx.font='12px system-ui';for(const p of parts){
+  for(const pad of p.pads)dot(pad,3.6,'#ffe0a6');
+  const [x,y]=pixel(p.point);ctx.fillStyle='#ecfafb';ctx.fillText(p.ref,x+5,y-8)
+ }
+ if(selected?.point){
+  const [x,y]=pixel(selected.point);
+  ctx.beginPath();ctx.arc(x,y,16,0,Math.PI*2);ctx.strokeStyle='#ff7065';ctx.lineWidth=3;ctx.stroke();
+  dot(selected.point,4,'white')
+ }
+}
+function reset(){selected=null;center=mid.slice();zoom=1;layer.value='';draw();document.querySelector('.current')?.classList.remove('current');el('focus').textContent='全板 · 具名直线 '+lines.length+' 段，过孔 '+vias.length+' 个，器件 '+parts.length+' 个'}
+function magnify(f){zoom=Math.max(.7,Math.min(80,zoom*f));draw()}
+el('reset').onclick=reset;el('in').onclick=()=>magnify(1.4);el('out').onclick=()=>magnify(1/1.4);layer.onchange=draw;
+c.onwheel=e=>{e.preventDefault();magnify(e.deltaY<0?1.15:1/1.15)};
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;center[0]-=(e.clientX-drag[0])/scale;center[1]+=(e.clientY-drag[1])/scale;drag=[e.clientX,e.clientY];draw()};
+c.onpointerup=c.onpointercancel=()=>{drag=null};
+function show(){
+ const list=el('rows');list.replaceChildren();reset();
+ const search=el('query').value.trim().toLowerCase();
+ for(const a of r.checks){
+  if(el('filter').value&&el('filter').value!==a.status)continue;
+  if(![a.title,a.kind,a.note,a.net].join(' ').toLowerCase().includes(search))continue;
+  const b=tag(list,'button','');tag(b,'span',a.status==='pass'?'通过':label[a.status],a.status);
+  tag(b,'b',a.kind+' · '+a.title);tag(b,'small',a.note);
+  b.onclick=()=>{
+   document.querySelector('.current')?.classList.remove('current');b.classList.add('current');
+   selected=a;center=(a.point||mid).slice();zoom=a.point?2.6:1;layer.value='';
+   el('focus').textContent=[a.title,a.net,a.layer!=null?'层 '+a.layer:null,a.point?a.point.map(v=>v.toFixed(3)).join(', ')+' mm':'当前板无定位坐标'].filter(Boolean).join(' · ');draw()
+  }
+ }
+ el('total').textContent=list.childElementCount+' 项';
+ if(!list.childElementCount)tag(list,'p','　没有匹配条目，请同时核对未执行项。')
+}
+el('query').oninput=el('filter').onchange=show;new ResizeObserver(draw).observe(c);show();
+</script></html>

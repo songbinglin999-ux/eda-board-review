@@ -28,6 +28,32 @@ def snapshot(*rows):
 
 
 class ClosureTests(unittest.TestCase):
+    def test_residual_spacing_gets_worse_even_when_total_drops(self):
+        rows = json.loads((ROOT / 'evidence/drc-closure/before.json').read_text())['groups'][0]['records']
+        old = snapshot(*(dict(row, minDistance=.30, clearance=.40) for row in rows))
+        first = rows[0]
+        new = snapshot(dict(first, minDistance=.10, clearance=.40, obj1=first['obj2'], obj2=first['obj1']))
+        result = closure(new, old)
+        self.assertEqual(result['status'], 'fail')
+        delta = result['delta']['pcb']
+        self.assertEqual(sum(item['count'] for item in delta['disappeared']), 2)
+        self.assertEqual(delta['new'], [])
+        self.assertAlmostEqual(delta['worsened'][0]['after_deficit'], .30)
+        self.assertTrue(result['issues'])
+
+    def test_repeated_spacing_pairs_compare_worst_first_and_disclose_unknowns(self):
+        def row(distance):
+            return dict(TRACK, errorType='Safe Spacing', obj2='b', minDistance=distance, clearance=.4)
+        old = snapshot(row(.25), row(.10))
+        for distances in ((.1, .25), (.25, .1), (.2,)):
+            change = closure(snapshot(*map(row, distances)), old)['delta']['pcb']
+            self.assertFalse(change['worsened'] or change['unverified_spacing'])
+        worse = closure(snapshot(row(.05)), old)['delta']['pcb']
+        self.assertEqual(worse['worsened'][0]['before_distance'], .10)
+        for unknown in [row(None), row(True), dict(row(.2), clearance=.2)]:
+            self.assertTrue(closure(snapshot(unknown), old)['delta']['pcb']['unverified_spacing'])
+        self.assertFalse(closure(snapshot(), old)['delta']['pcb']['worsened'])
+
     def test_native_batch_and_multiset(self):
         old = snapshot(*(dict(TRACK, errorType='Safe Spacing', obj2=q) for q in ['a', 'a', 'b']))
         new = snapshot(*(dict(TRACK, errorType='Safe Spacing', obj1=q, obj2=TRACK['obj1'],

@@ -2,7 +2,20 @@
 
 本工具把两次容易返工的检查接入嘉立创 EDA 专业版。布局前，读取工程的默认设计规则和网络分配，对照下单工艺找出偏低的设置。改板后，把原理图、PCB 和制造文件逐项对照工程师确认的针序、进线方向、用途丝印和空贴清单。参赛题目来自日化小试工作站与专用环境监测设备。
 
-[观看新版参赛演示（中文旁白与字幕）](https://github.com/songbinglin999-ux/eda-board-review/releases/tag/v0.2.0) · [直接下载 MP4](https://github.com/songbinglin999-ux/eda-board-review/releases/download/v0.2.0/eda-board-review-demo.mp4)
+[观看自动整改实战视频](https://github.com/songbinglin999-ux/eda-board-review/releases/tag/v0.3.0) · [上一版四案例与模数电路演示](https://github.com/songbinglin999-ux/eda-board-review/releases/tag/v0.2.0) · [离线评测看板](evidence/scorecard/README.md) · [Skill 使用入口](skills/eda-board-review/SKILL.md)
+
+## 一次修三条，也要能拒收越修越糟的版本
+
+选中 SDA 后，助手在独立副本计算 45° 绕行。三条原生间距告警全部消失，另开会话仍为零。加入另一侧障碍后，同样的绕行又产生三条新违规，程序丢弃本批候选，原工程保持不变。[三组实测、拒收记录与交互演示](evidence/auto-repair/README.md)
+
+| 想检查的对象 | 从这里开始 |
+|---|---|
+| 哪一条线、哪个针脚报错 | [离线定位报告](skills/eda-board-review/references/board-report.md)支持搜索、切层、缩放、点击定位，可读嘉立创快照、KiCad 和 EAGLE XML 板级几何。 |
+| 怎么改才不会引入新问题 | [限定场景自动绕行和拉直](skills/eda-board-review/references/route-repair.md)只交付通过重开的副本。布局与丝印给出避开禁布区的候选点。 |
+| 电容、回流与线长 | [拓扑检查](skills/eda-board-review/references/topology.md)核对 RC、去耦次序、回流孔、参考面和匹配线。 |
+| 两块板分别通过，接起来呢 | [线束和组合检查](skills/eda-board-review/references/harness.md)逐针核对信号、观察面、I²C 地址和并联上拉。 |
+
+[两块额外开源传感器板的原图交叉验证](evidence/external/routing-check/README.md)记录了 455 段直线的比对结果，以及坐标取整如何造成 3 处误报。欢迎硬件团队在本机用自己的工程试跑，保留原板，只在[反馈表](https://github.com/songbinglin999-ux/eda-board-review/issues/new?template=feedback.yml)填写版本号、脱敏计数和独立核验结论。请勿上传工程、报告、截图或生产资料。
 
 同一块日化工作站公开样板 `examples/pins/correct` 可以复现两项检查。
 

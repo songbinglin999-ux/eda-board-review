@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "source": "教学接线表 A 版，两个同型号模块的 J2 按针号直通，线号 W1 至 W6。CLK 与 DATA 分别作 SCL 与 SDA。",
+  "boards": {
+    "A": {
+      "components": {
+        "J2": {
+          "mounting": {"expected_side": "top", "source": "教学装配图 A，顶插"},
+          "pin_layout": {
+            "view": "top", "anchor_pin": "1", "tolerance_mm": 0.01,
+            "offsets_mm": {"2": [2.54, 0], "3": [5.08, 0], "4": [7.62, 0], "5": [10.16, 0], "6": [12.70, 0]},
+            "source": "教学 A 板顶视，针号向右递增"
+          },
+          "pins": {"1": "GND", "2": "VDD", "3": "CLK", "4": "DATA", "5": "ALERT", "6": "SENSE"}
+        }
+      },
+      "roles": {"GND": "GND", "VDD": "VDD_3V3", "CLK": "SCL", "DATA": "SDA", "ALERT": "ALERT", "SENSE": "SENSE"},
+      "i2c": {"addresses": [], "SCL": [4700], "SDA": [4700]}
+    },
+    "B": {
+      "components": {
+        "J2": {
+          "mounting": {"expected_side": "top", "source": "教学装配图 B，顶插"},
+          "pin_layout": {
+            "view": "bottom", "anchor_pin": "1", "tolerance_mm": 0.01,
+            "offsets_mm": {"2": [-2.54, 0], "3": [-5.08, 0], "4": [-7.62, 0], "5": [-10.16, 0], "6": [-12.70, 0]},
+            "source": "教学 B 板底视，保持同一板边朝上，针号向左递增"
+          },
+          "pins": {"1": "GND", "2": "VDD", "3": "CLK", "4": "DATA", "5": "ALERT", "6": "SENSE"}
+        }
+      },
+      "roles": {"GND": "GND", "VDD": "VDD_3V3", "CLK": "SCL", "DATA": "SDA", "ALERT": "ALERT", "SENSE": "SENSE"},
+      "i2c": {"addresses": [72], "SCL": [4700], "SDA": [4700]}
+    }
+  },
+  "wires": {
+    "W1": [["A", "J2", "1"], ["B", "J2", "1"]],
+    "W2": [["A", "J2", "2"], ["B", "J2", "2"]],
+    "W3": [["A", "J2", "3"], ["B", "J2", "3"]],
+    "W4": [["A", "J2", "4"], ["B", "J2", "4"]],
+    "W5": [["A", "J2", "5"], ["B", "J2", "5"]],
+    "W6": [["A", "J2", "6"], ["B", "J2", "6"]]
+  },
+  "i2c": {
+    "source": "教学假设，两板外接器件、地址、上拉电阻及允许范围均为演算输入，不代表样板实装。",
+    "min_ohm": 2000, "max_ohm": 5000, "assemblies": {"A+B": ["A", "B"]}
+  }
+}

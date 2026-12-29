@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -138,6 +139,35 @@ def entries(counts):
             for (domain, kind, rule, layers, objects), n in sorted(counts.items())]
 
 
+def spacing_delta(before, after):
+    """Match repeated pairs by descending deficit, preserving raw editor units."""
+    def groups(snapshot):
+        result = defaultdict(list)
+        for row in snapshot['geometry']['pcb_violations']:
+            _, key = group_finding('pcb', row)
+            actual, required = row.get('minDistance'), row.get('clearance')
+            if 'spacing' not in key[1].lower() and 'clearance' not in row and 'minDistance' not in row:
+                continue
+            valid = all(type(v) in (int, float) and math.isfinite(v) for v in (actual, required))
+            result[key].append((required - actual, actual, required) if valid else None)
+        return result
+
+    old, new = groups(before), groups(after)
+    worse, uncertain = [], []
+    for key in sorted(old.keys() & new.keys()):
+        a, b = old[key], new[key]
+        identity = entries({key: 1})[0]
+        if (len(key[-1]) != 2 or None in a + b
+                or len({r[2] for r in a + b}) != 1):
+            uncertain.append(dict(identity, count=min(len(a), len(b))))
+            continue
+        for prev, now in zip(sorted(a, reverse=True), sorted(b, reverse=True)):
+            if now[0] > prev[0] + 1e-9:
+                worse.append(dict(identity, required=now[2], before_distance=prev[1],
+                                  after_distance=now[1], before_deficit=prev[0], after_deficit=now[0]))
+    return {'worsened': worse, 'unverified_spacing': uncertain, 'measurement_unit': 'native'}
+
+
 def pin_changes(before, after):
     def pin_maps(snapshot):
         parts = mapping(snapshot.get('components', {}), 'components')
@@ -176,6 +206,12 @@ def batch_report(current, baseline):
         if diff['comparable']:
             diff.update(disappeared=entries(before[d] - after[d]), remaining=entries(before[d] & after[d]),
                         new=entries(after[d] - before[d]))
+            if d == 'pcb':
+                diff.update(spacing_delta(baseline, current))
+                if diff['worsened']:
+                    report['issues'].append(f"pcb: 残留间距恶化 {len(diff['worsened'])} 条，拒收本批")
+                if diff['unverified_spacing']:
+                    report['issues'].append('pcb: 残留间距的图元、量测或阈值无法比较，请复核')
         delta[d] = diff
     report.update(baseline_counts=old_report['counts'], baseline_issues=old_report['issues'],
                   rule_context=rules, delta=delta, pin_changes=pin_changes(baseline, current))
@@ -238,6 +274,13 @@ def main():
         print(f'DRC 复核输入或输出错误：{error}', file=sys.stderr)
         return 2
     repeat = f"  重开 {report['reopened']['counts']}" if args.reopened else ""
+    if args.baseline:
+        delta = report['delta']['pcb']
+        if delta['comparable']:
+            print('PCB 新增', sum(e['count'] for e in delta['new']), '间距恶化', len(delta['worsened']),
+                  '间距待核', sum(e['count'] for e in delta['unverified_spacing']))
+        else:
+            print('PCB 明细不可直接比较')
     print(f"{report['status']}  {report['counts']}{repeat}  {args.output}")
     return {'pass': 0, 'fail': 1, 'needs_review': 3}[report['status']]
 
