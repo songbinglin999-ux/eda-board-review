@@ -23,6 +23,19 @@ def review(lines, **geometry):
 
 
 class RoutingAnglesTest(unittest.TestCase):
+    def test_import_quantisation_changes_heading_and_corner_confidence(self):
+        tiny = line([.000009, -.000010], [0, 0])
+        long = line([0, 0], [-1, 0])
+        self.assertEqual(review([tiny, long])['status'], 'fail')
+        result = review([tiny, long], coordinate_error_mm=1e-6)
+        self.assertEqual(result['status'], 'needs_review')
+        self.assertEqual(result['corners'][0]['status'], 'needs_review')
+        self.assertEqual(result['segments'][0]['status'], 'needs_review')
+        normal = line([.9, -1], [0, 0])
+        self.assertEqual(review([normal, long], coordinate_error_mm=1e-6)['status'], 'fail')
+        with self.assertRaises(ValueError):
+            review([normal], coordinate_error_mm=-1)
+
     def test_undirected_headings_and_inclusive_tolerance(self):
         for angle, expected in [(0, "pass"), (45, "pass"), (90, "pass"), (135, "pass"), (-45, "pass"),
                                 (179.5, "pass"), (46, "pass"), (46.00001, "fail"), (25, "fail")]:

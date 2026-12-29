@@ -30,7 +30,14 @@ def two_line_junctions(lines, excluded):
                 yield point, layer, local
 
 
-def net_result(net, lines, exclusions, pad_centers, known_vias, copper_layers):
+def net_result(net, lines, exclusions, pad_centers, known_vias, copper_layers, error_mm=0):
+    def uncertainty(vector):
+        # Each endpoint may have moved by error_mm on each axis during import.
+        if not error_mm:
+            return 0
+        ratio = 2 * math.sqrt(2) * error_mm / math.hypot(*vector)
+        return 180 if ratio >= 1 else math.degrees(math.asin(ratio))
+
     segments, corners, excluded, unverified = [], [], [], []
     # Native layers 1 and 2 are the board's outer copper layers, including on older snapshots.
     unidentified = {s["layer_id"] for s in lines if copper_layers is None and s["layer_id"] not in (1, 2)}
@@ -48,6 +55,11 @@ def net_result(net, lines, exclusions, pad_centers, known_vias, copper_layers):
             heading = math.degrees(math.atan2(end[1] - start[1], end[0] - start[0])) % 180
             deviation = abs(heading - round(heading / 45) * 45)
             status = "needs_review" if line["layer_id"] in unidentified else angle_status(deviation)
+            spread = uncertainty([b - a for a, b in zip(start, end)])
+            if spread and abs(deviation - TOLERANCE_DEG) <= spread:
+                status = "needs_review"
+                item["uncertainty_deg"] = spread
+                unverified.append(dict(reason="coordinate_precision", position_mm=start, layer_id=line["layer_id"]))
             item.update(heading_deg=round(heading, 6) % 180, status=status)
         segments.append(item)
 
@@ -71,7 +83,9 @@ def net_result(net, lines, exclusions, pad_centers, known_vias, copper_layers):
         u, v = (a[0] - point[0], a[1] - point[1]), (b[0] - point[0], b[1] - point[1])
         # The travel direction into the junction is the opposite of the first outgoing ray.
         turn = math.degrees(math.atan2(abs(u[0] * v[1] - u[1] * v[0]), -(u[0] * v[0] + u[1] * v[1])))
-        status = angle_status(min(turn, abs(turn - 45)))
+        deviation = min(turn, abs(turn - 45))
+        status = angle_status(deviation)
+        spread = uncertainty(u) + uncertainty(v)
         if any(passes_through(point, line) for line in by_layer[layer]):
             excluded.append(dict(location, reason="unsplit_branch"))
             continue
@@ -83,6 +97,9 @@ def net_result(net, lines, exclusions, pad_centers, known_vias, copper_layers):
         elif turn >= 180 - 1e-9:
             status = "needs_review"
             unverified.append(dict(location, reason="overlapping_segments"))
+        elif spread and abs(deviation - TOLERANCE_DEG) <= spread:
+            status = "needs_review"
+            unverified.append(dict(location, reason="coordinate_precision"))
         corners.append({"layer_id": layer, "position_mm": list(point), "segment_ids": [first.get("id"), second.get("id")],
                         "turn_deg": round(turn, 6), "status": status})
 
@@ -128,7 +145,10 @@ def routing_angles(geometry, selected_nets, copper_layers=None):
                 pad_centers[(obj["net"], obj["layer_id"])].append(obj["position_mm"])
             else:
                 exclusions[(obj["net"], tuple(obj["position_mm"]), obj["layer_id"])].add(obj["kind"])
-    nets = {net: net_result(net, lines, exclusions, pad_centers, known_vias, copper_layers)
+    error = geometry.get("coordinate_error_mm", 0)
+    if type(error) not in (float, int) or not math.isfinite(error) or error < 0:
+        raise ValueError("坐标误差需为非负有限数")
+    nets = {net: net_result(net, lines, exclusions, pad_centers, known_vias, copper_layers, error)
             for net, lines in by_net.items()}
     statuses = {result["status"] for result in nets.values()}
     status = "fail" if "fail" in statuses else "needs_review" if "needs_review" in statuses else "pass"

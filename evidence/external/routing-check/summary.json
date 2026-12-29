@@ -1,0 +1,37 @@
+[
+  {
+    "board": "AS7265x",
+    "sha256": "08b96da5ebba86b7d7b9e13f9c6245c4cae8eade8cd75c088da51feb1036f48d",
+    "components": 95,
+    "vias": 58,
+    "matched_segments": 398,
+    "nets": 28,
+    "short": 86,
+    "direction": {
+      "needs_review": 16,
+      "pass": 316,
+      "fail": 66
+    },
+    "turns": {
+      "pass": 233,
+      "fail": 11,
+      "needs_review": 15
+    }
+  },
+  {
+    "board": "MLX90640",
+    "sha256": "4b976022692036450684f649e44c8e5252cd0850292490a188aa1573ec4d0f06",
+    "components": 39,
+    "vias": 9,
+    "matched_segments": 57,
+    "nets": 6,
+    "short": 11,
+    "direction": {
+      "pass": 56,
+      "needs_review": 1
+    },
+    "turns": {
+      "pass": 22
+    }
+  }
+]

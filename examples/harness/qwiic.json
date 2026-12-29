@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source": "教学转接线假设，工作站接口见 examples/pins/constraints.json，Qwiic 接口见 evidence/external/sparkfun-sen15440/constraints.json。只校对信号用途，不代表实物接线或供电适配。",
+  "boards": {
+    "H": {
+      "components": {"J1": {"pins": {"1": "GND", "2": "SDA", "3": "SCL", "4": "VDD"}}},
+      "roles": {"GND": "GND", "SDA": "SDA", "SCL": "SCL", "VDD": null}
+    },
+    "Q": {
+      "components": {"J1": {"pins": {"1": "GND", "2": "3.3V", "3": "SDI/SDA", "4": "SCK/SCL"}}},
+      "roles": {"GND": "GND", "SDI/SDA": "SDA", "SCK/SCL": "SCL", "3.3V": "VDD_3V3"}
+    }
+  },
+  "wires": {
+    "W1": [["H", "J1", "1"], ["Q", "J1", "1"]],
+    "W2": [["H", "J1", "2"], ["Q", "J1", "3"]],
+    "W3": [["H", "J1", "3"], ["Q", "J1", "4"]],
+    "W4": [["H", "J1", "4"], ["Q", "J1", "2"]]
+  }
+}
