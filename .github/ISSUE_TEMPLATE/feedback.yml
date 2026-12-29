@@ -1,0 +1,49 @@
+name: 审板复现与误报反馈
+description: 用公开示例或文字描述复现步骤，帮助核对误报、漏报和整改结果
+title: "[复核] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里是公开页面。严禁上传原板、私有工程、生产资料、截图、报告、日志或客户信息。**
+        请只填写已公开的样例名称、匿名编号和脱敏文字。不要粘贴本地路径、凭据或私有链接。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 反馈类型
+      options:
+        - 误报
+        - 漏报
+        - 修复后新增或恶化
+        - 证据不足或无法复现
+        - 其他使用反馈
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 公开仓库版本和运行环境
+      description: 请写提交号或发布版本、系统及 Python 版本。涉及 EDA 时补充客户端版本。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 用公开样例怎样复现
+      description: 写明检查命令的参数名、最少改动和步骤。无法公开复现时只概述触发条件和匿名统计。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期、实际与复核依据
+      description: 哪一条判定有差异，如何独立核对？若改过板，列出修前、修后与重开的匿名计数。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开范围确认
+      options:
+        - label: 我已检查全部文字，不含原板或私有资料，也未添加附件。
+          required: true
