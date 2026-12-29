@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "counts": {
+    "schematic": 0,
+    "pcb": 0,
+    "ratlines": 0
+  },
+  "groups": [],
+  "issues": [],
+  "native_zero": true,
+  "scope": "本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺，另用 dfm_closure.py 核对 PCB 和 SMT 的红黄项。已纳入重开快照，详见 reopened。",
+  "baseline_counts": {
+    "schematic": 0,
+    "pcb": 0,
+    "ratlines": 0
+  },
+  "baseline_issues": [],
+  "rule_context": {
+    "status": "comparable",
+    "missing_fields": [],
+    "changed_fields": []
+  },
+  "delta": {
+    "schematic": {
+      "comparable": true,
+      "unmatched_before": 0,
+      "unmatched_after": 0,
+      "disappeared": [],
+      "remaining": [],
+      "new": []
+    },
+    "pcb": {
+      "comparable": true,
+      "unmatched_before": 0,
+      "unmatched_after": 0,
+      "disappeared": [],
+      "remaining": [],
+      "new": [],
+      "worsened": [],
+      "unverified_spacing": [],
+      "measurement_unit": "native"
+    }
+  },
+  "pin_changes": {
+    "schematic": [],
+    "pcb": []
+  },
+  "reopened": {
+    "schema": 1,
+    "status": "pass",
+    "counts": {
+      "schematic": 0,
+      "pcb": 0,
+      "ratlines": 0
+    },
+    "groups": [],
+    "issues": [],
+    "native_zero": true,
+    "scope": "本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺，另用 dfm_closure.py 核对 PCB 和 SMT 的红黄项。",
+    "baseline_counts": {
+      "schematic": 0,
+      "pcb": 0,
+      "ratlines": 0
+    },
+    "baseline_issues": [],
+    "rule_context": {
+      "status": "comparable",
+      "missing_fields": [],
+      "changed_fields": []
+    },
+    "delta": {
+      "schematic": {
+        "comparable": true,
+        "unmatched_before": 0,
+        "unmatched_after": 0,
+        "disappeared": [],
+        "remaining": [],
+        "new": []
+      },
+      "pcb": {
+        "comparable": true,
+        "unmatched_before": 0,
+        "unmatched_after": 0,
+        "disappeared": [],
+        "remaining": [],
+        "new": [],
+        "worsened": [],
+        "unverified_spacing": [],
+        "measurement_unit": "native"
+      }
+    },
+    "pin_changes": {
+      "schematic": [],
+      "pcb": []
+    }
+  },
+  "repair": {
+    "net": "SDA",
+    "action": "straighten",
+    "points_mm": [
+      [
+        10,
+        -20.54
+      ],
+      [
+        30,
+        -20.54
+      ]
+    ],
+    "before_segments": 13,
+    "after_segments": 1,
+    "unchanged_legacy_format_errors": 14,
+    "input_sha256": "78e7dfae8f4139a552cad2d05232e461021c18ae2d41f119641a7ff0114647db",
+    "candidate_sha256": "20ea50a99fbe3fffd92f3e7b6e7b8706307af4cdf853cbad3b535083bb7e8f6e",
+    "accepted": true
+  }
+}

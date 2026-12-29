@@ -1,0 +1,406 @@
+{
+  "schema": 1,
+  "status": "fail",
+  "counts": {
+    "schematic": 0,
+    "pcb": 3,
+    "ratlines": 0
+  },
+  "groups": [
+    {
+      "domain": "pcb",
+      "type": "Safe Spacing",
+      "rule": "copperThickness1oz",
+      "layers": [
+        1
+      ],
+      "count": 3,
+      "shared_objects": [
+        {
+          "object": "8bb80f41f4d24fa6",
+          "count": 3,
+          "net": "SDA"
+        }
+      ],
+      "records": [
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            1
+          ],
+          "position": {
+            "x": 704.72440873,
+            "y": -786.220472041378
+          },
+          "obj1": "d6552ffcd1a6586c",
+          "obj1Type": "Track",
+          "obj2": "8bb80f41f4d24fa6",
+          "obj2Type": "Track",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0,
+          "clearance": 0.40157,
+          "globalIndex": "err0"
+        },
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            1
+          ],
+          "position": {
+            "x": 704.72440873,
+            "y": -786.220472041378
+          },
+          "obj1": "8bb80f41f4d24fa6",
+          "obj1Type": "Track",
+          "obj2": "580d17fedc71599e",
+          "obj2Type": "Track",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0,
+          "clearance": 0.40157,
+          "globalIndex": "err1"
+        },
+        {
+          "ruleName": "copperThickness1oz",
+          "errorType": "Safe Spacing",
+          "layerIds": [
+            1
+          ],
+          "position": {
+            "x": 870.0787392699999,
+            "y": -786.220472041378
+          },
+          "obj1": "8bb80f41f4d24fa6",
+          "obj1Type": "Track",
+          "obj2": "2dcad287650f5eda",
+          "obj2Type": "Track",
+          "explanation": "copperThickness1oz",
+          "minDistance": 0,
+          "clearance": 0.40157,
+          "globalIndex": "err2"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "native_zero": false,
+  "scope": "本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺，另用 dfm_closure.py 核对 PCB 和 SMT 的红黄项。已纳入重开快照，详见 reopened。",
+  "baseline_counts": {
+    "schematic": 0,
+    "pcb": 3,
+    "ratlines": 0
+  },
+  "baseline_issues": [],
+  "rule_context": {
+    "status": "comparable",
+    "missing_fields": [],
+    "changed_fields": []
+  },
+  "delta": {
+    "schematic": {
+      "comparable": true,
+      "unmatched_before": 0,
+      "unmatched_after": 0,
+      "disappeared": [],
+      "remaining": [],
+      "new": []
+    },
+    "pcb": {
+      "comparable": true,
+      "unmatched_before": 0,
+      "unmatched_after": 0,
+      "disappeared": [
+        {
+          "domain": "pcb",
+          "type": "Safe Spacing",
+          "rule": "copperThickness1oz",
+          "layers": [
+            1
+          ],
+          "objects": [
+            "03961e601b405418",
+            "09c12fded0a82417"
+          ],
+          "count": 1
+        },
+        {
+          "domain": "pcb",
+          "type": "Safe Spacing",
+          "rule": "copperThickness1oz",
+          "layers": [
+            1
+          ],
+          "objects": [
+            "09c12fded0a82417",
+            "c32a3b46edb25e0d"
+          ],
+          "count": 1
+        },
+        {
+          "domain": "pcb",
+          "type": "Safe Spacing",
+          "rule": "copperThickness1oz",
+          "layers": [
+            1
+          ],
+          "objects": [
+            "09c12fded0a82417",
+            "f1a95b78cf885d56"
+          ],
+          "count": 1
+        }
+      ],
+      "remaining": [],
+      "new": [
+        {
+          "domain": "pcb",
+          "type": "Safe Spacing",
+          "rule": "copperThickness1oz",
+          "layers": [
+            1
+          ],
+          "objects": [
+            "2dcad287650f5eda",
+            "8bb80f41f4d24fa6"
+          ],
+          "count": 1
+        },
+        {
+          "domain": "pcb",
+          "type": "Safe Spacing",
+          "rule": "copperThickness1oz",
+          "layers": [
+            1
+          ],
+          "objects": [
+            "580d17fedc71599e",
+            "8bb80f41f4d24fa6"
+          ],
+          "count": 1
+        },
+        {
+          "domain": "pcb",
+          "type": "Safe Spacing",
+          "rule": "copperThickness1oz",
+          "layers": [
+            1
+          ],
+          "objects": [
+            "8bb80f41f4d24fa6",
+            "d6552ffcd1a6586c"
+          ],
+          "count": 1
+        }
+      ],
+      "worsened": [],
+      "unverified_spacing": [],
+      "measurement_unit": "native"
+    }
+  },
+  "pin_changes": {
+    "schematic": [],
+    "pcb": []
+  },
+  "reopened": {
+    "schema": 1,
+    "status": "fail",
+    "counts": {
+      "schematic": 0,
+      "pcb": 3,
+      "ratlines": 0
+    },
+    "groups": [
+      {
+        "domain": "pcb",
+        "type": "Safe Spacing",
+        "rule": "copperThickness1oz",
+        "layers": [
+          1
+        ],
+        "count": 3,
+        "shared_objects": [
+          {
+            "object": "8bb80f41f4d24fa6",
+            "count": 3,
+            "net": "SDA"
+          }
+        ],
+        "records": [
+          {
+            "ruleName": "copperThickness1oz",
+            "errorType": "Safe Spacing",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 704.72440873,
+              "y": -786.220472041378
+            },
+            "obj1": "d6552ffcd1a6586c",
+            "obj1Type": "Track",
+            "obj2": "8bb80f41f4d24fa6",
+            "obj2Type": "Track",
+            "explanation": "copperThickness1oz",
+            "minDistance": 0,
+            "clearance": 0.40157,
+            "globalIndex": "err0"
+          },
+          {
+            "ruleName": "copperThickness1oz",
+            "errorType": "Safe Spacing",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 704.72440873,
+              "y": -786.220472041378
+            },
+            "obj1": "8bb80f41f4d24fa6",
+            "obj1Type": "Track",
+            "obj2": "580d17fedc71599e",
+            "obj2Type": "Track",
+            "explanation": "copperThickness1oz",
+            "minDistance": 0,
+            "clearance": 0.40157,
+            "globalIndex": "err1"
+          },
+          {
+            "ruleName": "copperThickness1oz",
+            "errorType": "Safe Spacing",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 870.0787392699999,
+              "y": -786.220472041378
+            },
+            "obj1": "8bb80f41f4d24fa6",
+            "obj1Type": "Track",
+            "obj2": "2dcad287650f5eda",
+            "obj2Type": "Track",
+            "explanation": "copperThickness1oz",
+            "minDistance": 0,
+            "clearance": 0.40157,
+            "globalIndex": "err2"
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "native_zero": false,
+    "scope": "本轮原生计数、明细与飞线。投板还须确认检查范围、忽略项与订单工艺，另用 dfm_closure.py 核对 PCB 和 SMT 的红黄项。",
+    "baseline_counts": {
+      "schematic": 0,
+      "pcb": 3,
+      "ratlines": 0
+    },
+    "baseline_issues": [],
+    "rule_context": {
+      "status": "comparable",
+      "missing_fields": [],
+      "changed_fields": []
+    },
+    "delta": {
+      "schematic": {
+        "comparable": true,
+        "unmatched_before": 0,
+        "unmatched_after": 0,
+        "disappeared": [],
+        "remaining": [],
+        "new": []
+      },
+      "pcb": {
+        "comparable": true,
+        "unmatched_before": 0,
+        "unmatched_after": 0,
+        "disappeared": [],
+        "remaining": [
+          {
+            "domain": "pcb",
+            "type": "Safe Spacing",
+            "rule": "copperThickness1oz",
+            "layers": [
+              1
+            ],
+            "objects": [
+              "2dcad287650f5eda",
+              "8bb80f41f4d24fa6"
+            ],
+            "count": 1
+          },
+          {
+            "domain": "pcb",
+            "type": "Safe Spacing",
+            "rule": "copperThickness1oz",
+            "layers": [
+              1
+            ],
+            "objects": [
+              "580d17fedc71599e",
+              "8bb80f41f4d24fa6"
+            ],
+            "count": 1
+          },
+          {
+            "domain": "pcb",
+            "type": "Safe Spacing",
+            "rule": "copperThickness1oz",
+            "layers": [
+              1
+            ],
+            "objects": [
+              "8bb80f41f4d24fa6",
+              "d6552ffcd1a6586c"
+            ],
+            "count": 1
+          }
+        ],
+        "new": [],
+        "worsened": [],
+        "unverified_spacing": [],
+        "measurement_unit": "native"
+      }
+    },
+    "pin_changes": {
+      "schematic": [],
+      "pcb": []
+    }
+  },
+  "repair": {
+    "net": "SDA",
+    "action": "bypass",
+    "points_mm": [
+      [
+        10,
+        -20.54
+      ],
+      [
+        15.898001220000001,
+        -20.54
+      ],
+      [
+        16.39800122,
+        -20.04
+      ],
+      [
+        23.60199878,
+        -20.04
+      ],
+      [
+        24.10199878,
+        -20.54
+      ],
+      [
+        30,
+        -20.54
+      ]
+    ],
+    "before_segments": 1,
+    "after_segments": 5,
+    "unchanged_legacy_format_errors": 14,
+    "input_sha256": "fb74fd201274705cb3e692fb66743f26a030e2d2371d465c1c886d0a258acd24",
+    "candidate_sha256": "852688e6b0338a5fbd8dba7b5e1639d8e8aee1064330fa6c56a401d25c0ddee6",
+    "accepted": false
+  }
+}

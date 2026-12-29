@@ -8,13 +8,15 @@ import uuid
 
 SOURCE = Path(__file__).resolve().parents[1] / 'pins/correct'
 PCB = Path('pcb/PCB1.epcb2')
-IDS = {'SDA': '09c12fded0a82417', 'SCL': 'dfb7587900543630'}
+IDS = {'SDA': '09c12fded0a82417', 'SCL': 'dfb7587900543630', 'GND': 'fd3d238e71c7b91e'}
 # Coordinates in mm relative to the first pad. Each trace runs 20 mm between headers.
 WAVE = [(0, 0), (2, 0), (3, 1), (4, 1), (5, 0), (7, 0), (8, 1), (9, 1),
         (10, 0), (12, 0), (13, 1), (14, 1), (15, 0), (20, 0)]
 BYPASS = [(0, 0), (6.5, 0), (7.5, 1), (12.5, 1), (13.5, 0), (20, 0)]
 OBSTACLE = [(0, 0), (6.85, 0), (9.3, 2.45), (10.7, 2.45), (13.15, 0), (20, 0)]
+OPPOSING = [(0, 0), (6, 0), (7.9, -1.9), (12.1, -1.9), (14, 0), (20, 0)]
 CASES = {'straight': {}, 'repeated': {'SDA': WAVE}, 'blocked-straight': {'SCL': OBSTACLE},
+         'opposing-track': {'SCL': OBSTACLE, 'GND': OPPOSING},
          'single-bypass': {'SCL': OBSTACLE, 'SDA': BYPASS}}
 
 
