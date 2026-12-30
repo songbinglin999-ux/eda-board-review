@@ -10,6 +10,7 @@
 
 | 想检查的对象 | 从这里开始 |
 |---|---|
+| 改版后旧料、线束和生产资料还能用吗 | [改版继承核验](skills/eda-board-review/references/revision.md)锁定上次装配选料，逐针比较两版 PCB，对照库存、交期、换面、贴片坐标与空贴钢网。可在本机运行合成回归测试。 |
 | 哪一条线、哪个针脚报错 | [离线定位报告](skills/eda-board-review/references/board-report.md)支持搜索、切层、缩放、点击定位，可读嘉立创快照、KiCad 和 EAGLE XML 板级几何。 |
 | 怎么改才不会引入新问题 | [限定场景自动绕行和拉直](skills/eda-board-review/references/route-repair.md)只交付通过重开的副本。布局与丝印给出避开禁布区的候选点。 |
 | 电容、回流与线长 | [拓扑检查](skills/eda-board-review/references/topology.md)核对 RC、去耦次序、回流孔、参考面和匹配线。 |

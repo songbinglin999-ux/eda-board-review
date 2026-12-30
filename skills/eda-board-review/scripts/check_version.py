@@ -11,6 +11,7 @@ import zipfile
 
 SKILL = 'skills/eda-board-review'
 REQUIRED = {'SKILL.md', 'scripts/check_version.py', 'scripts/dfm_closure.py',
+            'scripts/revision.py', 'scripts/revision_supply.py', 'scripts/revision_variant.py',
             'scripts/thermal_review.py', 'scripts/land_coverage.py',
             'scripts/route_repair.py', 'scripts/layout_plan.py', 'scripts/board_report.py',
             'scripts/board_report.html', 'scripts/kicad_snapshot.py', 'scripts/topology.py', 'scripts/harness.py'}

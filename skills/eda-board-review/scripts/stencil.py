@@ -93,7 +93,27 @@ def paste_flashes(path, side, scope):
     return _paste_layer(path, side, scope)[0]
 
 
-def _paste_layer(path, side, scope):
+def _skip_region(records):
+    """Skip one closed linear contour without treating its area as a flash."""
+    first = last = None
+    edges = 0
+    for token in records:
+        if token == 'G01*':
+            continue
+        if token == 'G37*' and edges >= 3 and first == last:
+            return
+        point = re.fullmatch(r'(X[+-]?\d+Y[+-]?\d+)D0([12])\*', token)
+        if not point or (point[2] == '2') != (first is None):
+            raise Unsupported('锡膏区域含多轮廓、非直线、未闭合或未知操作')
+        if first is None:
+            first = point[1]
+        else:
+            edges += 1
+            last = point[1]
+    raise Unsupported('锡膏区域截断')
+
+
+def _paste_layer(path, side, scope, *, allow_empty=False, regions=None):
     text = path.read_text(encoding='utf-8-sig')
     fields, apertures = {}, set()
     active = owner = pad_owner = None
@@ -101,7 +121,9 @@ def _paste_layer(path, side, scope):
     count = Counter()
     locations = {}
     required_side = 'Paste,' + ('Top' if side == 'top' else 'Bot')
-    for token in tokens(text):
+    zero_tools = set()
+    records = tokens(text)
+    for token in records:
         if ended:
             raise Unsupported('M02 后仍有数据')
         if token.startswith('G04 ') and token.endswith('*'):
@@ -141,7 +163,10 @@ def _paste_layer(path, side, scope):
                 params = raw.split('X')
                 if not all(re.fullmatch(NUMBER, p) for p in params):
                     raise Unsupported('不支持该光圈参数')
-                if shape == 'RoundRect':
+                if regions is not None and shape == 'C' and len(params) == 1 and float(raw) == 0:
+                    zero_tools.add(number)  # KiCad placeholder for regions, never a valid flash.
+                    valid = True
+                elif shape == 'RoundRect':
                     valid = roundrect and len(params) == 10 and float(params[0]) > 0
                 else:
                     valid = len(params) == (1 if shape == 'C' else 2) and all(float(p) > 0 for p in params)
@@ -174,7 +199,8 @@ def _paste_layer(path, side, scope):
             active = select[1]
             continue
         flash = re.fullmatch(r'X([+-]?\d+)Y([+-]?\d+)D03\*', token)
-        if not flash:
+        region = regions is not None and token == 'G36*'
+        if not flash and not region:
             raise Unsupported('只支持标注位号、完整坐标的 D03 闪绘；线段、区域和模态坐标须复核')
         if (not fields.get('FS') or not fields.get('MO')
                 or fields.get('TF.FileFunction') != required_side
@@ -184,12 +210,22 @@ def _paste_layer(path, side, scope):
         if (not dark or not active or not ref or not re.fullmatch(REF, ref)
                 or (owner and pad_owner and owner != pad_owner)):
             raise Unsupported('闪绘缺少有效暗色光圈或唯一归属位号')
+        if region:
+            _skip_region(records)
+            regions[ref] += 1
+            continue
+        if active in zero_tools:
+            raise Unsupported('零直径光圈不能作为锡膏闪绘')
         position = tuple(map(int, flash.groups()))
         if position in locations and (ref in scope or locations[position] in scope):
             raise Unsupported('目标位号有同中心重复或与其他位号重叠的闪绘')
         locations[position] = ref
         count[ref] += 1
-    if not ended or not locations:
+    # A deliberately depopulated side still needs a complete positive X2 file.
+    if not ended or (not locations and not (
+            allow_empty and fields.get('FS') and fields.get('MO')
+            and fields.get('TF.FileFunction') == required_side
+            and fields.get('TF.FilePolarity') == 'Positive')):
         raise Unsupported('缺少有效闪绘或文件结束符')
     return count, fields
 

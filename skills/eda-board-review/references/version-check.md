@@ -15,3 +15,4 @@ python3 "$REVIEW_REPO/skills/eda-board-review/scripts/check_version.py" \
 - 仅在返回 0 时将实际目录和本轮核对的完整提交号记入结果。1 表示文件有差异，2 表示命令或输入有误，3 表示参照版本待核。没有联网或获取失败时注明本次只能验证本地副本，不能宣称已确认远端最新版。
 - 安装目录或项目缓存落后时，保留历史副本。改用与本次提交一致的干净检出目录，显式设置并导出 `SKILL_DIR`，再次运行同一检查，确认项目适配器继承它。可用 `git -C "$REVIEW_REPO" worktree add --detach "$NEW_DIR" "$MAIN_SHA"` 在新路径检出该提交，随后设置 `export SKILL_DIR="$NEW_DIR/skills/eda-board-review"`。记录路径供本次复现，下一次开始时重新核验。
 - 旧项目即使使用了新版目录也可能只执行原生 DRC、接口和清单。检查本轮报告中是否实际出现 `pad_holes`、适用的焊接区及热孔报告，以及 [DFM 联合验收](dfm-closure.md) 的各域结果和退出码。缺哪项补跑哪项，使用本轮新报告路径，避免把旧文件算作本轮结果。
+- 改版或复用物料时，另查[改版报告](revision.md)是否有本次 `last_build`、`changes`、`supply`、`variant` 和 `hold`。包装脚本未运行时直接调用 `revision.py`，保留退出码。
