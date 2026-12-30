@@ -41,12 +41,19 @@ def snapshot(path):
     shapes = {pcb.PAD_SHAPE_CIRCLE: 'circle', pcb.PAD_SHAPE_RECT: 'rect',
               pcb.PAD_SHAPE_OVAL: 'oval', pcb.PAD_SHAPE_ROUNDRECT: 'roundrect'}
     for part in board.GetFootprints():
-        ref, pins, pads = part.GetReference(), {}, []
+        ref, pins, pads, holes = part.GetReference(), {}, [], []
         if not ref or ref in parts:
             raise ValueError('空或重复位号，无法定位器件')
         for pad in part.Pads():
             pin, net = pad.GetNumber(), pad.GetNetname()
             pos = xy(pad.GetPosition())
+            hole = pad.GetDrillSize()
+            plated = pad.GetAttribute() == pcb.PAD_ATTRIB_PTH
+            # Preserve slotted shell tabs and unnumbered locating holes separately.
+            if hole.x > 0 and hole.y > 0:
+                holes.append(dict(pin=pin, plated=plated, position_mm=pos,
+                                  size_mm=[hole.x / 1e6, hole.y / 1e6],
+                                  angle_deg=pad.GetOrientationDegrees() % 180 if hole.x != hole.y else 0))
             if net:
                 for layer in layers:
                     if pad.IsOnLayer(layer):
@@ -56,8 +63,7 @@ def snapshot(path):
             if pin in pins and pins[pin] != net:
                 raise ValueError(f'{ref}.{pin} 存在多个网络')
             pins[pin] = net
-            size, hole = pad.GetSize(), pad.GetDrillSize()
-            plated = pad.GetAttribute() == pcb.PAD_ATTRIB_PTH
+            size = pad.GetSize()
             shape = shapes.get(pad.GetShape())
             if shape == 'rect' and size.x == size.y:
                 shape = 'square'
@@ -68,7 +74,8 @@ def snapshot(path):
                              drill_mm=hole.x / 1e6 if plated and hole.x == hole.y else None))
         x, y = xy(part.GetPosition())
         parts[ref] = dict(x_mm=x, y_mm=y, side='bottom' if part.IsFlipped() else 'top',
-                          rotation_deg=part.GetOrientationDegrees() % 360, pins=pins, pads=pads)
+                          rotation_deg=part.GetOrientationDegrees() % 360, pins=pins, pads=pads,
+                          footprint=part.GetFPIDAsString(), holes=holes)
         marks.extend(list(part.GetFields()) + list(part.GraphicalItems()))
     silk = []
     for mark in marks + list(board.GetDrawings()):
